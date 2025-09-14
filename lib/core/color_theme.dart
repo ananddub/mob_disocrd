@@ -50,6 +50,7 @@ class DiscordTheme {
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
+    fontFamily: 'GGSans',
 
     // Color Scheme
     colorScheme: const ColorScheme.light(
@@ -159,6 +160,7 @@ class DiscordTheme {
   static ThemeData darkTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
+    fontFamily: 'GGSans',
 
     // Color Scheme
     colorScheme: const ColorScheme.dark(
