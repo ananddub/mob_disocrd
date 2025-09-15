@@ -7,13 +7,13 @@ part 'channel.g.dart';
 sealed class Channel with _$Channel {
   const factory Channel({
     required int id,
-    required String uniqueId,
+    required String unique_id,
     required String name,
     String? pic,
     String? description,
-    required bool isGroup,
-    required DateTime createdAt,
-    required DateTime updatedAt,
+    required int isGroup,
+    required DateTime created_at,
+    required DateTime updated_at,
   }) = _Channel;
 
   factory Channel.fromJson(Map<String, dynamic> json) =>

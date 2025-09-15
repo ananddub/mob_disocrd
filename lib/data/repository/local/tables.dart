@@ -1,4 +1,5 @@
 import 'package:mob_disocrd/data/repository/local/channel.dart';
+import 'package:mob_disocrd/data/repository/local/test_group.dart';
 import 'package:mob_disocrd/data/repository/local/user.dart';
 import 'package:mob_disocrd/data/repository/local/message.dart';
 import 'package:mob_disocrd/data/repository/local/text_channel.dart';
@@ -17,6 +18,7 @@ class Tables {
   static final message = Message();
   static final textChannel = TextChannel();
   static final textMessage = TextMessage();
+  static final textGroup = TextGroupRepo();
   static final voiceChannel = VoiceChannel();
   static final voiceChat = VoiceChat();
   static final friend = Friend();
@@ -38,6 +40,7 @@ class Tables {
     await role.init();
     await sync.init();
     await textChannel.init();
+    await textGroup.init();
   }
 
   Future<void> drop() async {
@@ -53,6 +56,7 @@ class Tables {
     await role.drop();
     await sync.drop();
     await textChannel.drop();
+    await textGroup.drop();
   }
 
   void truncate() async {
@@ -68,5 +72,6 @@ class Tables {
     await role.truncate();
     await sync.truncate();
     await textChannel.truncate();
+    await textGroup.truncate();
   }
 }

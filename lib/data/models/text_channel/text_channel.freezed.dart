@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TextChannel {
 
- int get id; int get channelId; String? get topic; bool get isArchived; DateTime? get archivedAt; DateTime get createdAt;
+ int? get id; int get group_id; String? get topic; int get isArchived; DateTime? get archived_at; DateTime get created_at;
 /// Create a copy of TextChannel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $TextChannelCopyWith<TextChannel> get copyWith => _$TextChannelCopyWithImpl<Text
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TextChannel&&(identical(other.id, id) || other.id == id)&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.topic, topic) || other.topic == topic)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.archivedAt, archivedAt) || other.archivedAt == archivedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TextChannel&&(identical(other.id, id) || other.id == id)&&(identical(other.group_id, group_id) || other.group_id == group_id)&&(identical(other.topic, topic) || other.topic == topic)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.archived_at, archived_at) || other.archived_at == archived_at)&&(identical(other.created_at, created_at) || other.created_at == created_at));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,channelId,topic,isArchived,archivedAt,createdAt);
+int get hashCode => Object.hash(runtimeType,id,group_id,topic,isArchived,archived_at,created_at);
 
 @override
 String toString() {
-  return 'TextChannel(id: $id, channelId: $channelId, topic: $topic, isArchived: $isArchived, archivedAt: $archivedAt, createdAt: $createdAt)';
+  return 'TextChannel(id: $id, group_id: $group_id, topic: $topic, isArchived: $isArchived, archived_at: $archived_at, created_at: $created_at)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $TextChannelCopyWith<$Res>  {
   factory $TextChannelCopyWith(TextChannel value, $Res Function(TextChannel) _then) = _$TextChannelCopyWithImpl;
 @useResult
 $Res call({
- int id, int channelId, String? topic, bool isArchived, DateTime? archivedAt, DateTime createdAt
+ int? id, int group_id, String? topic, int isArchived, DateTime? archived_at, DateTime created_at
 });
 
 
@@ -65,14 +65,14 @@ class _$TextChannelCopyWithImpl<$Res>
 
 /// Create a copy of TextChannel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? channelId = null,Object? topic = freezed,Object? isArchived = null,Object? archivedAt = freezed,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? group_id = null,Object? topic = freezed,Object? isArchived = null,Object? archived_at = freezed,Object? created_at = null,}) {
   return _then(_self.copyWith(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,channelId: null == channelId ? _self.channelId : channelId // ignore: cast_nullable_to_non_nullable
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int?,group_id: null == group_id ? _self.group_id : group_id // ignore: cast_nullable_to_non_nullable
 as int,topic: freezed == topic ? _self.topic : topic // ignore: cast_nullable_to_non_nullable
 as String?,isArchived: null == isArchived ? _self.isArchived : isArchived // ignore: cast_nullable_to_non_nullable
-as bool,archivedAt: freezed == archivedAt ? _self.archivedAt : archivedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as int,archived_at: freezed == archived_at ? _self.archived_at : archived_at // ignore: cast_nullable_to_non_nullable
+as DateTime?,created_at: null == created_at ? _self.created_at : created_at // ignore: cast_nullable_to_non_nullable
 as DateTime,
   ));
 }
@@ -155,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int channelId,  String? topic,  bool isArchived,  DateTime? archivedAt,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  int group_id,  String? topic,  int isArchived,  DateTime? archived_at,  DateTime created_at)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TextChannel() when $default != null:
-return $default(_that.id,_that.channelId,_that.topic,_that.isArchived,_that.archivedAt,_that.createdAt);case _:
+return $default(_that.id,_that.group_id,_that.topic,_that.isArchived,_that.archived_at,_that.created_at);case _:
   return orElse();
 
 }
@@ -176,10 +176,10 @@ return $default(_that.id,_that.channelId,_that.topic,_that.isArchived,_that.arch
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int channelId,  String? topic,  bool isArchived,  DateTime? archivedAt,  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  int group_id,  String? topic,  int isArchived,  DateTime? archived_at,  DateTime created_at)  $default,) {final _that = this;
 switch (_that) {
 case _TextChannel():
-return $default(_that.id,_that.channelId,_that.topic,_that.isArchived,_that.archivedAt,_that.createdAt);}
+return $default(_that.id,_that.group_id,_that.topic,_that.isArchived,_that.archived_at,_that.created_at);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -193,10 +193,10 @@ return $default(_that.id,_that.channelId,_that.topic,_that.isArchived,_that.arch
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int channelId,  String? topic,  bool isArchived,  DateTime? archivedAt,  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  int group_id,  String? topic,  int isArchived,  DateTime? archived_at,  DateTime created_at)?  $default,) {final _that = this;
 switch (_that) {
 case _TextChannel() when $default != null:
-return $default(_that.id,_that.channelId,_that.topic,_that.isArchived,_that.archivedAt,_that.createdAt);case _:
+return $default(_that.id,_that.group_id,_that.topic,_that.isArchived,_that.archived_at,_that.created_at);case _:
   return null;
 
 }
@@ -208,15 +208,15 @@ return $default(_that.id,_that.channelId,_that.topic,_that.isArchived,_that.arch
 @JsonSerializable()
 
 class _TextChannel implements TextChannel {
-  const _TextChannel({required this.id, required this.channelId, this.topic, this.isArchived = false, this.archivedAt, required this.createdAt});
+  const _TextChannel({this.id, required this.group_id, this.topic, this.isArchived = 0, this.archived_at, required this.created_at});
   factory _TextChannel.fromJson(Map<String, dynamic> json) => _$TextChannelFromJson(json);
 
-@override final  int id;
-@override final  int channelId;
+@override final  int? id;
+@override final  int group_id;
 @override final  String? topic;
-@override@JsonKey() final  bool isArchived;
-@override final  DateTime? archivedAt;
-@override final  DateTime createdAt;
+@override@JsonKey() final  int isArchived;
+@override final  DateTime? archived_at;
+@override final  DateTime created_at;
 
 /// Create a copy of TextChannel
 /// with the given fields replaced by the non-null parameter values.
@@ -231,16 +231,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TextChannel&&(identical(other.id, id) || other.id == id)&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.topic, topic) || other.topic == topic)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.archivedAt, archivedAt) || other.archivedAt == archivedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TextChannel&&(identical(other.id, id) || other.id == id)&&(identical(other.group_id, group_id) || other.group_id == group_id)&&(identical(other.topic, topic) || other.topic == topic)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.archived_at, archived_at) || other.archived_at == archived_at)&&(identical(other.created_at, created_at) || other.created_at == created_at));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,channelId,topic,isArchived,archivedAt,createdAt);
+int get hashCode => Object.hash(runtimeType,id,group_id,topic,isArchived,archived_at,created_at);
 
 @override
 String toString() {
-  return 'TextChannel(id: $id, channelId: $channelId, topic: $topic, isArchived: $isArchived, archivedAt: $archivedAt, createdAt: $createdAt)';
+  return 'TextChannel(id: $id, group_id: $group_id, topic: $topic, isArchived: $isArchived, archived_at: $archived_at, created_at: $created_at)';
 }
 
 
@@ -251,7 +251,7 @@ abstract mixin class _$TextChannelCopyWith<$Res> implements $TextChannelCopyWith
   factory _$TextChannelCopyWith(_TextChannel value, $Res Function(_TextChannel) _then) = __$TextChannelCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int channelId, String? topic, bool isArchived, DateTime? archivedAt, DateTime createdAt
+ int? id, int group_id, String? topic, int isArchived, DateTime? archived_at, DateTime created_at
 });
 
 
@@ -268,14 +268,14 @@ class __$TextChannelCopyWithImpl<$Res>
 
 /// Create a copy of TextChannel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? channelId = null,Object? topic = freezed,Object? isArchived = null,Object? archivedAt = freezed,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? group_id = null,Object? topic = freezed,Object? isArchived = null,Object? archived_at = freezed,Object? created_at = null,}) {
   return _then(_TextChannel(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,channelId: null == channelId ? _self.channelId : channelId // ignore: cast_nullable_to_non_nullable
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int?,group_id: null == group_id ? _self.group_id : group_id // ignore: cast_nullable_to_non_nullable
 as int,topic: freezed == topic ? _self.topic : topic // ignore: cast_nullable_to_non_nullable
 as String?,isArchived: null == isArchived ? _self.isArchived : isArchived // ignore: cast_nullable_to_non_nullable
-as bool,archivedAt: freezed == archivedAt ? _self.archivedAt : archivedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as int,archived_at: freezed == archived_at ? _self.archived_at : archived_at // ignore: cast_nullable_to_non_nullable
+as DateTime?,created_at: null == created_at ? _self.created_at : created_at // ignore: cast_nullable_to_non_nullable
 as DateTime,
   ));
 }

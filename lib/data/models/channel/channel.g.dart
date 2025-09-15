@@ -8,22 +8,22 @@ part of 'channel.dart';
 
 _Channel _$ChannelFromJson(Map<String, dynamic> json) => _Channel(
   id: (json['id'] as num).toInt(),
-  uniqueId: json['uniqueId'] as String,
+  unique_id: json['unique_id'] as String,
   name: json['name'] as String,
   pic: json['pic'] as String?,
   description: json['description'] as String?,
-  isGroup: json['isGroup'] as bool,
-  createdAt: DateTime.parse(json['createdAt'] as String),
-  updatedAt: DateTime.parse(json['updatedAt'] as String),
+  isGroup: (json['isGroup'] as num).toInt(),
+  created_at: DateTime.parse(json['created_at'] as String),
+  updated_at: DateTime.parse(json['updated_at'] as String),
 );
 
 Map<String, dynamic> _$ChannelToJson(_Channel instance) => <String, dynamic>{
   'id': instance.id,
-  'uniqueId': instance.uniqueId,
+  'unique_id': instance.unique_id,
   'name': instance.name,
   'pic': instance.pic,
   'description': instance.description,
   'isGroup': instance.isGroup,
-  'createdAt': instance.createdAt.toIso8601String(),
-  'updatedAt': instance.updatedAt.toIso8601String(),
+  'created_at': instance.created_at.toIso8601String(),
+  'updated_at': instance.updated_at.toIso8601String(),
 };

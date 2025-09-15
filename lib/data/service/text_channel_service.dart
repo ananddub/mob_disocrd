@@ -15,9 +15,9 @@ class TextChannelService {
     return result?.map((json) => TextChannel.fromJson(json)).toList() ?? [];
   }
 
-  Future<TextChannel?> getTextChannelById(int id) async {
+  Future<List<TextChannel>?> getTextChannelById(int id) async {
     final result = await Tables.textChannel.getById(id);
-    return result != null ? TextChannel.fromJson(result) : null;
+    return result?.map((json) => TextChannel.fromJson(json)).toList();
   }
 
   Future<int?> updateTextChannel(int id, TextChannel textChannel) async {

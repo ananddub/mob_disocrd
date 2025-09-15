@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Channel {
 
- int get id; String get uniqueId; String get name; String? get pic; String? get description; bool get isGroup; DateTime get createdAt; DateTime get updatedAt;
+ int get id; String get unique_id; String get name; String? get pic; String? get description; int get isGroup; DateTime get created_at; DateTime get updated_at;
 /// Create a copy of Channel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $ChannelCopyWith<Channel> get copyWith => _$ChannelCopyWithImpl<Channel>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Channel&&(identical(other.id, id) || other.id == id)&&(identical(other.uniqueId, uniqueId) || other.uniqueId == uniqueId)&&(identical(other.name, name) || other.name == name)&&(identical(other.pic, pic) || other.pic == pic)&&(identical(other.description, description) || other.description == description)&&(identical(other.isGroup, isGroup) || other.isGroup == isGroup)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Channel&&(identical(other.id, id) || other.id == id)&&(identical(other.unique_id, unique_id) || other.unique_id == unique_id)&&(identical(other.name, name) || other.name == name)&&(identical(other.pic, pic) || other.pic == pic)&&(identical(other.description, description) || other.description == description)&&(identical(other.isGroup, isGroup) || other.isGroup == isGroup)&&(identical(other.created_at, created_at) || other.created_at == created_at)&&(identical(other.updated_at, updated_at) || other.updated_at == updated_at));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,uniqueId,name,pic,description,isGroup,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,unique_id,name,pic,description,isGroup,created_at,updated_at);
 
 @override
 String toString() {
-  return 'Channel(id: $id, uniqueId: $uniqueId, name: $name, pic: $pic, description: $description, isGroup: $isGroup, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'Channel(id: $id, unique_id: $unique_id, name: $name, pic: $pic, description: $description, isGroup: $isGroup, created_at: $created_at, updated_at: $updated_at)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $ChannelCopyWith<$Res>  {
   factory $ChannelCopyWith(Channel value, $Res Function(Channel) _then) = _$ChannelCopyWithImpl;
 @useResult
 $Res call({
- int id, String uniqueId, String name, String? pic, String? description, bool isGroup, DateTime createdAt, DateTime updatedAt
+ int id, String unique_id, String name, String? pic, String? description, int isGroup, DateTime created_at, DateTime updated_at
 });
 
 
@@ -65,16 +65,16 @@ class _$ChannelCopyWithImpl<$Res>
 
 /// Create a copy of Channel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? uniqueId = null,Object? name = null,Object? pic = freezed,Object? description = freezed,Object? isGroup = null,Object? createdAt = null,Object? updatedAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? unique_id = null,Object? name = null,Object? pic = freezed,Object? description = freezed,Object? isGroup = null,Object? created_at = null,Object? updated_at = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,uniqueId: null == uniqueId ? _self.uniqueId : uniqueId // ignore: cast_nullable_to_non_nullable
+as int,unique_id: null == unique_id ? _self.unique_id : unique_id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,pic: freezed == pic ? _self.pic : pic // ignore: cast_nullable_to_non_nullable
 as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,isGroup: null == isGroup ? _self.isGroup : isGroup // ignore: cast_nullable_to_non_nullable
-as bool,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as int,created_at: null == created_at ? _self.created_at : created_at // ignore: cast_nullable_to_non_nullable
+as DateTime,updated_at: null == updated_at ? _self.updated_at : updated_at // ignore: cast_nullable_to_non_nullable
 as DateTime,
   ));
 }
@@ -157,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String uniqueId,  String name,  String? pic,  String? description,  bool isGroup,  DateTime createdAt,  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String unique_id,  String name,  String? pic,  String? description,  int isGroup,  DateTime created_at,  DateTime updated_at)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Channel() when $default != null:
-return $default(_that.id,_that.uniqueId,_that.name,_that.pic,_that.description,_that.isGroup,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.unique_id,_that.name,_that.pic,_that.description,_that.isGroup,_that.created_at,_that.updated_at);case _:
   return orElse();
 
 }
@@ -178,10 +178,10 @@ return $default(_that.id,_that.uniqueId,_that.name,_that.pic,_that.description,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String uniqueId,  String name,  String? pic,  String? description,  bool isGroup,  DateTime createdAt,  DateTime updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String unique_id,  String name,  String? pic,  String? description,  int isGroup,  DateTime created_at,  DateTime updated_at)  $default,) {final _that = this;
 switch (_that) {
 case _Channel():
-return $default(_that.id,_that.uniqueId,_that.name,_that.pic,_that.description,_that.isGroup,_that.createdAt,_that.updatedAt);}
+return $default(_that.id,_that.unique_id,_that.name,_that.pic,_that.description,_that.isGroup,_that.created_at,_that.updated_at);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -195,10 +195,10 @@ return $default(_that.id,_that.uniqueId,_that.name,_that.pic,_that.description,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String uniqueId,  String name,  String? pic,  String? description,  bool isGroup,  DateTime createdAt,  DateTime updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String unique_id,  String name,  String? pic,  String? description,  int isGroup,  DateTime created_at,  DateTime updated_at)?  $default,) {final _that = this;
 switch (_that) {
 case _Channel() when $default != null:
-return $default(_that.id,_that.uniqueId,_that.name,_that.pic,_that.description,_that.isGroup,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.unique_id,_that.name,_that.pic,_that.description,_that.isGroup,_that.created_at,_that.updated_at);case _:
   return null;
 
 }
@@ -210,17 +210,17 @@ return $default(_that.id,_that.uniqueId,_that.name,_that.pic,_that.description,_
 @JsonSerializable()
 
 class _Channel implements Channel {
-  const _Channel({required this.id, required this.uniqueId, required this.name, this.pic, this.description, required this.isGroup, required this.createdAt, required this.updatedAt});
+  const _Channel({required this.id, required this.unique_id, required this.name, this.pic, this.description, required this.isGroup, required this.created_at, required this.updated_at});
   factory _Channel.fromJson(Map<String, dynamic> json) => _$ChannelFromJson(json);
 
 @override final  int id;
-@override final  String uniqueId;
+@override final  String unique_id;
 @override final  String name;
 @override final  String? pic;
 @override final  String? description;
-@override final  bool isGroup;
-@override final  DateTime createdAt;
-@override final  DateTime updatedAt;
+@override final  int isGroup;
+@override final  DateTime created_at;
+@override final  DateTime updated_at;
 
 /// Create a copy of Channel
 /// with the given fields replaced by the non-null parameter values.
@@ -235,16 +235,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Channel&&(identical(other.id, id) || other.id == id)&&(identical(other.uniqueId, uniqueId) || other.uniqueId == uniqueId)&&(identical(other.name, name) || other.name == name)&&(identical(other.pic, pic) || other.pic == pic)&&(identical(other.description, description) || other.description == description)&&(identical(other.isGroup, isGroup) || other.isGroup == isGroup)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Channel&&(identical(other.id, id) || other.id == id)&&(identical(other.unique_id, unique_id) || other.unique_id == unique_id)&&(identical(other.name, name) || other.name == name)&&(identical(other.pic, pic) || other.pic == pic)&&(identical(other.description, description) || other.description == description)&&(identical(other.isGroup, isGroup) || other.isGroup == isGroup)&&(identical(other.created_at, created_at) || other.created_at == created_at)&&(identical(other.updated_at, updated_at) || other.updated_at == updated_at));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,uniqueId,name,pic,description,isGroup,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,unique_id,name,pic,description,isGroup,created_at,updated_at);
 
 @override
 String toString() {
-  return 'Channel(id: $id, uniqueId: $uniqueId, name: $name, pic: $pic, description: $description, isGroup: $isGroup, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'Channel(id: $id, unique_id: $unique_id, name: $name, pic: $pic, description: $description, isGroup: $isGroup, created_at: $created_at, updated_at: $updated_at)';
 }
 
 
@@ -255,7 +255,7 @@ abstract mixin class _$ChannelCopyWith<$Res> implements $ChannelCopyWith<$Res> {
   factory _$ChannelCopyWith(_Channel value, $Res Function(_Channel) _then) = __$ChannelCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String uniqueId, String name, String? pic, String? description, bool isGroup, DateTime createdAt, DateTime updatedAt
+ int id, String unique_id, String name, String? pic, String? description, int isGroup, DateTime created_at, DateTime updated_at
 });
 
 
@@ -272,16 +272,16 @@ class __$ChannelCopyWithImpl<$Res>
 
 /// Create a copy of Channel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? uniqueId = null,Object? name = null,Object? pic = freezed,Object? description = freezed,Object? isGroup = null,Object? createdAt = null,Object? updatedAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? unique_id = null,Object? name = null,Object? pic = freezed,Object? description = freezed,Object? isGroup = null,Object? created_at = null,Object? updated_at = null,}) {
   return _then(_Channel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,uniqueId: null == uniqueId ? _self.uniqueId : uniqueId // ignore: cast_nullable_to_non_nullable
+as int,unique_id: null == unique_id ? _self.unique_id : unique_id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,pic: freezed == pic ? _self.pic : pic // ignore: cast_nullable_to_non_nullable
 as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,isGroup: null == isGroup ? _self.isGroup : isGroup // ignore: cast_nullable_to_non_nullable
-as bool,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as int,created_at: null == created_at ? _self.created_at : created_at // ignore: cast_nullable_to_non_nullable
+as DateTime,updated_at: null == updated_at ? _self.updated_at : updated_at // ignore: cast_nullable_to_non_nullable
 as DateTime,
   ));
 }

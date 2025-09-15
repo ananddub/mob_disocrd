@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mob_disocrd/core/app_fonts.dart';
+import 'package:mob_disocrd/core/color_theme.dart';
+
+class MessagesActions extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        IconButton(
+          onPressed: () {},
+          iconSize: 20.h,
+          color: Colors.white70,
+          icon: Icon(Icons.search, color: Colors.white70, size: 16.h),
+        ),
+        SizedBox(width: 10.w),
+        Expanded(
+          child: ElevatedButton(
+            onPressed: () {},
+            style: ElevatedButton.styleFrom(
+              backgroundColor: DiscordTheme.backgroundDark,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(100.r),
+              ),
+              padding: EdgeInsets.symmetric(vertical: 0.h),
+              shadowColor: Colors.transparent,
+            ),
+            child: Text(
+              'Add freinds',
+              style: TextStyle(
+                color: Colors.white70,
+                fontFamily: AppFonts.ggsans,
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

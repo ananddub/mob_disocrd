@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// Discord-inspired Flutter Theme
 /// Based on Discord's official color palette extracted from the Android app
@@ -34,8 +35,8 @@ class DiscordTheme {
 
   // Discord Background Colors
   static const Color backgroundLight = Color(0xFFFFFFFF);
-  static const Color backgroundDark = Color(0xFF36393F);
-  static const Color backgroundDarker = Color(0xFF2F3136);
+  static const Color backgroundDark = Color(0xFF212227);
+  static const Color backgroundDarker = Color(0xFF1C1D22);
 
   // Discord Surface Colors
   static const Color surfaceLight = Color(0xFFF2F3F5);
@@ -184,7 +185,7 @@ class DiscordTheme {
       errorContainer: Color(0xFF501012),
       onErrorContainer: Color(0xFFFEF8F9),
 
-      surface: backgroundDark,
+      surface: backgroundDarker,
       onSurface: white,
       surfaceVariant: surfaceDark,
       onSurfaceVariant: Color(0xFFB9BBBE),
@@ -236,18 +237,20 @@ class DiscordTheme {
     // Input Decoration Theme
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: backgroundDarker,
+      fillColor: Colors.black,
+
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(4),
-        borderSide: const BorderSide(color: Color(0xFF4F545C)),
+        borderRadius: BorderRadius.circular(10.r),
+
+        borderSide: const BorderSide(color: Colors.transparent),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(4),
-        borderSide: const BorderSide(color: Color(0xFF4F545C)),
+        borderRadius: BorderRadius.circular(10.r),
+        borderSide: const BorderSide(color: Colors.transparent),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(4),
-        borderSide: const BorderSide(color: brand, width: 2),
+        borderRadius: BorderRadius.circular(10.r),
+        borderSide: const BorderSide(color: Colors.transparent),
       ),
     ),
 

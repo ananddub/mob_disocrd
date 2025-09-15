@@ -1,5 +1,3 @@
-import 'dart:js_interop';
-
 import 'package:mob_disocrd/data/repository/local/dbhelper.dart';
 
 class Channel {
