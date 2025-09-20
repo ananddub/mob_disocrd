@@ -1,9 +1,11 @@
 import 'package:go_router/go_router.dart';
 import 'package:mob_disocrd/core/app_route.dart';
+import 'package:mob_disocrd/data/models/user/user.dart';
 import 'package:mob_disocrd/ui/auth/login.dart';
 import 'package:mob_disocrd/ui/auth/register.dart';
 import 'package:mob_disocrd/ui/auth/splash.dart';
 import 'package:mob_disocrd/ui/auth/welocome.dart';
+import 'package:mob_disocrd/ui/tab/chat/chat.dart';
 import 'package:mob_disocrd/ui/tab/tabbar.dart';
 import 'package:path/path.dart';
 
@@ -23,6 +25,13 @@ final go_router = GoRouter(
     GoRoute(
       path: AppRoute.register,
       builder: (context, state) => RegisterScreen(),
+    ),
+    GoRoute(
+      path: AppRoute.chat,
+      builder: (context, state) {
+        final User user = state.extra as User;
+        return ChatScreen(user: user);
+      },
     ),
   ],
 );

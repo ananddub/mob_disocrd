@@ -5,7 +5,7 @@ class TextGroupRepo {
   Future<void> init() async {
     final db = DatabaseHelper.instance;
     db?.execute('''
-        create table $tablename (
+        create table if not exists $tablename (
                 id serial primary key,
                 channel_id varchar(255)  not null,
                 topic varchar(255) not null,

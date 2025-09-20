@@ -1,7 +1,9 @@
 import 'package:mob_disocrd/data/repository/local/dbhelper.dart';
+import 'package:mob_disocrd/data/repository/local/user.dart';
 
 class Friend {
   final tablename = 'freind';
+
   Future<void> init() async {
     final db = DatabaseHelper.instance;
     db?.execute('''
@@ -13,6 +15,7 @@ class Friend {
               is_blocked  boolean default false not null,
               is_favorite boolean default false not null,
               is_rejected boolean default false not null,
+              is_pending boolean default true not null,
               status varchar(50) not null,
               created_at timestamp default current_timestamp not null,
               updated_at timestamp default current_timestamp not null,
@@ -39,6 +42,18 @@ class Friend {
   Future<List<Map<String, dynamic>>?> getAll() async {
     final db = DatabaseHelper.instance;
     return await db?.query(tablename);
+  }
+
+  Future<List<Map<String, dynamic>>?> getFreinds() async {
+    final db = DatabaseHelper.instance;
+    final user = UserRepo().tablename;
+    return await db?.rawQuery('''
+            select u.* from $tablename f
+                left join $user u on u.id = f.user_id
+            where f.friend_id = (select id from $user where is_main=true ) and u.is_main = false and
+                f.is_accepted = true and f.is_blocked = false and f.is_rejected = false
+            order by f.created_at desc;
+        ''', []);
   }
 
   Future<Map<String, dynamic>?> getById(int id) async {

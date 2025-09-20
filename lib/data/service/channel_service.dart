@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:mob_disocrd/data/models/channel/channel.dart';
 import 'package:mob_disocrd/data/repository/local/tables.dart';
 
@@ -26,5 +28,9 @@ class ChannelService {
 
   Future<int?> deleteChannel(int id) async {
     return await Tables.channel.delete(id);
+  }
+
+  Future<void> updateChannelPosition(List<Channel> data) async {
+    await Tables.channel.updatePositions(data);
   }
 }

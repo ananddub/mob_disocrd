@@ -1,9 +1,11 @@
 import 'package:mob_disocrd/data/repository/local/dbhelper.dart';
+import 'package:sqlbrite/sqlbrite.dart';
 
 class Channel {
   final tablename = 'channel';
   Future<void> init() async {
     final db = DatabaseHelper.instance;
+
     db?.execute('''
           create table if not exists $tablename (
               id serial   primary key,
@@ -11,7 +13,7 @@ class Channel {
               name        varchar(100)                        not null,
               pic         varchar(255),
               description text,
-              isGroup     boolean                             not null,
+              group_id    int                       default null,
               created_at  timestamp default current_timestamp not null,
               updated_at  timestamp default current_timestamp not null
           );
@@ -33,9 +35,11 @@ class Channel {
     return await db?.insert(tablename, data);
   }
 
-  Future<List<Map<String, dynamic>>?> getAll() async {
+  Stream<List<Map<String, dynamic>>> getAll() async* {
     final db = DatabaseHelper.instance;
-    return await db?.query(tablename);
+    yield* db!
+        .createQuery(tablename, orderBy: 'position ASC')
+        .mapToList((x) => x);
   }
 
   Future<Map<String, dynamic>?> getById(int id) async {
@@ -52,5 +56,18 @@ class Channel {
   Future<int?> delete(int id) async {
     final db = DatabaseHelper.instance;
     return await db?.delete(tablename, where: 'id = ?', whereArgs: [id]);
+  }
+
+  Future<void> updatePositions(List<dynamic> data) async {
+    final db = DatabaseHelper.instance;
+    for (var i = 0; i < data.length; i++) {
+      final channel = data[i];
+      await db?.update(
+        tablename,
+        {'position': i},
+        where: 'id = ?',
+        whereArgs: [channel.id],
+      );
+    }
   }
 }

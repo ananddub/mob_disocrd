@@ -6,14 +6,13 @@ class Message {
     final db = DatabaseHelper.instance;
     db?.execute('''
           create table if not exists $tablename (
-              id serial primary key,
+              id                  INTEGER PRIMARY KEY AUTOINCREMENT,
               user_id int not null references user on delete cascade,
               sender_id int not null references user on delete cascade,
               reply_to_message_id int references message on delete set null,
               content             text                  not null,
               isRead              boolean default false not null,
-              created_at         timestamp default current_timestamp not null,
-              unique (user_id, sender_id)
+              created_at         timestamp default current_timestamp not null
           );
           ''');
   }
@@ -35,13 +34,31 @@ class Message {
 
   Future<List<Map<String, dynamic>>?> getAll() async {
     final db = DatabaseHelper.instance;
-    return await db?.query(tablename);
+    return await db?.rawQuery("""
+        WITH max_messages AS (
+            SELECT
+                MIN(sender_id, user_id) AS user_a,
+                MAX(sender_id, user_id) AS user_b,
+                MAX(id) AS max_id
+            FROM $tablename
+            GROUP BY MIN(sender_id, user_id), MAX(sender_id, user_id)
+        )
+        SELECT m.* FROM $tablename m
+        JOIN max_messages t ON m.id = t.max_id
+        ORDER BY m.isRead ASC, m.created_at DESC;
+    """, []);
   }
 
-  Future<Map<String, dynamic>?> getById(int id) async {
+  Future<List<Map<String, dynamic>>?> getUserById(int id) async {
     final db = DatabaseHelper.instance;
-    final result = await db?.query(tablename, where: 'id = ?', whereArgs: [id]);
-    return result?.isNotEmpty == true ? result!.first : null;
+    final result = await db?.query(
+      tablename,
+      where:
+          '(user_id = ? AND sender_id = ?) OR (user_id = ? AND sender_id = ?)',
+      whereArgs: [1, id, id, 1],
+      orderBy: 'created_at ASC',
+    );
+    return result;
   }
 
   Future<int?> update(int id, Map<String, dynamic> data) async {

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$User {
 
- int get id; String get username; String get email; String? get fullName; String? get profilePic; bool get isMain; String? get bio; DateTime get createdAt; DateTime get updatedAt;
+ int get id; String get username; String get email; String? get full_name; String? get profile_pic; int get is_main; String? get color_code; String? get background_color; String? get background_pic; String? get bio; DateTime get created_at; DateTime get updated_at;
 /// Create a copy of User
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $UserCopyWith<User> get copyWith => _$UserCopyWithImpl<User>(this as User, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is User&&(identical(other.id, id) || other.id == id)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.profilePic, profilePic) || other.profilePic == profilePic)&&(identical(other.isMain, isMain) || other.isMain == isMain)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is User&&(identical(other.id, id) || other.id == id)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.full_name, full_name) || other.full_name == full_name)&&(identical(other.profile_pic, profile_pic) || other.profile_pic == profile_pic)&&(identical(other.is_main, is_main) || other.is_main == is_main)&&(identical(other.color_code, color_code) || other.color_code == color_code)&&(identical(other.background_color, background_color) || other.background_color == background_color)&&(identical(other.background_pic, background_pic) || other.background_pic == background_pic)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.created_at, created_at) || other.created_at == created_at)&&(identical(other.updated_at, updated_at) || other.updated_at == updated_at));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,username,email,fullName,profilePic,isMain,bio,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,username,email,full_name,profile_pic,is_main,color_code,background_color,background_pic,bio,created_at,updated_at);
 
 @override
 String toString() {
-  return 'User(id: $id, username: $username, email: $email, fullName: $fullName, profilePic: $profilePic, isMain: $isMain, bio: $bio, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'User(id: $id, username: $username, email: $email, full_name: $full_name, profile_pic: $profile_pic, is_main: $is_main, color_code: $color_code, background_color: $background_color, background_pic: $background_pic, bio: $bio, created_at: $created_at, updated_at: $updated_at)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $UserCopyWith<$Res>  {
   factory $UserCopyWith(User value, $Res Function(User) _then) = _$UserCopyWithImpl;
 @useResult
 $Res call({
- int id, String username, String email, String? fullName, String? profilePic, bool isMain, String? bio, DateTime createdAt, DateTime updatedAt
+ int id, String username, String email, String? full_name, String? profile_pic, int is_main, String? color_code, String? background_color, String? background_pic, String? bio, DateTime created_at, DateTime updated_at
 });
 
 
@@ -65,17 +65,20 @@ class _$UserCopyWithImpl<$Res>
 
 /// Create a copy of User
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? username = null,Object? email = null,Object? fullName = freezed,Object? profilePic = freezed,Object? isMain = null,Object? bio = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? username = null,Object? email = null,Object? full_name = freezed,Object? profile_pic = freezed,Object? is_main = null,Object? color_code = freezed,Object? background_color = freezed,Object? background_pic = freezed,Object? bio = freezed,Object? created_at = null,Object? updated_at = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,fullName: freezed == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
-as String?,profilePic: freezed == profilePic ? _self.profilePic : profilePic // ignore: cast_nullable_to_non_nullable
-as String?,isMain: null == isMain ? _self.isMain : isMain // ignore: cast_nullable_to_non_nullable
-as bool,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
-as String?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as String,full_name: freezed == full_name ? _self.full_name : full_name // ignore: cast_nullable_to_non_nullable
+as String?,profile_pic: freezed == profile_pic ? _self.profile_pic : profile_pic // ignore: cast_nullable_to_non_nullable
+as String?,is_main: null == is_main ? _self.is_main : is_main // ignore: cast_nullable_to_non_nullable
+as int,color_code: freezed == color_code ? _self.color_code : color_code // ignore: cast_nullable_to_non_nullable
+as String?,background_color: freezed == background_color ? _self.background_color : background_color // ignore: cast_nullable_to_non_nullable
+as String?,background_pic: freezed == background_pic ? _self.background_pic : background_pic // ignore: cast_nullable_to_non_nullable
+as String?,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
+as String?,created_at: null == created_at ? _self.created_at : created_at // ignore: cast_nullable_to_non_nullable
+as DateTime,updated_at: null == updated_at ? _self.updated_at : updated_at // ignore: cast_nullable_to_non_nullable
 as DateTime,
   ));
 }
@@ -158,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String username,  String email,  String? fullName,  String? profilePic,  bool isMain,  String? bio,  DateTime createdAt,  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String username,  String email,  String? full_name,  String? profile_pic,  int is_main,  String? color_code,  String? background_color,  String? background_pic,  String? bio,  DateTime created_at,  DateTime updated_at)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _User() when $default != null:
-return $default(_that.id,_that.username,_that.email,_that.fullName,_that.profilePic,_that.isMain,_that.bio,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.username,_that.email,_that.full_name,_that.profile_pic,_that.is_main,_that.color_code,_that.background_color,_that.background_pic,_that.bio,_that.created_at,_that.updated_at);case _:
   return orElse();
 
 }
@@ -179,10 +182,10 @@ return $default(_that.id,_that.username,_that.email,_that.fullName,_that.profile
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String username,  String email,  String? fullName,  String? profilePic,  bool isMain,  String? bio,  DateTime createdAt,  DateTime updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String username,  String email,  String? full_name,  String? profile_pic,  int is_main,  String? color_code,  String? background_color,  String? background_pic,  String? bio,  DateTime created_at,  DateTime updated_at)  $default,) {final _that = this;
 switch (_that) {
 case _User():
-return $default(_that.id,_that.username,_that.email,_that.fullName,_that.profilePic,_that.isMain,_that.bio,_that.createdAt,_that.updatedAt);}
+return $default(_that.id,_that.username,_that.email,_that.full_name,_that.profile_pic,_that.is_main,_that.color_code,_that.background_color,_that.background_pic,_that.bio,_that.created_at,_that.updated_at);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -196,10 +199,10 @@ return $default(_that.id,_that.username,_that.email,_that.fullName,_that.profile
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String username,  String email,  String? fullName,  String? profilePic,  bool isMain,  String? bio,  DateTime createdAt,  DateTime updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String username,  String email,  String? full_name,  String? profile_pic,  int is_main,  String? color_code,  String? background_color,  String? background_pic,  String? bio,  DateTime created_at,  DateTime updated_at)?  $default,) {final _that = this;
 switch (_that) {
 case _User() when $default != null:
-return $default(_that.id,_that.username,_that.email,_that.fullName,_that.profilePic,_that.isMain,_that.bio,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.username,_that.email,_that.full_name,_that.profile_pic,_that.is_main,_that.color_code,_that.background_color,_that.background_pic,_that.bio,_that.created_at,_that.updated_at);case _:
   return null;
 
 }
@@ -211,18 +214,21 @@ return $default(_that.id,_that.username,_that.email,_that.fullName,_that.profile
 @JsonSerializable()
 
 class _User implements User {
-  const _User({required this.id, required this.username, required this.email, this.fullName, this.profilePic, this.isMain = false, this.bio, required this.createdAt, required this.updatedAt});
+  const _User({required this.id, required this.username, required this.email, this.full_name, this.profile_pic, this.is_main = 0, this.color_code, this.background_color, this.background_pic, this.bio, required this.created_at, required this.updated_at});
   factory _User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
 
 @override final  int id;
 @override final  String username;
 @override final  String email;
-@override final  String? fullName;
-@override final  String? profilePic;
-@override@JsonKey() final  bool isMain;
+@override final  String? full_name;
+@override final  String? profile_pic;
+@override@JsonKey() final  int is_main;
+@override final  String? color_code;
+@override final  String? background_color;
+@override final  String? background_pic;
 @override final  String? bio;
-@override final  DateTime createdAt;
-@override final  DateTime updatedAt;
+@override final  DateTime created_at;
+@override final  DateTime updated_at;
 
 /// Create a copy of User
 /// with the given fields replaced by the non-null parameter values.
@@ -237,16 +243,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _User&&(identical(other.id, id) || other.id == id)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.profilePic, profilePic) || other.profilePic == profilePic)&&(identical(other.isMain, isMain) || other.isMain == isMain)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _User&&(identical(other.id, id) || other.id == id)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.full_name, full_name) || other.full_name == full_name)&&(identical(other.profile_pic, profile_pic) || other.profile_pic == profile_pic)&&(identical(other.is_main, is_main) || other.is_main == is_main)&&(identical(other.color_code, color_code) || other.color_code == color_code)&&(identical(other.background_color, background_color) || other.background_color == background_color)&&(identical(other.background_pic, background_pic) || other.background_pic == background_pic)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.created_at, created_at) || other.created_at == created_at)&&(identical(other.updated_at, updated_at) || other.updated_at == updated_at));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,username,email,fullName,profilePic,isMain,bio,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,username,email,full_name,profile_pic,is_main,color_code,background_color,background_pic,bio,created_at,updated_at);
 
 @override
 String toString() {
-  return 'User(id: $id, username: $username, email: $email, fullName: $fullName, profilePic: $profilePic, isMain: $isMain, bio: $bio, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'User(id: $id, username: $username, email: $email, full_name: $full_name, profile_pic: $profile_pic, is_main: $is_main, color_code: $color_code, background_color: $background_color, background_pic: $background_pic, bio: $bio, created_at: $created_at, updated_at: $updated_at)';
 }
 
 
@@ -257,7 +263,7 @@ abstract mixin class _$UserCopyWith<$Res> implements $UserCopyWith<$Res> {
   factory _$UserCopyWith(_User value, $Res Function(_User) _then) = __$UserCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String username, String email, String? fullName, String? profilePic, bool isMain, String? bio, DateTime createdAt, DateTime updatedAt
+ int id, String username, String email, String? full_name, String? profile_pic, int is_main, String? color_code, String? background_color, String? background_pic, String? bio, DateTime created_at, DateTime updated_at
 });
 
 
@@ -274,17 +280,20 @@ class __$UserCopyWithImpl<$Res>
 
 /// Create a copy of User
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? username = null,Object? email = null,Object? fullName = freezed,Object? profilePic = freezed,Object? isMain = null,Object? bio = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? username = null,Object? email = null,Object? full_name = freezed,Object? profile_pic = freezed,Object? is_main = null,Object? color_code = freezed,Object? background_color = freezed,Object? background_pic = freezed,Object? bio = freezed,Object? created_at = null,Object? updated_at = null,}) {
   return _then(_User(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,fullName: freezed == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
-as String?,profilePic: freezed == profilePic ? _self.profilePic : profilePic // ignore: cast_nullable_to_non_nullable
-as String?,isMain: null == isMain ? _self.isMain : isMain // ignore: cast_nullable_to_non_nullable
-as bool,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
-as String?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as String,full_name: freezed == full_name ? _self.full_name : full_name // ignore: cast_nullable_to_non_nullable
+as String?,profile_pic: freezed == profile_pic ? _self.profile_pic : profile_pic // ignore: cast_nullable_to_non_nullable
+as String?,is_main: null == is_main ? _self.is_main : is_main // ignore: cast_nullable_to_non_nullable
+as int,color_code: freezed == color_code ? _self.color_code : color_code // ignore: cast_nullable_to_non_nullable
+as String?,background_color: freezed == background_color ? _self.background_color : background_color // ignore: cast_nullable_to_non_nullable
+as String?,background_pic: freezed == background_pic ? _self.background_pic : background_pic // ignore: cast_nullable_to_non_nullable
+as String?,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
+as String?,created_at: null == created_at ? _self.created_at : created_at // ignore: cast_nullable_to_non_nullable
+as DateTime,updated_at: null == updated_at ? _self.updated_at : updated_at // ignore: cast_nullable_to_non_nullable
 as DateTime,
   ));
 }

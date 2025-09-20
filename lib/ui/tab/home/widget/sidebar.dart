@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/data/models/channel/channel.dart';
+import 'package:mob_disocrd/data/service/service.dart';
 import 'package:mob_disocrd/ui/tab/home/provider/server.dart';
 import 'sidebar_item.dart';
 
@@ -68,12 +69,48 @@ class _SidebarState extends ConsumerState<Sidebar> {
             loading: () => Center(
               child: CircularProgressIndicator(color: DiscordTheme.brand),
             ),
+
             data: (data) {
-              return ListView.builder(
+              return ReorderableListView.builder(
                 itemCount: data.length + 2,
+                onReorder: (oldIndex, newIndex) {
+                  if (oldIndex == 0 || oldIndex == data.length + 1) return;
+                  if (newIndex == 0 || newIndex == data.length + 2) return;
+
+                  if (newIndex > oldIndex) newIndex -= 1;
+                  print('new index $newIndex');
+                  setState(() {
+                    final channel = data[oldIndex - 1];
+
+                    final movedItem = data.removeAt(oldIndex - 1);
+                    data.insert(newIndex - 1, movedItem);
+                    Services.channel.updateChannelPosition(data);
+                  });
+                },
+                proxyDecorator:
+                    (Widget child, int index, Animation<double> animation) {
+                      return Material(
+                        elevation: 6,
+                        color: Colors.transparent,
+                        child: AnimatedBuilder(
+                          animation: animation,
+                          builder: (context, child) {
+                            return Container(
+                              decoration: BoxDecoration(
+                                color: Colors.transparent,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: child,
+                            );
+                          },
+                          child: child,
+                        ),
+                      );
+                    },
                 itemBuilder: (context, index) {
                   if (index == 0) {
                     return Padding(
+                      key: ValueKey('##default-0'),
                       padding: EdgeInsets.symmetric(
                         vertical: 4.h,
                         horizontal: 4.w,
@@ -95,6 +132,7 @@ class _SidebarState extends ConsumerState<Sidebar> {
                     );
                   } else if (index == data.length + 1) {
                     return Padding(
+                      key: ValueKey('default-${data.length + 1}'),
                       padding: EdgeInsets.symmetric(
                         vertical: 4.h,
                         horizontal: 4.w,
@@ -119,6 +157,7 @@ class _SidebarState extends ConsumerState<Sidebar> {
                   } else {
                     final itemIndex = index - 1;
                     return Padding(
+                      key: ValueKey('default-$itemIndex'),
                       padding: EdgeInsets.symmetric(
                         vertical: 4.h,
                         horizontal: 4.w,

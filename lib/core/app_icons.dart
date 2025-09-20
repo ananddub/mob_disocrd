@@ -3,6 +3,7 @@ class AppIcons {
   static const String logo = 'assets/icons/ic_logo_round.png';
   static const String logoSquare = 'assets/icons/ic_logo_square.png';
   static const String logoForeground = 'assets/icons/ic_logo_foreground.png';
+  static const String img_log_dark = 'assets/icons/img_logo_dark.png';
 
   static const String home = 'assets/icons/home.png';
   // App Variants

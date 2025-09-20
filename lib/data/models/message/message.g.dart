@@ -6,22 +6,24 @@ part of 'message.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_Message _$MessageFromJson(Map<String, dynamic> json) => _Message(
-  id: (json['id'] as num).toInt(),
-  userId: (json['userId'] as num).toInt(),
-  senderId: (json['senderId'] as num).toInt(),
-  replyToMessageId: (json['replyToMessageId'] as num?)?.toInt(),
-  content: json['content'] as String,
-  isRead: json['isRead'] as bool? ?? false,
-  createdAt: DateTime.parse(json['createdAt'] as String),
-);
+_MessageModel _$MessageModelFromJson(Map<String, dynamic> json) =>
+    _MessageModel(
+      id: (json['id'] as num).toInt(),
+      user_id: (json['user_id'] as num).toInt(),
+      sender_id: (json['sender_id'] as num).toInt(),
+      reply_to_message_id: (json['reply_to_message_id'] as num?)?.toInt(),
+      content: json['content'] as String,
+      isRead: (json['isRead'] as num?)?.toInt() ?? 0,
+      created_at: DateTime.parse(json['created_at'] as String),
+    );
 
-Map<String, dynamic> _$MessageToJson(_Message instance) => <String, dynamic>{
-  'id': instance.id,
-  'userId': instance.userId,
-  'senderId': instance.senderId,
-  'replyToMessageId': instance.replyToMessageId,
-  'content': instance.content,
-  'isRead': instance.isRead,
-  'createdAt': instance.createdAt.toIso8601String(),
-};
+Map<String, dynamic> _$MessageModelToJson(_MessageModel instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'user_id': instance.user_id,
+      'sender_id': instance.sender_id,
+      'reply_to_message_id': instance.reply_to_message_id,
+      'content': instance.content,
+      'isRead': instance.isRead,
+      'created_at': instance.created_at.toIso8601String(),
+    };

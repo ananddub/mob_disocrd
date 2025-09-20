@@ -11,6 +11,7 @@ sealed class Friend with _$Friend {
     required int friendId,
     @Default(false) bool isAccepted,
     @Default(false) bool isBlocked,
+    @Default(true) bool isPending,
     @Default(false) bool isFavorite,
     @Default(false) bool isRejected,
     required String status,

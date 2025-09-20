@@ -5,7 +5,7 @@ class TextChannel {
   Future<void> init() async {
     final db = DatabaseHelper.instance;
     db?.execute('''
-        create table $tablename (
+        create table if not exists $tablename (
             id serial primary key,
             group_id int references text_group(id) on delete cascade,
             topic       varchar(100),

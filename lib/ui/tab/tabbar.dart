@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/ui/tab/home/home.dart';
 import 'package:mob_disocrd/ui/tab/notifcation/notification.dart';
+import 'package:mob_disocrd/ui/tab/user/avtar.dart';
 import 'package:mob_disocrd/ui/tab/you/you.dart';
 
 class TabBarLayout extends ConsumerStatefulWidget {
@@ -52,11 +53,27 @@ class _TabBarLayoutState extends ConsumerState<TabBarLayout> {
                 label: 'Home',
               ),
               BottomNavigationBarItem(
-                icon: Icon(Icons.notifications),
+                icon: Icon(Icons.notifications, size: 22.sp),
                 label: 'Notification',
               ),
               BottomNavigationBarItem(
-                icon: Image.asset(AppIcons.logoMain, width: 18.w, height: 19.h),
+                icon: Container(
+                  width: 26.w,
+                  height: 26.h,
+                  child: Stack(
+                    children: [
+                      UserImage(),
+                      Container(
+                        decoration: BoxDecoration(
+                          color: _selectedIndex == 2
+                              ? Colors.transparent
+                              : Colors.black38,
+                          borderRadius: BorderRadius.circular(100.r),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
                 label: 'You',
               ),
             ],

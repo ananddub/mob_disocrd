@@ -6,21 +6,21 @@ class MessageService {
   factory MessageService() => _instance;
   MessageService._internal();
 
-  Future<int?> createMessage(Message message) async {
+  Future<int?> createMessage(MessageModel message) async {
     return await Tables.message.create(message.toJson());
   }
 
-  Future<List<Message>> getAllMessages() async {
+  Future<List<MessageModel>> getAllMessages() async {
     final result = await Tables.message.getAll();
-    return result?.map((json) => Message.fromJson(json)).toList() ?? [];
+    return result?.map((json) => MessageModel.fromJson(json)).toList() ?? [];
   }
 
-  Future<Message?> getMessageById(int id) async {
-    final result = await Tables.message.getById(id);
-    return result != null ? Message.fromJson(result) : null;
+  Future<List<MessageModel>?> getMessageByUserId(int id) async {
+    final result = await Tables.message.getUserById(id);
+    return result?.map((x) => MessageModel.fromJson(x)).toList();
   }
 
-  Future<int?> updateMessage(int id, Message message) async {
+  Future<int?> updateMessage(int id, MessageModel message) async {
     return await Tables.message.update(id, message.toJson());
   }
 

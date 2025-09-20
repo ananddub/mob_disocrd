@@ -14,7 +14,7 @@ import 'package:mob_disocrd/data/repository/local/sync.dart';
 
 class Tables {
   static final channel = Channel();
-  static final user = User();
+  static final user = UserRepo();
   static final message = Message();
   static final textChannel = TextChannel();
   static final textMessage = TextMessage();

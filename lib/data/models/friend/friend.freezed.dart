@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Friend {
 
- int get id; int? get userId; int get friendId; bool get isAccepted; bool get isBlocked; bool get isFavorite; bool get isRejected; String get status; DateTime get createdAt; DateTime get updatedAt;
+ int get id; int? get userId; int get friendId; bool get isAccepted; bool get isBlocked; bool get isPending; bool get isFavorite; bool get isRejected; String get status; DateTime get createdAt; DateTime get updatedAt;
 /// Create a copy of Friend
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $FriendCopyWith<Friend> get copyWith => _$FriendCopyWithImpl<Friend>(this as Fri
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Friend&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.friendId, friendId) || other.friendId == friendId)&&(identical(other.isAccepted, isAccepted) || other.isAccepted == isAccepted)&&(identical(other.isBlocked, isBlocked) || other.isBlocked == isBlocked)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite)&&(identical(other.isRejected, isRejected) || other.isRejected == isRejected)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Friend&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.friendId, friendId) || other.friendId == friendId)&&(identical(other.isAccepted, isAccepted) || other.isAccepted == isAccepted)&&(identical(other.isBlocked, isBlocked) || other.isBlocked == isBlocked)&&(identical(other.isPending, isPending) || other.isPending == isPending)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite)&&(identical(other.isRejected, isRejected) || other.isRejected == isRejected)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,userId,friendId,isAccepted,isBlocked,isFavorite,isRejected,status,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,userId,friendId,isAccepted,isBlocked,isPending,isFavorite,isRejected,status,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'Friend(id: $id, userId: $userId, friendId: $friendId, isAccepted: $isAccepted, isBlocked: $isBlocked, isFavorite: $isFavorite, isRejected: $isRejected, status: $status, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'Friend(id: $id, userId: $userId, friendId: $friendId, isAccepted: $isAccepted, isBlocked: $isBlocked, isPending: $isPending, isFavorite: $isFavorite, isRejected: $isRejected, status: $status, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $FriendCopyWith<$Res>  {
   factory $FriendCopyWith(Friend value, $Res Function(Friend) _then) = _$FriendCopyWithImpl;
 @useResult
 $Res call({
- int id, int? userId, int friendId, bool isAccepted, bool isBlocked, bool isFavorite, bool isRejected, String status, DateTime createdAt, DateTime updatedAt
+ int id, int? userId, int friendId, bool isAccepted, bool isBlocked, bool isPending, bool isFavorite, bool isRejected, String status, DateTime createdAt, DateTime updatedAt
 });
 
 
@@ -65,13 +65,14 @@ class _$FriendCopyWithImpl<$Res>
 
 /// Create a copy of Friend
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = freezed,Object? friendId = null,Object? isAccepted = null,Object? isBlocked = null,Object? isFavorite = null,Object? isRejected = null,Object? status = null,Object? createdAt = null,Object? updatedAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = freezed,Object? friendId = null,Object? isAccepted = null,Object? isBlocked = null,Object? isPending = null,Object? isFavorite = null,Object? isRejected = null,Object? status = null,Object? createdAt = null,Object? updatedAt = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,userId: freezed == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as int?,friendId: null == friendId ? _self.friendId : friendId // ignore: cast_nullable_to_non_nullable
 as int,isAccepted: null == isAccepted ? _self.isAccepted : isAccepted // ignore: cast_nullable_to_non_nullable
 as bool,isBlocked: null == isBlocked ? _self.isBlocked : isBlocked // ignore: cast_nullable_to_non_nullable
+as bool,isPending: null == isPending ? _self.isPending : isPending // ignore: cast_nullable_to_non_nullable
 as bool,isFavorite: null == isFavorite ? _self.isFavorite : isFavorite // ignore: cast_nullable_to_non_nullable
 as bool,isRejected: null == isRejected ? _self.isRejected : isRejected // ignore: cast_nullable_to_non_nullable
 as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
@@ -159,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int? userId,  int friendId,  bool isAccepted,  bool isBlocked,  bool isFavorite,  bool isRejected,  String status,  DateTime createdAt,  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int? userId,  int friendId,  bool isAccepted,  bool isBlocked,  bool isPending,  bool isFavorite,  bool isRejected,  String status,  DateTime createdAt,  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Friend() when $default != null:
-return $default(_that.id,_that.userId,_that.friendId,_that.isAccepted,_that.isBlocked,_that.isFavorite,_that.isRejected,_that.status,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.userId,_that.friendId,_that.isAccepted,_that.isBlocked,_that.isPending,_that.isFavorite,_that.isRejected,_that.status,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -180,10 +181,10 @@ return $default(_that.id,_that.userId,_that.friendId,_that.isAccepted,_that.isBl
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int? userId,  int friendId,  bool isAccepted,  bool isBlocked,  bool isFavorite,  bool isRejected,  String status,  DateTime createdAt,  DateTime updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int? userId,  int friendId,  bool isAccepted,  bool isBlocked,  bool isPending,  bool isFavorite,  bool isRejected,  String status,  DateTime createdAt,  DateTime updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _Friend():
-return $default(_that.id,_that.userId,_that.friendId,_that.isAccepted,_that.isBlocked,_that.isFavorite,_that.isRejected,_that.status,_that.createdAt,_that.updatedAt);}
+return $default(_that.id,_that.userId,_that.friendId,_that.isAccepted,_that.isBlocked,_that.isPending,_that.isFavorite,_that.isRejected,_that.status,_that.createdAt,_that.updatedAt);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -197,10 +198,10 @@ return $default(_that.id,_that.userId,_that.friendId,_that.isAccepted,_that.isBl
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int? userId,  int friendId,  bool isAccepted,  bool isBlocked,  bool isFavorite,  bool isRejected,  String status,  DateTime createdAt,  DateTime updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int? userId,  int friendId,  bool isAccepted,  bool isBlocked,  bool isPending,  bool isFavorite,  bool isRejected,  String status,  DateTime createdAt,  DateTime updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _Friend() when $default != null:
-return $default(_that.id,_that.userId,_that.friendId,_that.isAccepted,_that.isBlocked,_that.isFavorite,_that.isRejected,_that.status,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.userId,_that.friendId,_that.isAccepted,_that.isBlocked,_that.isPending,_that.isFavorite,_that.isRejected,_that.status,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -212,7 +213,7 @@ return $default(_that.id,_that.userId,_that.friendId,_that.isAccepted,_that.isBl
 @JsonSerializable()
 
 class _Friend implements Friend {
-  const _Friend({required this.id, this.userId, required this.friendId, this.isAccepted = false, this.isBlocked = false, this.isFavorite = false, this.isRejected = false, required this.status, required this.createdAt, required this.updatedAt});
+  const _Friend({required this.id, this.userId, required this.friendId, this.isAccepted = false, this.isBlocked = false, this.isPending = true, this.isFavorite = false, this.isRejected = false, required this.status, required this.createdAt, required this.updatedAt});
   factory _Friend.fromJson(Map<String, dynamic> json) => _$FriendFromJson(json);
 
 @override final  int id;
@@ -220,6 +221,7 @@ class _Friend implements Friend {
 @override final  int friendId;
 @override@JsonKey() final  bool isAccepted;
 @override@JsonKey() final  bool isBlocked;
+@override@JsonKey() final  bool isPending;
 @override@JsonKey() final  bool isFavorite;
 @override@JsonKey() final  bool isRejected;
 @override final  String status;
@@ -239,16 +241,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Friend&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.friendId, friendId) || other.friendId == friendId)&&(identical(other.isAccepted, isAccepted) || other.isAccepted == isAccepted)&&(identical(other.isBlocked, isBlocked) || other.isBlocked == isBlocked)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite)&&(identical(other.isRejected, isRejected) || other.isRejected == isRejected)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Friend&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.friendId, friendId) || other.friendId == friendId)&&(identical(other.isAccepted, isAccepted) || other.isAccepted == isAccepted)&&(identical(other.isBlocked, isBlocked) || other.isBlocked == isBlocked)&&(identical(other.isPending, isPending) || other.isPending == isPending)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite)&&(identical(other.isRejected, isRejected) || other.isRejected == isRejected)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,userId,friendId,isAccepted,isBlocked,isFavorite,isRejected,status,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,userId,friendId,isAccepted,isBlocked,isPending,isFavorite,isRejected,status,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'Friend(id: $id, userId: $userId, friendId: $friendId, isAccepted: $isAccepted, isBlocked: $isBlocked, isFavorite: $isFavorite, isRejected: $isRejected, status: $status, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'Friend(id: $id, userId: $userId, friendId: $friendId, isAccepted: $isAccepted, isBlocked: $isBlocked, isPending: $isPending, isFavorite: $isFavorite, isRejected: $isRejected, status: $status, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -259,7 +261,7 @@ abstract mixin class _$FriendCopyWith<$Res> implements $FriendCopyWith<$Res> {
   factory _$FriendCopyWith(_Friend value, $Res Function(_Friend) _then) = __$FriendCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int? userId, int friendId, bool isAccepted, bool isBlocked, bool isFavorite, bool isRejected, String status, DateTime createdAt, DateTime updatedAt
+ int id, int? userId, int friendId, bool isAccepted, bool isBlocked, bool isPending, bool isFavorite, bool isRejected, String status, DateTime createdAt, DateTime updatedAt
 });
 
 
@@ -276,13 +278,14 @@ class __$FriendCopyWithImpl<$Res>
 
 /// Create a copy of Friend
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = freezed,Object? friendId = null,Object? isAccepted = null,Object? isBlocked = null,Object? isFavorite = null,Object? isRejected = null,Object? status = null,Object? createdAt = null,Object? updatedAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = freezed,Object? friendId = null,Object? isAccepted = null,Object? isBlocked = null,Object? isPending = null,Object? isFavorite = null,Object? isRejected = null,Object? status = null,Object? createdAt = null,Object? updatedAt = null,}) {
   return _then(_Friend(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,userId: freezed == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as int?,friendId: null == friendId ? _self.friendId : friendId // ignore: cast_nullable_to_non_nullable
 as int,isAccepted: null == isAccepted ? _self.isAccepted : isAccepted // ignore: cast_nullable_to_non_nullable
 as bool,isBlocked: null == isBlocked ? _self.isBlocked : isBlocked // ignore: cast_nullable_to_non_nullable
+as bool,isPending: null == isPending ? _self.isPending : isPending // ignore: cast_nullable_to_non_nullable
 as bool,isFavorite: null == isFavorite ? _self.isFavorite : isFavorite // ignore: cast_nullable_to_non_nullable
 as bool,isRejected: null == isRejected ? _self.isRejected : isRejected // ignore: cast_nullable_to_non_nullable
 as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable

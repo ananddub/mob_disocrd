@@ -1,21 +1,25 @@
 import 'package:mob_disocrd/data/repository/local/dbhelper.dart';
+import 'package:sqlbrite/sqlbrite.dart';
 
-class User {
+class UserRepo {
   final tablename = 'user';
   Future<void> init() async {
     final db = DatabaseHelper.instance;
     db?.execute('''
-          create table if not exists $tablename (
-              id serial primary key,
-              username varchar(50) not null unique,
-              email varchar(100) not null unique,
-              full_name   varchar(100),
-              profile_pic varchar(255),
-              is_main   boolean default false not null,
-              bio         text,
-              created_at  timestamp default current_timestamp not null,
-              updated_at  timestamp default current_timestamp not null
-          );
+        create table if not exists $tablename (
+            id               serial primary key,
+            username         varchar(50)                           not null unique,
+            email            varchar(100)                          not null unique,
+            full_name        varchar(100),
+            profile_pic      varchar(255),
+            is_main          boolean     default false             not null,
+            bio              text,
+            created_at       timestamp   default current_timestamp not null,
+            updated_at       timestamp   default current_timestamp not null,
+            color_code       VARCHAR(7)  default '#FFFFFF',
+            background_color VARCHAR(30) default 'white',
+            background_pic   TEXT        default NULL
+        )
           ''');
   }
 
@@ -34,9 +38,9 @@ class User {
     return await db?.insert(tablename, data);
   }
 
-  Future<List<Map<String, dynamic>>?> getAll() async {
+  Stream<List<Map<String, dynamic>>> getAll() async* {
     final db = DatabaseHelper.instance;
-    return await db?.query(tablename);
+    yield* db!.createQuery(tablename).mapToList((x) => x);
   }
 
   Future<Map<String, dynamic>?> getById(int id) async {

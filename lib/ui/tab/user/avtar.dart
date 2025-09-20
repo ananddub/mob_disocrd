@@ -38,46 +38,49 @@ class UserImage extends ConsumerWidget {
         break;
     }
 
-    return Container(
-      width: 100.w,
-      height: 100.h,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        image: DecorationImage(
-          image: NetworkImage(displayImageUrl),
-          fit: BoxFit.cover,
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Container(
+        width: 100.w,
+        height: 100.h,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          image: DecorationImage(
+            image: NetworkImage(displayImageUrl),
+            fit: BoxFit.cover,
+          ),
         ),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Transform.translate(
-            offset: Offset(-6.w, -6.h),
-            child: Container(
-              width: 20.w,
-              height: 20.h,
-              decoration: BoxDecoration(
-                color: DiscordTheme.backgroundDarker,
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: Container(
-                  width: 14.w,
-                  height: 14.h,
-                  decoration: BoxDecoration(
-                    color: statusColor,
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: DiscordTheme.backgroundDarker,
-                      width: 1.w,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Transform.translate(
+              offset: Offset(-6.w, -6.h),
+              child: Container(
+                width: 20.w,
+                height: 20.h,
+                decoration: BoxDecoration(
+                  color: DiscordTheme.backgroundDarker,
+                  shape: BoxShape.circle,
+                ),
+                child: Center(
+                  child: Container(
+                    width: 14.w,
+                    height: 14.h,
+                    decoration: BoxDecoration(
+                      color: statusColor,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: DiscordTheme.backgroundDarker,
+                        width: 1.w,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

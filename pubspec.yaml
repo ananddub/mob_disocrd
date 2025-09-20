@@ -44,6 +44,9 @@ dependencies:
   dio: ^5.9.0
   lottie: ^3.3.1
   flutter_screenutil: ^5.9.3
+  sqlbrite: ^2.8.0
+  flutter_advanced_avatar: ^1.5.2
+  avatar_stack: ^3.0.0
 
 dev_dependencies:
   flutter_test:
