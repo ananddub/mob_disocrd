@@ -1,4 +1,5 @@
 import 'package:mob_disocrd/data/repository/local/dbhelper.dart';
+import 'package:sqlbrite/sqlbrite.dart';
 
 class Message {
   final tablename = 'message';
@@ -32,9 +33,15 @@ class Message {
     return await db?.insert(tablename, data);
   }
 
-  Future<List<Map<String, dynamic>>?> getAll() async {
+  Stream<List<Map<String, dynamic>>> getAll() async* {
     final db = DatabaseHelper.instance;
-    return await db?.rawQuery("""
+    if (db == null) {
+      yield [];
+      return;
+    }
+    await for (final query in db.createRawQuery(
+      [tablename],
+      """
         WITH max_messages AS (
             SELECT
                 MIN(sender_id, user_id) AS user_a,
@@ -46,19 +53,28 @@ class Message {
         SELECT m.* FROM $tablename m
         JOIN max_messages t ON m.id = t.max_id
         ORDER BY m.isRead ASC, m.created_at DESC;
-    """, []);
+    """,
+      [],
+    )) {
+      yield await query();
+    }
   }
 
-  Future<List<Map<String, dynamic>>?> getUserById(int id) async {
+  Stream<List<Map<String, dynamic>>> getUserById(int id) async* {
     final db = DatabaseHelper.instance;
-    final result = await db?.query(
-      tablename,
-      where:
-          '(user_id = ? AND sender_id = ?) OR (user_id = ? AND sender_id = ?)',
-      whereArgs: [1, id, id, 1],
-      orderBy: 'created_at ASC',
-    );
-    return result;
+    if (db == null) {
+      yield [];
+      return;
+    }
+    yield* db!
+        .createQuery(
+          tablename,
+          where:
+              '(user_id = ? AND sender_id = ?) OR (user_id = ? AND sender_id = ?)',
+          whereArgs: [1, id, id, 1],
+          orderBy: 'created_at ASC',
+        )
+        .mapToList((x) => x);
   }
 
   Future<int?> update(int id, Map<String, dynamic> data) async {

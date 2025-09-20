@@ -10,14 +10,14 @@ class RoleService {
     return await Tables.role.create(role.toJson());
   }
 
-  Future<List<Role>> getAllRoles() async {
-    final result = await Tables.role.getAll();
-    return result?.map((json) => Role.fromJson(json)).toList() ?? [];
+  Stream<List<Role>> getAllRoles() async* {
+    await for (final result in Tables.role.getAll()) {
+    yield result.map((json) => Role.fromJson(json)).toList(); }
   }
 
-  Future<Role?> getRoleById(int id) async {
-    final result = await Tables.role.getById(id);
-    return result != null ? Role.fromJson(result) : null;
+  Stream<Role?> getRoleById(int id) async* {
+    await for (final result in Tables.role.getById(id)) {
+    yield result != null ? Role.fromJson(result) : null; }
   }
 
   Future<int?> updateRole(int id, Role role) async {

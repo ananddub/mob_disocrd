@@ -10,14 +10,16 @@ class UserService {
     return await Tables.user.create(user.toJson());
   }
 
-  Future<List<User>> getAllUsers() async {
-    final result = await Tables.user.getAll();
-    return result?.map((json) => User.fromJson(json)).toList() ?? [];
+  Stream<List<User>> getAllUsers() async* {
+    await for (final result in Tables.user.getAll()) {
+      yield result.map((json) => User.fromJson(json)).toList();
+    }
   }
 
-  Future<User?> getUserById(int id) async {
-    final result = await Tables.user.getById(id);
-    return result != null ? User.fromJson(result) : null;
+  Stream<User?> getUserById(int id) async* {
+    await for (final result in Tables.user.getById(id)) {
+      yield result != null ? User.fromJson(result) : null;
+    }
   }
 
   Future<int?> updateUser(int id, User user) async {

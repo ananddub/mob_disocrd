@@ -10,14 +10,14 @@ class SyncService {
     return await Tables.sync.create(sync.toJson());
   }
 
-  Future<List<Sync>> getAllSyncs() async {
-    final result = await Tables.sync.getAll();
-    return result?.map((json) => Sync.fromJson(json)).toList() ?? [];
+  Stream<List<Sync>> getAllSyncs() async* {
+    await for (final result in Tables.sync.getAll()) {
+    yield result.map((json) => Sync.fromJson(json)).toList(); }
   }
 
-  Future<Sync?> getSyncById(int id) async {
-    final result = await Tables.sync.getById(id);
-    return result != null ? Sync.fromJson(result) : null;
+  Stream<Sync?> getSyncById(int id) async* {
+    await for (final result in Tables.sync.getById(id)) {
+    yield result != null ? Sync.fromJson(result) : null; }
   }
 
   Future<int?> updateSync(int id, Sync sync) async {

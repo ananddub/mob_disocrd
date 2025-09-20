@@ -13,8 +13,8 @@ class ExpandableList extends ConsumerWidget {
   const ExpandableList({required this.gruop});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return FutureBuilder(
-      future: getTextChannel(gruop.id), // Replace with your actual future
+    return StreamBuilder(
+      stream: getTextChannel(gruop.id), // Replace with your actual future
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return Center(child: CircularProgressIndicator());

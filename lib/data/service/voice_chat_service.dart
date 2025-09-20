@@ -10,14 +10,14 @@ class VoiceChatService {
     return await Tables.voiceChat.create(voiceChat.toJson());
   }
 
-  Future<List<VoiceChat>> getAllVoiceChats() async {
-    final result = await Tables.voiceChat.getAll();
-    return result?.map((json) => VoiceChat.fromJson(json)).toList() ?? [];
+  Stream<List<VoiceChat>> getAllVoiceChats() async* {
+    await for (final result in Tables.voiceChat.getAll()) {
+    yield result.map((json) => VoiceChat.fromJson(json)).toList(); }
   }
 
-  Future<VoiceChat?> getVoiceChatById(int id) async {
-    final result = await Tables.voiceChat.getById(id);
-    return result != null ? VoiceChat.fromJson(result) : null;
+  Stream<VoiceChat?> getVoiceChatById(int id) async* {
+    await for (final result in Tables.voiceChat.getById(id)) {
+    yield result != null ? VoiceChat.fromJson(result) : null; }
   }
 
   Future<int?> updateVoiceChat(int id, VoiceChat voiceChat) async {

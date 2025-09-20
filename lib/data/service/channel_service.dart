@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:mob_disocrd/data/models/channel/channel.dart';
 import 'package:mob_disocrd/data/repository/local/tables.dart';
 
@@ -12,14 +10,14 @@ class ChannelService {
     return await Tables.channel.create(channel.toJson());
   }
 
-  Future<List<Channel>> getAllChannels() async {
-    final result = await Tables.channel.getAll();
-    return result?.map((json) => Channel.fromJson(json)).toList() ?? [];
+  Stream<List<Channel>> getAllChannels() async* {
+    await for (final result in Tables.channel.getAll()) {
+    yield result.map((json) => Channel.fromJson(json)).toList(); }
   }
 
-  Future<Channel?> getChannelById(int id) async {
-    final result = await Tables.channel.getById(id);
-    return result != null ? Channel.fromJson(result) : null;
+  Stream<Channel?> getChannelById(int id) async* {
+    await for (final result in Tables.channel.getById(id)) {
+    yield result != null ? Channel.fromJson(result) : null; }
   }
 
   Future<int?> updateChannel(int id, Channel channel) async {

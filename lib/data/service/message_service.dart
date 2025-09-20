@@ -10,14 +10,15 @@ class MessageService {
     return await Tables.message.create(message.toJson());
   }
 
-  Future<List<MessageModel>> getAllMessages() async {
-    final result = await Tables.message.getAll();
-    return result?.map((json) => MessageModel.fromJson(json)).toList() ?? [];
+  Stream<List<MessageModel>> getAllMessages() async* {
+    await for (final result in Tables.message.getAll()) {
+    yield result.map((json) => MessageModel.fromJson(json)).toList(); }
   }
 
-  Future<List<MessageModel>?> getMessageByUserId(int id) async {
-    final result = await Tables.message.getUserById(id);
-    return result?.map((x) => MessageModel.fromJson(x)).toList();
+  Stream<List<MessageModel>> getMessageByUserId(int id) async* {
+    await for (final result in Tables.message.getUserById(id)) {
+      yield result.map((x) => MessageModel.fromJson(x)).toList();
+    }
   }
 
   Future<int?> updateMessage(int id, MessageModel message) async {

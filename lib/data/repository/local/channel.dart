@@ -42,10 +42,13 @@ class Channel {
         .mapToList((x) => x);
   }
 
-  Future<Map<String, dynamic>?> getById(int id) async {
+  Stream<Map<String, dynamic>?> getById(int id) async* {
     final db = DatabaseHelper.instance;
-    final result = await db?.query(tablename, where: 'id = ?', whereArgs: [id]);
-    return result?.isNotEmpty == true ? result!.first : null;
+    if (db == null) {
+      yield null;
+      return;
+    }
+    yield* db.createQuery(tablename, where: 'id = ?', whereArgs: [id]).mapToList((x) => x).map((list) => list.isNotEmpty ? list.first : null);
   }
 
   Future<int?> update(int id, Map<String, dynamic> data) async {

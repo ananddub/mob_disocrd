@@ -10,14 +10,14 @@ class VoiceChannelService {
     return await Tables.voiceChannel.create(voiceChannel.toJson());
   }
 
-  Future<List<VoiceChannel>> getAllVoiceChannels() async {
-    final result = await Tables.voiceChannel.getAll();
-    return result?.map((json) => VoiceChannel.fromJson(json)).toList() ?? [];
+  Stream<List<VoiceChannel>> getAllVoiceChannels() async* {
+    await for (final result in Tables.voiceChannel.getAll()) {
+    yield result.map((json) => VoiceChannel.fromJson(json)).toList(); }
   }
 
-  Future<VoiceChannel?> getVoiceChannelById(int id) async {
-    final result = await Tables.voiceChannel.getById(id);
-    return result != null ? VoiceChannel.fromJson(result) : null;
+  Stream<VoiceChannel?> getVoiceChannelById(int id) async* {
+    await for (final result in Tables.voiceChannel.getById(id)) {
+    yield result != null ? VoiceChannel.fromJson(result) : null; }
   }
 
   Future<int?> updateVoiceChannel(int id, VoiceChannel voiceChannel) async {

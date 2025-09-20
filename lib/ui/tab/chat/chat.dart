@@ -8,12 +8,10 @@ import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/data/models/message/message.dart';
 import 'package:mob_disocrd/data/models/user/user.dart';
-import 'package:mob_disocrd/data/repository/local/message.dart';
 import 'package:mob_disocrd/data/service/service.dart';
 import 'package:mob_disocrd/ui/tab/chat/widget/bottom_sheet.dart';
 import 'package:mob_disocrd/ui/tab/chat/widget/chat_item.dart';
 import 'package:mob_disocrd/ui/tab/chat/widget/user.dart';
-import 'package:mob_disocrd/ui/tab/home/provider/server.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/message_list_item.dart';
 
 class ChatScreen extends ConsumerWidget {
@@ -177,8 +175,8 @@ class ChatScreen extends ConsumerWidget {
           Expanded(
             child: Container(
               color: DiscordTheme.backgroundDarker,
-              child: FutureBuilder(
-                future: Services.message.getMessageByUserId(user.id),
+              child: StreamBuilder<List<MessageModel>>(
+                stream: Services.message.getMessageByUserId(user.id),
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return Center(child: CircularProgressIndicator());
@@ -188,7 +186,7 @@ class ChatScreen extends ConsumerWidget {
                   } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
                     return Center(child: Text('No messages found'));
                   } else {
-                    final List<MessageModel> messages = snapshot?.data ?? [];
+                    final List<MessageModel> messages = snapshot.data ?? [];
                     return SingleChildScrollView(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.end,

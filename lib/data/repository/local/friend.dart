@@ -1,5 +1,6 @@
 import 'package:mob_disocrd/data/repository/local/dbhelper.dart';
 import 'package:mob_disocrd/data/repository/local/user.dart';
+import 'package:sqlbrite/sqlbrite.dart';
 
 class Friend {
   final tablename = 'freind';
@@ -39,27 +40,46 @@ class Friend {
     return await db?.insert(tablename, data);
   }
 
-  Future<List<Map<String, dynamic>>?> getAll() async {
+  Stream<List<Map<String, dynamic>>> getAll() async* {
     final db = DatabaseHelper.instance;
-    return await db?.query(tablename);
+    if (db == null) {
+      yield [];
+      return;
+    }
+    yield* db!.createQuery(tablename).mapToList((x) => x);
   }
 
-  Future<List<Map<String, dynamic>>?> getFreinds() async {
+  Stream<List<Map<String, dynamic>>> getFreinds() async* {
     final db = DatabaseHelper.instance;
+    if (db == null) {
+      yield [];
+      return;
+    }
     final user = UserRepo().tablename;
-    return await db?.rawQuery('''
+    await for (final query in db.createRawQuery(
+      [tablename, user],
+      '''
             select u.* from $tablename f
                 left join $user u on u.id = f.user_id
             where f.friend_id = (select id from $user where is_main=true ) and u.is_main = false and
                 f.is_accepted = true and f.is_blocked = false and f.is_rejected = false
             order by f.created_at desc;
-        ''', []);
+        ''',
+      [],
+    ))
+      ;
   }
 
-  Future<Map<String, dynamic>?> getById(int id) async {
+  Stream<Map<String, dynamic>?> getById(int id) async* {
     final db = DatabaseHelper.instance;
-    final result = await db?.query(tablename, where: 'id = ?', whereArgs: [id]);
-    return result?.isNotEmpty == true ? result!.first : null;
+    if (db == null) {
+      yield null;
+      return;
+    }
+    yield* db!
+        .createQuery(tablename, where: 'id = ?', whereArgs: [id])
+        .mapToList((x) => x)
+        .map((list) => list.isNotEmpty ? list.first : null);
   }
 
   Future<int?> update(int id, Map<String, dynamic> data) async {

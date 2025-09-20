@@ -10,14 +10,16 @@ class TextChannelService {
     return await Tables.textChannel.create(textChannel.toJson());
   }
 
-  Future<List<TextChannel>> getAllTextChannels() async {
-    final result = await Tables.textChannel.getAll();
-    return result?.map((json) => TextChannel.fromJson(json)).toList() ?? [];
+  Stream<List<TextChannel>> getAllTextChannels() async* {
+    await for (final result in Tables.textChannel.getAll()) {
+    yield result.map((json) => TextChannel.fromJson(json)).toList();
+    }
   }
 
-  Future<List<TextChannel>?> getTextChannelById(int id) async {
-    final result = await Tables.textChannel.getById(id);
-    return result?.map((json) => TextChannel.fromJson(json)).toList();
+  Stream<TextChannel?> getTextChannelById(int id) async* {
+    await for (final result in Tables.textChannel.getById(id)) {
+      yield result != null ? TextChannel.fromJson(result) : null;
+    }
   }
 
   Future<int?> updateTextChannel(int id, TextChannel textChannel) async {

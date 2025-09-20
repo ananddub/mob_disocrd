@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/data/models/message/message.dart';
 import 'package:mob_disocrd/data/models/user/user.dart';
-import 'package:mob_disocrd/data/repository/local/user.dart';
 import 'package:mob_disocrd/ui/tab/home/provider/server.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/message_list_item.dart';
 
@@ -16,27 +15,29 @@ class ChatItem extends ConsumerWidget {
     : super(key: key);
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final default_user = ref
-        .watch(userProvder(1))
-        .whenData((value) => value)
-        .value;
+    final defaultUserAsync = ref.watch(userProvder(1));
+    final defaultUser = defaultUserAsync.value;
+    if (defaultUser == null) {
+      // Show a placeholder or loading indicator if user is not loaded yet
+      return SizedBox.shrink();
+    }
     return Container(
       padding: EdgeInsets.only(left: 4.w, right: 4.w, bottom: 10.w, top: 10.w),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          default_user!.id == message.sender_id
+          defaultUser.id == message.sender_id
               ? Container(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: hexToColor(default_user.color_code),
+                    color: hexToColor(defaultUser.color_code),
                   ),
                   padding: EdgeInsets.all(10),
                   child: CircleAvatar(
                     backgroundColor: Colors.transparent,
                     radius: 9.r,
-                    child: default_user.profile_pic != null
-                        ? Image.network(default_user.profile_pic!)
+                    child: defaultUser.profile_pic != null
+                        ? Image.network(defaultUser.profile_pic!)
                         : Image.asset(AppIcons.img_log_dark),
                   ),
                 )
@@ -60,8 +61,8 @@ class ChatItem extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  default_user.id == message.sender_id
-                      ? default_user.username
+                  defaultUser.id == message.sender_id
+                      ? defaultUser.username
                       : user.username,
                   style: TextStyle(
                     color: Colors.white,

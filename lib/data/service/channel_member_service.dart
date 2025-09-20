@@ -10,14 +10,14 @@ class ChannelMemberService {
     return await Tables.channelMember.create(channelMember.toJson());
   }
 
-  Future<List<ChannelMember>> getAllChannelMembers() async {
-    final result = await Tables.channelMember.getAll();
-    return result?.map((json) => ChannelMember.fromJson(json)).toList() ?? [];
+  Stream<List<ChannelMember>> getAllChannelMembers() async* {
+    await for (final result in Tables.channelMember.getAll()) {
+    yield result.map((json) => ChannelMember.fromJson(json)).toList(); }
   }
 
-  Future<ChannelMember?> getChannelMemberById(int id) async {
-    final result = await Tables.channelMember.getById(id);
-    return result != null ? ChannelMember.fromJson(result) : null;
+  Stream<ChannelMember?> getChannelMemberById(int id) async* {
+    await for (final result in Tables.channelMember.getById(id)) {
+    yield result != null ? ChannelMember.fromJson(result) : null; }
   }
 
   Future<int?> updateChannelMember(int id, ChannelMember channelMember) async {

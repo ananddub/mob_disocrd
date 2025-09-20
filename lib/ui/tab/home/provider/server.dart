@@ -9,62 +9,69 @@ import 'package:mob_disocrd/data/service/service.dart';
 import 'package:mob_disocrd/data/service/text_channel_service.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/sidebar.dart';
 
-final serverProvider = FutureProvider<List<Channel>>((ref) async {
+final serverProvider = StreamProvider<List<Channel>>((ref) async* {
   try {
-    final channels = await Services.channel.getAllChannels();
-    // debugPrint("your channel $channels");
-    if (channels == null) {
-      return [];
+    await for (final channels in Services.channel.getAllChannels()) {
+      yield channels;
     }
-    return channels;
   } catch (e) {
     debugPrint("error in server provider $e");
-    return [];
+    yield [];
   }
 });
 
-Future<List<TextGroup>> getGroup(WidgetRef ref) async {
+Stream<List<TextGroup>> getGroup(WidgetRef ref) async* {
   try {
     final actchannel = ref.read(activeChannel);
-    final topics = await Services.textGroup.getTextGroupById(actchannel!.id);
-    if (topics == null) {
-      return [];
+    await for (final textGroup in Services.textGroup.getTextGroupById(
+      actchannel!.id,
+    )) {
+      if (textGroup != null) {
+        yield [textGroup];
+      } else {
+        yield [];
+      }
     }
-    return topics;
   } catch (e) {
     debugPrint("error in topics provider $e");
-    return [];
+    yield [];
   }
 }
 
-Future<List<TextChannel>> getTextChannel(id) async {
+Stream<List<TextChannel>> getTextChannel(id) async* {
   try {
-    final textchannels = await Services.textChannel.getTextChannelById(id);
-    if (textchannels == null) {
-      return [];
+    await for (final textChannel in Services.textChannel.getTextChannelById(
+      id,
+    )) {
+      if (textChannel != null) {
+        yield [textChannel];
+      } else {
+        yield [];
+      }
     }
-    return textchannels;
   } catch (e) {
     debugPrint("error in text channel provider $e");
-    return [];
+    yield [];
   }
 }
 
-final messageProvider = FutureProvider<List<MessageModel>>((ref) async {
+final messageProvider = StreamProvider<List<MessageModel>>((ref) async* {
   try {
-    return await Services.message.getAllMessages();
+    await for (final messages in Services.message.getAllMessages()) {
+      yield messages;
+    }
   } catch (e) {
     debugPrint("error in message provider $e");
-    return [];
+    yield [];
   }
 });
 
-final userProvder = FutureProvider.family((ref, int id) async {
+final userProvder = StreamProvider.family((ref, int id) async* {
   try {
-    final user = await Services.user.getUserById(id);
-    return user;
+    await for (final user in Services.user.getUserById(id)) {
+      yield user;
+    }
   } catch (e) {
     debugPrint("error in user provider $e");
-    return null;
   }
 });

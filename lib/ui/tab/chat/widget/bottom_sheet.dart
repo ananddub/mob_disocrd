@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/data/models/user/user.dart';
-import 'package:mob_disocrd/data/repository/local/user.dart';
 import 'package:mob_disocrd/ui/tab/chat/widget/user.dart';
 
 class ChatBottomSheet extends StatelessWidget {

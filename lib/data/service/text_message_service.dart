@@ -10,14 +10,14 @@ class TextMessageService {
     return await Tables.textMessage.create(textMessage.toJson());
   }
 
-  Future<List<TextMessage>> getAllTextMessages() async {
-    final result = await Tables.textMessage.getAll();
-    return result?.map((json) => TextMessage.fromJson(json)).toList() ?? [];
+  Stream<List<TextMessage>> getAllTextMessages() async* {
+    await for (final result in Tables.textMessage.getAll()) {
+    yield result.map((json) => TextMessage.fromJson(json)).toList(); }
   }
 
-  Future<TextMessage?> getTextMessageById(int id) async {
-    final result = await Tables.textMessage.getById(id);
-    return result != null ? TextMessage.fromJson(result) : null;
+  Stream<TextMessage?> getTextMessageById(int id) async* {
+    await for (final result in Tables.textMessage.getById(id)) {
+    yield result != null ? TextMessage.fromJson(result) : null; }
   }
 
   Future<int?> updateTextMessage(int id, TextMessage textMessage) async {

@@ -10,14 +10,16 @@ class TextGroupService {
     return await Tables.textGroup.create(textChannel.toJson());
   }
 
-  Future<List<TextGroup>> getAllTextGroups() async {
-    final result = await Tables.textGroup.getAll();
-    return result?.map((json) => TextGroup.fromJson(json)).toList() ?? [];
+  Stream<List<TextGroup>> getAllTextGroups() async* {
+    await for (final result in Tables.textGroup.getAll()) {
+    yield result.map((json) => TextGroup.fromJson(json)).toList();
+    }
   }
 
-  Future<List<TextGroup>?> getTextGroupById(int id) async {
-    final result = await Tables.textGroup.getById(id);
-    return result?.map((json) => TextGroup.fromJson(json)).toList();
+  Stream<TextGroup?> getTextGroupById(int id) async* {
+    await for (final result in Tables.textGroup.getById(id)) {
+      yield result != null ? TextGroup.fromJson(result) : null;
+    }
   }
 
   Future<int?> updateTextGroup(int id, TextGroup textGroup) async {

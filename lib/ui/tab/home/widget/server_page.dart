@@ -31,8 +31,8 @@ class ServerPage extends ConsumerWidget {
         Expanded(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 0.w),
-            child: FutureBuilder(
-              future: getGroup(ref),
+            child: StreamBuilder(
+              stream: getGroup(ref),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return SizedBox.shrink();

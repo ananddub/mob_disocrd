@@ -10,14 +10,14 @@ class PermissionService {
     return await Tables.permission.create(permission.toJson());
   }
 
-  Future<List<Permission>> getAllPermissions() async {
-    final result = await Tables.permission.getAll();
-    return result?.map((json) => Permission.fromJson(json)).toList() ?? [];
+  Stream<List<Permission>> getAllPermissions() async* {
+    await for (final result in Tables.permission.getAll()) {
+    yield result.map((json) => Permission.fromJson(json)).toList(); }
   }
 
-  Future<Permission?> getPermissionById(int id) async {
-    final result = await Tables.permission.getById(id);
-    return result != null ? Permission.fromJson(result) : null;
+  Stream<Permission?> getPermissionById(int id) async* {
+    await for (final result in Tables.permission.getById(id)) {
+    yield result != null ? Permission.fromJson(result) : null; }
   }
 
   Future<int?> updatePermission(int id, Permission permission) async {

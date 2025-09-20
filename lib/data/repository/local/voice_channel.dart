@@ -1,4 +1,5 @@
 import 'package:mob_disocrd/data/repository/local/dbhelper.dart';
+import 'package:sqlbrite/sqlbrite.dart';
 
 class VoiceChannel {
   final tablename = 'voice_channel';
@@ -31,15 +32,21 @@ class VoiceChannel {
     return await db?.insert(tablename, data);
   }
 
-  Future<List<Map<String, dynamic>>?> getAll() async {
+  Stream<List<Map<String, dynamic>>> getAll() async* {
     final db = DatabaseHelper.instance;
-    return await db?.query(tablename);
+    yield* db!.createQuery(tablename).mapToList((x) => x);
   }
 
-  Future<Map<String, dynamic>?> getById(int id) async {
+  Stream<Map<String, dynamic>?> getById(int id) async* {
     final db = DatabaseHelper.instance;
-    final result = await db?.query(tablename, where: 'id = ?', whereArgs: [id]);
-    return result?.isNotEmpty == true ? result!.first : null;
+    if (db == null) {
+      yield null;
+      return;
+    }
+    yield* db!
+        .createQuery(tablename, where: 'id = ?', whereArgs: [id])
+        .mapToList((x) => x)
+        .map((list) => list.isNotEmpty ? list.first : null);
   }
 
   Future<int?> update(int id, Map<String, dynamic> data) async {
