@@ -7,7 +7,7 @@ class TextMessage {
     final db = DatabaseHelper.instance;
     db?.execute('''
           create table if not exists $tablename (
-              id serial primary key,
+              id integer primary key autoincrement,
               text_channel_id int not null references text_channel on delete cascade,
               sender_id int not null references user on delete cascade,
               reply_to_message_id int references text_message on delete set null,

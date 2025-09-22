@@ -1,3 +1,4 @@
+import 'package:amicons/amicons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -44,12 +45,7 @@ class _TabBarLayoutState extends ConsumerState<TabBarLayout> {
             unselectedFontSize: 10.sp,
             items: <BottomNavigationBarItem>[
               BottomNavigationBarItem(
-                icon: Image.asset(
-                  AppIcons.home,
-                  width: 18.w,
-                  height: 19.h,
-                  color: _selectedIndex == 0 ? Colors.white : Colors.grey,
-                ),
+                icon: Icon(Amicons.iconly_home_fill, size: 22.sp),
                 label: 'Home',
               ),
               BottomNavigationBarItem(

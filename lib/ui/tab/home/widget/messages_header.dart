@@ -7,14 +7,19 @@ class MessagesHeader extends StatelessWidget {
   const MessagesHeader({required this.title, super.key});
   @override
   Widget build(BuildContext context) {
-    return Text(
-      title,
-      style: TextStyle(
-        color: Colors.white,
-        fontFamily: AppFonts.ggsans,
-        fontSize: 14.sp,
-        fontWeight: FontWeight.w800,
-      ),
+    return Row(
+      children: [
+        Text(
+          title,
+          style: TextStyle(
+            color: Colors.white,
+            fontFamily: AppFonts.ggsans,
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        Icon(Icons.keyboard_arrow_right, color: Colors.white, size: 16.sp),
+      ],
     );
   }
 }

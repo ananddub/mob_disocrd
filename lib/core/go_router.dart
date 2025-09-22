@@ -5,6 +5,9 @@ import 'package:mob_disocrd/ui/auth/login.dart';
 import 'package:mob_disocrd/ui/auth/register.dart';
 import 'package:mob_disocrd/ui/auth/splash.dart';
 import 'package:mob_disocrd/ui/auth/welocome.dart';
+import 'package:mob_disocrd/ui/server/about_server_screen.dart';
+import 'package:mob_disocrd/ui/server/create_server_screen.dart';
+import 'package:mob_disocrd/ui/server/finalize_server_screen.dart';
 import 'package:mob_disocrd/ui/tab/chat/chat.dart';
 import 'package:mob_disocrd/ui/tab/tabbar.dart';
 import 'package:path/path.dart';
@@ -32,6 +35,18 @@ final go_router = GoRouter(
         final User user = state.extra as User;
         return ChatScreen(user: user);
       },
+    ),
+    GoRoute(
+      path: AppRoute.createServer,
+      builder: (context, state) => const CreateServerScreen(),
+    ),
+    GoRoute(
+      path: AppRoute.createMyOwn,
+      builder: (context, state) => const AboutServerScreen(),
+    ),
+    GoRoute(
+      path: AppRoute.serverSetup,
+      builder: (context, state) => const FinalizeServerScreen(),
     ),
   ],
 );

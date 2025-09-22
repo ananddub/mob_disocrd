@@ -7,7 +7,7 @@ class VoiceChat {
     final db = DatabaseHelper.instance;
     db?.execute('''
           create table if not exists $tablename (
-              id serial primary key,
+              id integer primary key autoincrement,
               voice_channel_id int not null references voice_channel on delete cascade,
               user_id int not null references user on delete cascade,
               text TEXT not null,

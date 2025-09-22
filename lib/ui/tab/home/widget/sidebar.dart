@@ -1,10 +1,14 @@
+import 'package:amicons/amicons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mob_disocrd/core/app_route.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/data/models/channel/channel.dart';
 import 'package:mob_disocrd/data/service/service.dart';
+import 'package:mob_disocrd/ui/server/create_server_screen.dart';
 import 'package:mob_disocrd/ui/tab/home/provider/server.dart';
 import 'sidebar_item.dart';
 
@@ -116,7 +120,7 @@ class _SidebarState extends ConsumerState<Sidebar> {
                         horizontal: 4.w,
                       ),
                       child: buildSidebarIcon(
-                        icon: Icons.chat_bubble,
+                        icon: Amicons.iconly_chat_fill,
                         color: DiscordTheme.brand,
                         isActive: selectedIndex == 0,
                         below: Divider(
@@ -138,7 +142,9 @@ class _SidebarState extends ConsumerState<Sidebar> {
                         horizontal: 4.w,
                       ),
                       child: GestureDetector(
-                        onTap: () {},
+                        onTap: () {
+                          context.push(AppRoute.createServer);
+                        },
                         child: Container(
                           height: 42.h,
                           width: 40.h,

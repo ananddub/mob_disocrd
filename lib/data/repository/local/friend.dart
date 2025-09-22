@@ -9,7 +9,7 @@ class Friend {
     final db = DatabaseHelper.instance;
     db?.execute('''
           create table if not exists $tablename (
-              id serial primary key,
+              id integer primary key autoincrement,
               user_id int  references user on delete cascade,
               friend_id int not null references user on delete cascade,
               is_accepted boolean default false not null,

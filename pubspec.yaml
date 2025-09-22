@@ -47,6 +47,10 @@ dependencies:
   sqlbrite: ^2.8.0
   flutter_advanced_avatar: ^1.5.2
   avatar_stack: ^3.0.0
+  amicons: ^1.0.1
+  image_picker: ^1.2.0
+  uuid: ^4.5.1
+  rxdart: ^0.28.0
 
 dev_dependencies:
   flutter_test:

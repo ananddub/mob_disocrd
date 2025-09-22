@@ -7,7 +7,7 @@ class Permission {
     final db = DatabaseHelper.instance;
     db?.execute('''
           create table if not exists $tablename (
-              id serial   primary key,
+              id integer primary key autoincrement,
               name        varchar(50) not null unique,
               description text,
               created_at  timestamp default current_timestamp not null,

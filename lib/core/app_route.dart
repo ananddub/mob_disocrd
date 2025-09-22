@@ -23,4 +23,7 @@ class AppRoute {
   static const String help = '/help';
   static const String faq = '/faq';
   static const String feedback = '/feedback';
+  static const String createServer = '/createServer';
+  static const String createMyOwn = '/createMyOwn';
+  static const String serverSetup = '/serverSetup';
 }

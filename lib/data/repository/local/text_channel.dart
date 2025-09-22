@@ -7,7 +7,7 @@ class TextChannel {
     final db = DatabaseHelper.instance;
     db?.execute('''
         create table if not exists $tablename (
-            id serial primary key,
+             id integer primary key autoincrement,
             group_id int references text_group(id) on delete cascade,
             topic       varchar(100),
             isArchived  boolean   default false             not null,
@@ -43,7 +43,10 @@ class TextChannel {
       yield null;
       return;
     }
-    yield* db.createQuery(tablename, where: 'id = ?', whereArgs: [id]).mapToList((x) => x).map((list) => list.isNotEmpty ? list.first : null);
+    yield* db
+        .createQuery(tablename, where: 'id = ?', whereArgs: [id])
+        .mapToList((x) => x)
+        .map((list) => list.isNotEmpty ? list.first : null);
   }
 
   Future<int?> update(int id, Map<String, dynamic> data) async {

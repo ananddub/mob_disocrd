@@ -7,7 +7,7 @@ class ChannelMember {
     final db = DatabaseHelper.instance;
     db?.execute('''
           create table if not exists $tablename (
-              id serial primary key,
+               id integer primary key autoincrement,
               channel_id int not null references channel on delete cascade,
               user_id int not null references user on delete cascade,
               role       varchar(50)                         not null,

@@ -6,18 +6,28 @@ class ChannelService {
   factory ChannelService() => _instance;
   ChannelService._internal();
 
-  Future<int?> createChannel(Channel channel) async {
-    return await Tables.channel.create(channel.toJson());
+  Future<int?> createChannel({
+    required String name,
+    required String uniqueId,
+    required int position,
+  }) async {
+    return await Tables.channel.create({
+      'name': name,
+      'unique_id': uniqueId,
+      'position': position,
+    });
   }
 
   Stream<List<Channel>> getAllChannels() async* {
     await for (final result in Tables.channel.getAll()) {
-    yield result.map((json) => Channel.fromJson(json)).toList(); }
+      yield result.map((json) => Channel.fromJson(json)).toList();
+    }
   }
 
   Stream<Channel?> getChannelById(int id) async* {
     await for (final result in Tables.channel.getById(id)) {
-    yield result != null ? Channel.fromJson(result) : null; }
+      yield result != null ? Channel.fromJson(result) : null;
+    }
   }
 
   Future<int?> updateChannel(int id, Channel channel) async {

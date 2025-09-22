@@ -8,10 +8,11 @@ class Channel {
 
     db?.execute('''
           create table if not exists $tablename (
-              id serial   primary key,
+              id          integer primary key autoincrement,
               unique_id   varchar(50) not null unique,
               name        varchar(100)                        not null,
               pic         varchar(255),
+              position    int            default 0 not null,
               description text,
               group_id    int                       default null,
               created_at  timestamp default current_timestamp not null,
@@ -30,9 +31,19 @@ class Channel {
     db?.execute('TRUNCATE TABLE $tablename;');
   }
 
-  Future<int?> create(Map<String, dynamic> data) async {
+  Future<int?> create(Map<String, dynamic> paramdata) async {
     final db = DatabaseHelper.instance;
-    return await db?.insert(tablename, data);
+    await db!.insert(tablename, paramdata);
+    final data = await db!.query(tablename, orderBy: 'position');
+    for (var i = 0; i < data.length; i++) {
+      final channel = data[i];
+      await db.update(
+        tablename,
+        {'position': i},
+        where: 'id = ?',
+        whereArgs: [channel['id']],
+      );
+    }
   }
 
   Stream<List<Map<String, dynamic>>> getAll() async* {
@@ -48,7 +59,10 @@ class Channel {
       yield null;
       return;
     }
-    yield* db.createQuery(tablename, where: 'id = ?', whereArgs: [id]).mapToList((x) => x).map((list) => list.isNotEmpty ? list.first : null);
+    yield* db
+        .createQuery(tablename, where: 'id = ?', whereArgs: [id])
+        .mapToList((x) => x)
+        .map((list) => list.isNotEmpty ? list.first : null);
   }
 
   Future<int?> update(int id, Map<String, dynamic> data) async {

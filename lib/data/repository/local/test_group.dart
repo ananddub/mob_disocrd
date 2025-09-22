@@ -7,7 +7,7 @@ class TextGroupRepo {
     final db = DatabaseHelper.instance;
     db?.execute('''
         create table if not exists $tablename (
-                id serial primary key,
+                id integer primary key autoincrement,
                 channel_id varchar(255)  not null,
                 topic varchar(255) not null,
                 created_at timestamp default current_timestamp
@@ -41,7 +41,10 @@ class TextGroupRepo {
       yield null;
       return;
     }
-    yield* db.createQuery(tablename, where: 'id = ?', whereArgs: [id]).mapToList((x) => x).map((list) => list.isNotEmpty ? list.first : null);
+    yield* db
+        .createQuery(tablename, where: 'id = ?', whereArgs: [id])
+        .mapToList((x) => x)
+        .map((list) => list.isNotEmpty ? list.first : null);
   }
 
   Future<int?> update(int id, Map<String, dynamic> data) async {

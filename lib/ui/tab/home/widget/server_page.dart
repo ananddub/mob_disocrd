@@ -1,9 +1,11 @@
+import 'package:amicons/amicons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/app_fonts.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/data/repository/local/text_channel.dart';
+import 'package:mob_disocrd/ui/server/edit_bottom_sheet.dart';
 import 'package:mob_disocrd/ui/tab/home/provider/server.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/expandable_list.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/sidebar.dart';
@@ -24,7 +26,21 @@ class ServerPage extends ConsumerWidget {
             right: 10.w,
             bottom: 5.h,
           ),
-          child: MessagesHeader(title: channel!.name),
+          child: GestureDetector(
+            onTap: () {
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: DiscordTheme.black,
+                builder: (context) => FractionallySizedBox(
+                  heightFactor: 0.9,
+                  widthFactor: 1,
+                  child: EditServerBottomSheet(channel: channel),
+                ),
+              );
+            },
+            child: MessagesHeader(title: channel!.name),
+          ),
         ),
         MessagesActions(),
         Divider(),
@@ -117,7 +133,11 @@ class MessagesActions extends StatelessWidget {
             ),
             shadowColor: Colors.transparent,
           ),
-          icon: Icon(Icons.data_array, color: Colors.white70, size: 16.h),
+          icon: Icon(
+            Amicons.iconly_add_user_fill,
+            color: Colors.white70,
+            size: 16.h,
+          ),
         ),
         IconButton.filled(
           onPressed: () {},
@@ -129,7 +149,11 @@ class MessagesActions extends StatelessWidget {
             ),
             shadowColor: Colors.transparent,
           ),
-          icon: Icon(Icons.date_range_sharp, color: Colors.white70, size: 16.h),
+          icon: Icon(
+            Amicons.iconly_calendar_fill,
+            color: Colors.white70,
+            size: 16.h,
+          ),
         ),
       ],
     );

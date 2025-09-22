@@ -7,7 +7,7 @@ class UserRepo {
     final db = DatabaseHelper.instance;
     db?.execute('''
         create table if not exists $tablename (
-            id               serial primary key,
+            id integer primary key autoincrement,
             username         varchar(50)                           not null unique,
             email            varchar(100)                          not null unique,
             full_name        varchar(100),
@@ -49,7 +49,10 @@ class UserRepo {
       yield null;
       return;
     }
-    yield* db.createQuery(tablename, where: 'id = ?', whereArgs: [id]).mapToList((x) => x).map((list) => list.isNotEmpty ? list.first : null);
+    yield* db
+        .createQuery(tablename, where: 'id = ?', whereArgs: [id])
+        .mapToList((x) => x)
+        .map((list) => list.isNotEmpty ? list.first : null);
   }
 
   Future<int?> update(int id, Map<String, dynamic> data) async {

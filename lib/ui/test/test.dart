@@ -39,11 +39,10 @@ class CounterRepository {
   Stream<int> watchCounter() async* {
     final db = await _helper.db;
     yield* db
-        .createRawQuery(['counter'], 'SELECT * FROM counter where value > 5')
+        .createRawQuery(['counter'], 'SELECT * FROM counter where value > 4')
         .mapToOne((row) => row['value'] as int);
   }
 
-  // Increment counter
   Future<void> increment() async {
     await _updateCounter(1);
   }
