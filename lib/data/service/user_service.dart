@@ -1,32 +1,74 @@
-import 'package:mob_disocrd/data/models/user/user.dart';
-import 'package:mob_disocrd/data/repository/local/tables.dart';
+import 'package:drift/drift.dart';
+import 'package:mob_disocrd/data/database/database.dart';
+import 'package:mob_disocrd/main.dart';
 
 class UserService {
   static final _instance = UserService._internal();
   factory UserService() => _instance;
   UserService._internal();
 
-  Future<int?> createUser(User user) async {
-    return await Tables.user.create(user.toJson());
+  Future<int> createUser(
+    String username,
+    String email,
+    String? fullName,
+    String? profilePic,
+    bool isMain,
+    String? bio,
+    String? colorCode,
+    String? backgroundColor,
+    String? backgroundPic,
+  ) async {
+    return await db.createUser(
+      username,
+      email,
+      fullName,
+      profilePic,
+      isMain,
+      bio,
+      colorCode,
+      backgroundColor,
+      backgroundPic,
+    );
   }
 
-  Stream<List<User>> getAllUsers() async* {
-    await for (final result in Tables.user.getAll()) {
-      yield result.map((json) => User.fromJson(json)).toList();
-    }
+  Selectable<UserData> getAllUsers() {
+    return db.getAllUsers();
   }
 
-  Stream<User?> getUserById(int id) async* {
-    await for (final result in Tables.user.getById(id)) {
-      yield result != null ? User.fromJson(result) : null;
-    }
+  Selectable<UserData> getUserById(int id) {
+    return db.getUserById(id);
   }
 
-  Future<int?> updateUser(int id, User user) async {
-    return await Tables.user.update(id, user.toJson());
+  Selectable<UserData?> getMainUser() {
+    return db.getMainUser();
   }
 
-  Future<int?> deleteUser(int id) async {
-    return await Tables.user.delete(id);
+  Future<bool> updateUser(
+    String username,
+    String email,
+    String? fullName,
+    String? profilePic,
+    String? bio,
+    String? colorCode,
+    String? backgroundColor,
+    String? backgroundPic,
+    int id,
+  ) async {
+    return await db.updateUser(
+          username,
+          email,
+          fullName,
+          profilePic,
+          bio,
+          colorCode,
+          backgroundColor,
+          backgroundPic,
+          id,
+        ) >
+        0;
+  }
+
+  Future<int> deleteUser(int id) async {
+    return await db.deleteUser(id);
   }
 }

@@ -3,14 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/app_icons.dart';
-import 'package:mob_disocrd/data/models/message/message.dart';
-import 'package:mob_disocrd/data/models/user/user.dart';
+import 'package:mob_disocrd/data/database/database.dart';
 import 'package:mob_disocrd/ui/tab/home/provider/server.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/message_list_item.dart';
 
 class ChatItem extends ConsumerWidget {
-  final MessageModel message;
-  final User user;
+  final MessageData message;
+  final UserData user;
   const ChatItem({Key? key, required this.message, required this.user})
     : super(key: key);
   @override
@@ -26,32 +25,32 @@ class ChatItem extends ConsumerWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          defaultUser.id == message.sender_id
+          defaultUser.id == message.senderId
               ? Container(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: hexToColor(defaultUser.color_code),
+                    color: hexToColor(defaultUser.colorCode),
                   ),
                   padding: EdgeInsets.all(10),
                   child: CircleAvatar(
                     backgroundColor: Colors.transparent,
                     radius: 9.r,
-                    child: defaultUser.profile_pic != null
-                        ? Image.network(defaultUser.profile_pic!)
+                    child: defaultUser.profilePic != null
+                        ? Image.network(defaultUser.profilePic!)
                         : Image.asset(AppIcons.img_log_dark),
                   ),
                 )
               : Container(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: hexToColor(user.color_code),
+                    color: hexToColor(user.colorCode),
                   ),
                   padding: EdgeInsets.all(10),
                   child: CircleAvatar(
                     backgroundColor: Colors.transparent,
                     radius: 9.r,
-                    child: user.profile_pic != null
-                        ? Image.network(user.profile_pic!)
+                    child: user.profilePic != null
+                        ? Image.network(user.profilePic!)
                         : Image.asset(AppIcons.img_log_dark),
                   ),
                 ),
@@ -61,7 +60,7 @@ class ChatItem extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  defaultUser.id == message.sender_id
+                  defaultUser.id == message.senderId
                       ? defaultUser.username
                       : user.username,
                   style: TextStyle(

@@ -1,0 +1,28 @@
+import 'user.drift';
+import 'channel.drift';
+CREATE TABLE channel_member (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    channel_id INTEGER NOT NULL REFERENCES channel ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    role VARCHAR(50) NOT NULL,
+    joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    UNIQUE (channel_id, user_id)
+);
+
+createChannelMember:
+  INSERT INTO channel_member (channel_id, user_id, role, joined_at)
+  VALUES (:channel_id, :user_id, :role, :joined_at);
+getChannelMembersAll:
+    SELECT * FROM channel_member;
+
+getChannelMembersById:
+    SELECT * FROM channel_member WHERE id = :id;
+
+deleteChannelMemberById:
+    DELETE FROM channel_member WHERE id = :id;
+
+deleteChannelMemberAll:
+    DELETE FROM channel_member;
+
+updateChannelMemberRole:
+    UPDATE channel_member SET role = :role WHERE id = :id;

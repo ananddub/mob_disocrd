@@ -6,8 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mob_disocrd/core/app_route.dart';
-import 'package:mob_disocrd/data/models/channel/channel.dart';
-import 'package:mob_disocrd/data/repository/local/tables.dart';
 import 'package:mob_disocrd/data/service/service.dart';
 import 'package:uuid/uuid.dart';
 
@@ -28,9 +26,9 @@ class FinalizeServerScreen extends ConsumerWidget {
       isLoading.value = true;
       try {
         await Services.channel.createChannel(
-          position: -1,
-          name: serverNameController.text.trim(),
-          uniqueId: Uuid().v4(),
+          Uuid().v4(),
+          serverNameController.text.trim(),
+          '',
         );
         context.go(AppRoute.tabbar);
       } catch (e) {

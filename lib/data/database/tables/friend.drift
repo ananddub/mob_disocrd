@@ -1,0 +1,62 @@
+import 'user.drift';
+
+CREATE TABLE freind (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER REFERENCES user ON DELETE CASCADE,
+    friend_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    is_accepted BOOLEAN DEFAULT FALSE NOT NULL,
+    is_blocked BOOLEAN DEFAULT FALSE NOT NULL,
+    is_favorite BOOLEAN DEFAULT FALSE NOT NULL,
+    is_rejected BOOLEAN DEFAULT FALSE NOT NULL,
+    is_pending BOOLEAN DEFAULT TRUE NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    UNIQUE (user_id, friend_id)
+);
+
+
+insertFriend:
+  INSERT INTO freind (user_id, friend_id, is_accepted, is_blocked, is_favorite, is_rejected, is_pending, status )
+  VALUES (:user_id, :friend_id, :is_accepted, :is_blocked, :is_favorite, :is_rejected, :is_pending, :status );
+
+createFriend:
+  INSERT INTO freind (user_id, friend_id, is_accepted, is_blocked, is_favorite, is_rejected, is_pending, status )
+  VALUES (:user_id, :friend_id, :is_accepted, :is_blocked, :is_favorite, :is_rejected, :is_pending, :status );
+
+getFriendsAll:
+    SELECT * FROM freind;
+
+getFreindsById:
+    SELECT * FROM freind f left join user u on u.id = f.user_id
+    WHERE f.id = :id and u.is_main = false;
+
+getFreinds:
+        select u.* from freind f
+               left join user u on u.id = f.user_id
+           where f.friend_id = (select id from user where is_main=true ) and u.is_main = false and
+               f.is_accepted = true and f.is_blocked = false and f.is_rejected = false
+           order by f.created_at desc;
+getFreindsBlock:
+        select u.* from freind f
+               left join user u on u.id = f.user_id
+           where f.friend_id = (select id from user where is_main=true ) and u.is_main = false and
+               f.is_blocked = true
+           order by f.created_at desc;
+
+getFreindsPending: SELECT u.* FROM freind f
+               LEFT JOIN user u ON u.id = f.user_id
+           WHERE f.friend_id = (SELECT id FROM user WHERE is_main=true ) AND u.is_main = false AND
+               f.is_pending = true
+           ORDER BY f.created_at DESC;
+
+updateFreindStatus:
+    UPDATE freind SET is_accepted = :is_accepted, is_blocked = :is_blocked, is_favorite = :is_favorite,
+        is_rejected = :is_rejected, is_pending = :is_pending, status = :status, updated_at = CURRENT_TIMESTAMP
+    WHERE id = :id;
+
+deleteFreindById:
+    DELETE FROM freind WHERE id = :id;
+
+deleteFreindAll:
+    DELETE FROM freind;

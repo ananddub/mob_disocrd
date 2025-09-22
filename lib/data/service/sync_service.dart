@@ -1,30 +1,39 @@
-import 'package:mob_disocrd/data/models/sync/sync.dart';
-import 'package:mob_disocrd/data/repository/local/tables.dart';
+import 'package:mob_disocrd/data/database/database.dart';
+import 'package:mob_disocrd/main.dart';
 
 class SyncService {
   static final _instance = SyncService._internal();
   factory SyncService() => _instance;
   SyncService._internal();
 
-  Future<int?> createSync(Sync sync) async {
-    return await Tables.sync.create(sync.toJson());
+  Future<int> createSync(
+    String name,
+    double lastSync,
+    bool isSyned,
+    String status,
+  ) async {
+    return await db.createSync(name, lastSync, isSyned, status);
   }
 
-  Stream<List<Sync>> getAllSyncs() async* {
-    await for (final result in Tables.sync.getAll()) {
-    yield result.map((json) => Sync.fromJson(json)).toList(); }
+  Stream<List<SyncData>> getAllSyncs() {
+    return db.getAllSyncs().watch();
   }
 
-  Stream<Sync?> getSyncById(int id) async* {
-    await for (final result in Tables.sync.getById(id)) {
-    yield result != null ? Sync.fromJson(result) : null; }
+  Stream<SyncData?> getSyncById(int id) {
+    return db.getSyncById(id).watchSingleOrNull();
   }
 
-  Future<int?> updateSync(int id, Sync sync) async {
-    return await Tables.sync.update(id, sync.toJson());
+  Future<bool> updateSync(
+    String name,
+    double lastSync,
+    bool isSyned,
+    String status,
+    int id,
+  ) async {
+    return await db.updateSync(name, lastSync, isSyned, status, id) > 0;
   }
 
-  Future<int?> deleteSync(int id) async {
-    return await Tables.sync.delete(id);
+  Future<int> deleteSync(int id) async {
+    return await db.deleteSync(id);
   }
 }

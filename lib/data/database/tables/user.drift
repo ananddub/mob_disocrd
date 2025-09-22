@@ -1,0 +1,24 @@
+CREATE TABLE user (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    full_name VARCHAR(100),
+    profile_pic VARCHAR(255),
+    is_main BOOLEAN DEFAULT FALSE NOT NULL,
+    bio TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    color_code VARCHAR(7) DEFAULT '#FFFFFF',
+    background_color VARCHAR(30) DEFAULT 'white',
+    background_pic TEXT DEFAULT NULL
+);
+
+getAllUsers: SELECT * FROM user;
+getUserById: SELECT * FROM user WHERE id = :id;
+getMainUser: SELECT * FROM user WHERE is_main = true;
+createUser: INSERT INTO user (username, email, full_name, profile_pic, is_main, bio, color_code, background_color, background_pic)
+    VALUES (:username, :email, :full_name, :profile_pic, :is_main, :bio, :color_code, :background_color, :background_pic);
+updateUser: UPDATE user SET username = :username, email = :email, full_name = :full_name, profile_pic = :profile_pic,
+    bio = :bio, color_code = :color_code, background_color = :background_color, background_pic = :background_pic,
+    updated_at = CURRENT_TIMESTAMP WHERE id = :id;
+deleteUser: DELETE FROM user WHERE id = :id;

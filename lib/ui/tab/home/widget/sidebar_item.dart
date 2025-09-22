@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
-import 'package:mob_disocrd/data/models/channel/channel.dart';
+import 'package:mob_disocrd/data/database/database.dart';
 
 class SidebarItem extends StatelessWidget {
   final int index;
-  final Channel channel;
+  final ChannelData channel;
   final bool isActive;
   const SidebarItem({
     required this.index,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:rxdart/rxdart.dart';
 
-class CounterWidget extends StatelessWidget {
+class CounterWidgetTest extends StatelessWidget {
   final searchSubject = BehaviorSubject<String>.seeded('');
   final items = [
     'Apple',
@@ -15,8 +15,6 @@ class CounterWidget extends StatelessWidget {
     'Cherry',
     'Peach',
   ];
-
-  CounterWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -1,0 +1,16 @@
+CREATE TABLE role (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(50) NOT NULL UNIQUE,
+    description TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+createRole: INSERT INTO role (name, description) VALUES (:name, :description);
+getAllRoles: SELECT * FROM role;
+getRoleById: SELECT * FROM role WHERE id = :id;
+updateRole: UPDATE role SET name = :name, description = :description, updated_at = CURRENT_TIMESTAMP WHERE id = :id;
+deleteRole: DELETE FROM role WHERE id = :id;
+
+getAllRoles: SELECT * FROM role;
+getRoleById: SELECT * FROM role WHERE id = :id;

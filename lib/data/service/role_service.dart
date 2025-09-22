@@ -1,30 +1,28 @@
-import 'package:mob_disocrd/data/models/role/role.dart';
-import 'package:mob_disocrd/data/repository/local/tables.dart';
+import 'package:mob_disocrd/data/database/database.dart';
+import 'package:mob_disocrd/main.dart';
 
 class RoleService {
   static final _instance = RoleService._internal();
   factory RoleService() => _instance;
   RoleService._internal();
 
-  Future<int?> createRole(Role role) async {
-    return await Tables.role.create(role.toJson());
+  Future<int> createRole(String name, String? description) async {
+    return await db.createRole(name, description);
   }
 
-  Stream<List<Role>> getAllRoles() async* {
-    await for (final result in Tables.role.getAll()) {
-    yield result.map((json) => Role.fromJson(json)).toList(); }
+  Stream<List<RoleData>> getAllRoles() {
+    return db.getAllRoles().watch();
   }
 
-  Stream<Role?> getRoleById(int id) async* {
-    await for (final result in Tables.role.getById(id)) {
-    yield result != null ? Role.fromJson(result) : null; }
+  Stream<RoleData?> getRoleById(int id) {
+    return db.getRoleById(id).watchSingleOrNull();
   }
 
-  Future<int?> updateRole(int id, Role role) async {
-    return await Tables.role.update(id, role.toJson());
+  Future<bool> updateRole(int id, String name, String? description) async {
+    return await db.updateRole(name, description, id) > 0;
   }
 
-  Future<int?> deleteRole(int id) async {
-    return await Tables.role.delete(id);
+  Future<int> deleteRole(int id) async {
+    return await db.deleteRole(id);
   }
 }

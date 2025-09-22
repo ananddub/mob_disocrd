@@ -1,0 +1,20 @@
+CREATE TABLE text_message (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    text_channel_id INTEGER NOT NULL REFERENCES text_channel ON DELETE CASCADE,
+    sender_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    reply_to_message_id INTEGER REFERENCES text_message ON DELETE SET NULL,
+    content TEXT NOT NULL,
+    sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    isEdited BOOLEAN DEFAULT FALSE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+createTextMessage: INSERT INTO text_message (text_channel_id, sender_id, reply_to_message_id, content, sent_at, isEdited) 
+    VALUES (:text_channel_id, :sender_id, :reply_to_message_id, :content, :sent_at, :isEdited);
+getAllTextMessages: SELECT * FROM text_message;
+getTextMessageById: SELECT * FROM text_message WHERE id = :id;
+updateTextMessage: UPDATE text_message SET content = :content, isEdited = :isEdited WHERE id = :id;
+deleteTextMessage: DELETE FROM text_message WHERE id = :id;
+
+getAllTextMessages: SELECT * FROM text_message;
+getTextMessageById: SELECT * FROM text_message WHERE id = :id;

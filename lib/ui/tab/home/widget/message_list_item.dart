@@ -6,8 +6,7 @@ import 'package:mob_disocrd/core/app_fonts.dart';
 import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/core/app_route.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
-import 'package:mob_disocrd/data/models/message/message.dart';
-import 'package:mob_disocrd/data/models/user/user.dart';
+import 'package:mob_disocrd/data/database/database.dart';
 import 'package:mob_disocrd/ui/tab/home/provider/server.dart';
 
 Color hexToColor(String? code) {
@@ -18,7 +17,7 @@ Color hexToColor(String? code) {
 }
 
 class MessageListItem extends ConsumerWidget {
-  final MessageModel message;
+  final MessageData message;
   const MessageListItem({required this.message});
   void moveChat(BuildContext context, final user) {
     context.push('${AppRoute.chat}', extra: user);
@@ -26,9 +25,7 @@ class MessageListItem extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user_id = message.sender_id == 1
-        ? message.user_id
-        : message.sender_id;
+    final user_id = message.senderId == 1 ? message.userId : message.senderId;
 
     return ref
         .watch(userProvder(user_id))
@@ -52,7 +49,7 @@ class MessageListItem extends ConsumerWidget {
                   leading: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: hexToColor(user!.color_code),
+                      color: hexToColor(user!.colorCode),
                     ),
                     padding: EdgeInsets.all(8.w),
                     child: CircleAvatar(
@@ -82,7 +79,7 @@ class MessageListItem extends ConsumerWidget {
                     ),
                   ),
                   trailing: Text(
-                    message.created_at.toString().substring(11, 16),
+                    message.createdAt.toString().substring(11, 16),
                     style: TextStyle(
                       color: Colors.white54,
                       fontFamily: AppFonts.ggsans,

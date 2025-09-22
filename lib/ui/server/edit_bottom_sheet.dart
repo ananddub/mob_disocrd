@@ -3,12 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
-import 'package:mob_disocrd/data/models/channel/channel.dart';
-import 'package:mob_disocrd/ui/tab/home/widget/message_list_item.dart';
-import 'package:mob_disocrd/ui/tab/home/widget/sidebar_item.dart';
+import 'package:mob_disocrd/data/database/database.dart';
 
 class EditServerBottomSheet extends ConsumerWidget {
-  final Channel channel;
+  final ChannelData channel;
   const EditServerBottomSheet({super.key, required this.channel});
 
   Widget _iconCol(
@@ -205,7 +203,7 @@ class EditServerBottomSheet extends ConsumerWidget {
 
 class SidebarItem extends StatelessWidget {
   final int index;
-  final Channel channel;
+  final ChannelData channel;
   final bool isActive;
   const SidebarItem({
     required this.index,

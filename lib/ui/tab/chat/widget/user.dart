@@ -4,12 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
-import 'package:mob_disocrd/data/models/user/user.dart';
+import 'package:mob_disocrd/data/database/database.dart';
 import 'package:mob_disocrd/ui/tab/home/provider/server.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/message_list_item.dart';
 
 class ChatUser extends ConsumerStatefulWidget {
-  final User user;
+  final UserData user;
   const ChatUser({Key? key, required this.user}) : super(key: key);
 
   @override
@@ -31,14 +31,14 @@ class _ChatUser extends ConsumerState<ChatUser> {
               Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: hexToColor(widget.user.color_code),
+                  color: hexToColor(widget.user.colorCode),
                 ),
                 padding: EdgeInsets.all(20),
                 child: CircleAvatar(
                   backgroundColor: Colors.transparent,
                   radius: 30.r,
-                  child: widget.user.profile_pic != null
-                      ? Image.network(widget.user.profile_pic!)
+                  child: widget.user.profilePic != null
+                      ? Image.network(widget.user.profilePic!)
                       : Image.asset(AppIcons.img_log_dark),
                 ),
               ),

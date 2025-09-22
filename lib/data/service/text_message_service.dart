@@ -1,30 +1,42 @@
-import 'package:mob_disocrd/data/models/text_message/text_message.dart';
-import 'package:mob_disocrd/data/repository/local/tables.dart';
+import 'package:mob_disocrd/data/database/database.dart';
+import 'package:mob_disocrd/main.dart';
 
 class TextMessageService {
   static final _instance = TextMessageService._internal();
   factory TextMessageService() => _instance;
   TextMessageService._internal();
 
-  Future<int?> createTextMessage(TextMessage textMessage) async {
-    return await Tables.textMessage.create(textMessage.toJson());
+  Future<int> createTextMessage(
+    int textChannelId,
+    int senderId,
+    int? replyToMessageId,
+    String content,
+    double sentAt,
+    bool isEdited,
+  ) async {
+    return await db.createTextMessage(
+      textChannelId,
+      senderId,
+      replyToMessageId,
+      content,
+      sentAt,
+      isEdited,
+    );
   }
 
-  Stream<List<TextMessage>> getAllTextMessages() async* {
-    await for (final result in Tables.textMessage.getAll()) {
-    yield result.map((json) => TextMessage.fromJson(json)).toList(); }
+  Stream<List<TextMessageData>> getAllTextMessages() {
+    return db.getAllTextMessages().watch();
   }
 
-  Stream<TextMessage?> getTextMessageById(int id) async* {
-    await for (final result in Tables.textMessage.getById(id)) {
-    yield result != null ? TextMessage.fromJson(result) : null; }
+  Stream<TextMessageData?> getTextMessageById(int id) {
+    return db.getTextMessageById(id).watchSingleOrNull();
   }
 
-  Future<int?> updateTextMessage(int id, TextMessage textMessage) async {
-    return await Tables.textMessage.update(id, textMessage.toJson());
+  Future<bool> updateTextMessage(int id, String content, bool isEdited) async {
+    return await db.updateTextMessage(content, isEdited, id) > 0;
   }
 
-  Future<int?> deleteTextMessage(int id) async {
-    return await Tables.textMessage.delete(id);
+  Future<int> deleteTextMessage(int id) async {
+    return await db.deleteTextMessage(id);
   }
 }

@@ -1,30 +1,38 @@
-import 'package:mob_disocrd/data/models/voice_channel/voice_channel.dart';
-import 'package:mob_disocrd/data/repository/local/tables.dart';
+import 'package:mob_disocrd/data/database/database.dart';
+import 'package:mob_disocrd/main.dart';
 
 class VoiceChannelService {
   static final _instance = VoiceChannelService._internal();
   factory VoiceChannelService() => _instance;
   VoiceChannelService._internal();
 
-  Future<int?> createVoiceChannel(VoiceChannel voiceChannel) async {
-    return await Tables.voiceChannel.create(voiceChannel.toJson());
+  Future<int> createVoiceChannel(
+    int channelId,
+    bool isActive,
+    double? startedAt,
+    double? endedAt,
+  ) async {
+    return await db.createVoiceChannel(channelId, isActive, startedAt, endedAt);
   }
 
-  Stream<List<VoiceChannel>> getAllVoiceChannels() async* {
-    await for (final result in Tables.voiceChannel.getAll()) {
-    yield result.map((json) => VoiceChannel.fromJson(json)).toList(); }
+  Stream<List<VoiceChannelData>> getAllVoiceChannels() {
+    return db.getAllVoiceChannels().watch();
   }
 
-  Stream<VoiceChannel?> getVoiceChannelById(int id) async* {
-    await for (final result in Tables.voiceChannel.getById(id)) {
-    yield result != null ? VoiceChannel.fromJson(result) : null; }
+  Stream<VoiceChannelData?> getVoiceChannelById(int id) {
+    return db.getVoiceChannelById(id).watchSingleOrNull();
   }
 
-  Future<int?> updateVoiceChannel(int id, VoiceChannel voiceChannel) async {
-    return await Tables.voiceChannel.update(id, voiceChannel.toJson());
+  Future<bool> updateVoiceChannel(
+    bool isActive,
+    double? startedAt,
+    double? endedAt,
+    int id,
+  ) async {
+    return await db.updateVoiceChannel(isActive, startedAt, endedAt, id) > 0;
   }
 
-  Future<int?> deleteVoiceChannel(int id) async {
-    return await Tables.voiceChannel.delete(id);
+  Future<int> deleteVoiceChannel(int id) async {
+    return await db.deleteVoiceChannel(id);
   }
 }

@@ -1,0 +1,20 @@
+import 'voice_channel.drift';
+import 'user.drift';
+
+CREATE TABLE voice_chat (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    voice_channel_id INTEGER NOT NULL REFERENCES voice_channel ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    chat TEXT NOT NULL,
+    replay_to_message_id INTEGER REFERENCES voice_chat ON DELETE SET NULL,
+    joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    left_at TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+createVoiceChat: INSERT INTO voice_chat (voice_channel_id, user_id, chat, replay_to_message_id, joined_at, left_at) 
+    VALUES (:voice_channel_id, :user_id, :chat, :replay_to_message_id, :joined_at, :left_at);
+getAllVoiceChats: SELECT * FROM voice_chat;
+getVoiceChatById: SELECT * FROM voice_chat WHERE id = :id;
+updateVoiceChat: UPDATE voice_chat SET chat = :chat, left_at = :left_at WHERE id = :id;
+deleteVoiceChat: DELETE FROM voice_chat WHERE id = :id;

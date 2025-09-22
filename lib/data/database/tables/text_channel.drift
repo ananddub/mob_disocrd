@@ -1,0 +1,31 @@
+CREATE TABLE text_channel (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    group_id INTEGER REFERENCES text_group(id) ON DELETE CASCADE,
+    topic VARCHAR(100),
+    isArchived BOOLEAN DEFAULT FALSE NOT NULL,
+    archived_at TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+insertTextChannel:
+  INSERT INTO text_channel (group_id, topic, isArchived, archived_at)
+  VALUES (:group_id, :topic, :isArchived, :archived_at);
+
+getTextChannelsAll:
+    SELECT * FROM text_channel;
+getTextChannelById:
+    SELECT * FROM text_channel WHERE id = :id;
+deleteTextChannelById:
+    DELETE FROM text_channel WHERE id = :id;
+deleteTextChannelAll:
+    DELETE FROM text_channel;
+updateTextChannelArchiveStatus:
+    UPDATE text_channel SET isArchived = :isArchived, archived_at = :archived_at
+    WHERE id = :id;
+updateTextChannelTopic:
+    UPDATE text_channel SET topic = :topic WHERE id = :id;
+updateTextChannelById:
+    UPDATE text_channel SET group_id = :group_id, topic = :topic, isArchived = :isArchived, archived_at = :archived_at
+    WHERE id = :id;
+createTextChannel: INSERT INTO text_channel (group_id, topic, isArchived) VALUES (:group_id, :topic, :isArchived);
+updateTextChannel: UPDATE text_channel SET group_id = :group_id, topic = :topic WHERE id = :id;

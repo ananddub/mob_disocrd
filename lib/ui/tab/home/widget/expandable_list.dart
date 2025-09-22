@@ -5,16 +5,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/app_fonts.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
-import 'package:mob_disocrd/data/models/text_group/text_group.dart';
+import 'package:mob_disocrd/data/database/database.dart';
 import 'package:mob_disocrd/ui/tab/home/provider/server.dart';
 
 class ExpandableList extends ConsumerWidget {
-  final TextGroup gruop;
+  final TextGroupData gruop;
   const ExpandableList({required this.gruop});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return StreamBuilder(
-      stream: getTextChannel(gruop.id), // Replace with your actual future
+      stream: getTextChannel(gruop.id),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return Center(child: CircularProgressIndicator());
@@ -26,7 +26,7 @@ class ExpandableList extends ConsumerWidget {
             data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
             child: ExpansionTile(
               title: Text(
-                gruop.topic ?? "",
+                gruop.topic,
                 style: TextStyle(
                   color: Colors.grey.shade400,
                   fontSize: 14.sp,
@@ -44,7 +44,7 @@ class ExpandableList extends ConsumerWidget {
                       left: 20.w,
                       bottom: i == item.length - 1 ? 0 : 10.h,
                     ),
-                    child: titlewidget(item[i].topic ?? ""),
+                    child: titlewidget(item[i]!.topic ?? ""),
                   ),
               ],
             ),

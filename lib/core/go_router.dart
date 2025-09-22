@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:mob_disocrd/core/app_route.dart';
-import 'package:mob_disocrd/data/models/user/user.dart';
+import 'package:mob_disocrd/data/database/database.dart';
 import 'package:mob_disocrd/ui/auth/login.dart';
 import 'package:mob_disocrd/ui/auth/register.dart';
 import 'package:mob_disocrd/ui/auth/splash.dart';
@@ -32,7 +32,7 @@ final go_router = GoRouter(
     GoRoute(
       path: AppRoute.chat,
       builder: (context, state) {
-        final User user = state.extra as User;
+        final UserData user = state.extra as UserData;
         return ChatScreen(user: user);
       },
     ),

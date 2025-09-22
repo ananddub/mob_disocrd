@@ -1,0 +1,16 @@
+CREATE TABLE permission (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(50) NOT NULL UNIQUE,
+    description TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+createPermission: INSERT INTO permission (name, description) VALUES (:name, :description);
+getAllPermissions: SELECT * FROM permission;
+getPermissionById: SELECT * FROM permission WHERE id = :id;
+updatePermission: UPDATE permission SET name = :name, description = :description, updated_at = CURRENT_TIMESTAMP WHERE id = :id;
+deletePermission: DELETE FROM permission WHERE id = :id;
+
+getAllPermissions: SELECT * FROM permission;
+getPermissionById: SELECT * FROM permission WHERE id = :id;

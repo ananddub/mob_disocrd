@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/app_fonts.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
-import 'package:mob_disocrd/data/repository/local/text_channel.dart';
 import 'package:mob_disocrd/ui/server/edit_bottom_sheet.dart';
 import 'package:mob_disocrd/ui/tab/home/provider/server.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/expandable_list.dart';
@@ -68,7 +67,7 @@ class ServerPage extends ConsumerWidget {
                     itemCount: channels.length,
                     itemBuilder: (context, index) {
                       final item = channels[index];
-                      return ExpandableList(gruop: item);
+                      return ExpandableList(gruop: item!);
                     },
                   );
                 } else {

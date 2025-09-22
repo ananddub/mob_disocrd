@@ -1,32 +1,37 @@
-import 'package:mob_disocrd/data/models/text_group/text_group.dart';
-import 'package:mob_disocrd/data/repository/local/tables.dart';
+import 'package:drift/drift.dart';
+import 'package:mob_disocrd/data/database/database.dart';
+import 'package:mob_disocrd/main.dart';
 
 class TextGroupService {
   static final _instance = TextGroupService._internal();
   factory TextGroupService() => _instance;
   TextGroupService._internal();
 
-  Future<int?> createTextChannel(TextGroup textChannel) async {
-    return await Tables.textGroup.create(textChannel.toJson());
+  Future<int> createTextGroup(String channelId, String topic) async {
+    return await db.createTextGroup(channelId, topic);
   }
 
-  Stream<List<TextGroup>> getAllTextGroups() async* {
-    await for (final result in Tables.textGroup.getAll()) {
-    yield result.map((json) => TextGroup.fromJson(json)).toList();
-    }
+  Stream<List<TextGroupData>> getAllTextGroups() {
+    return db.getTextGroupsAll().watch();
   }
 
-  Stream<TextGroup?> getTextGroupById(int id) async* {
-    await for (final result in Tables.textGroup.getById(id)) {
-      yield result != null ? TextGroup.fromJson(result) : null;
-    }
+  Selectable<TextGroupData?> getTextGroupById(int id) {
+    return db.getTextGroupById(id);
   }
 
-  Future<int?> updateTextGroup(int id, TextGroup textGroup) async {
-    return await Tables.textGroup.update(id, textGroup.toJson());
+  Stream<TextGroupData?> getTextGroupByChannelId(String channelId) {
+    return db.getTextGroupByChannelId(channelId).watchSingleOrNull();
   }
 
-  Future<int?> deleteTextGroup(int id) async {
-    return await Tables.textGroup.delete(id);
+  Future<bool> updateTextGroup(int id, String channelId, String topic) async {
+    return await db.updateTextGroup(channelId, topic, id) > 0;
+  }
+
+  Future<int> deleteTextGroup(int id) async {
+    return await db.deleteTextGroupById(id);
+  }
+
+  Future<int> deleteTextGroupByChannelId(String channelId) async {
+    return await db.deleteTextGroupByChannelId(channelId);
   }
 }

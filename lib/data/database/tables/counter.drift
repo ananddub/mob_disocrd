@@ -1,0 +1,13 @@
+
+CREATE TABLE counter (
+  id integer primary key autoincrement,
+  value integer default 0
+);
+
+getAllCounters: select * from counter where id = 1 limit 1;
+resetCounter: update counter set value = 0 where id = 1;
+incrementCounter: update counter set value = value + 1 where id = 1;
+decrementCounter: update counter set value = value - 1 where id = 1;
+createCounter: INSERT INTO counter (value) VALUES (:value);
+updateCounter: UPDATE counter SET value = :value WHERE id = :id;
+deleteCounter: DELETE FROM counter WHERE id = :id;

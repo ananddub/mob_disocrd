@@ -1,0 +1,16 @@
+CREATE TABLE sync (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(255) NOT NULL,
+    last_sync TIMESTAMP NOT NULL,
+    isSyned BOOLEAN NOT NULL,
+    status VARCHAR(50) NOT NULL
+);
+
+createSync: INSERT INTO sync (name, last_sync, isSyned, status) VALUES (:name, :last_sync, :isSyned, :status);
+getAllSyncs: SELECT * FROM sync;
+getSyncById: SELECT * FROM sync WHERE id = :id;
+updateSync: UPDATE sync SET name = :name, last_sync = :last_sync, isSyned = :isSyned, status = :status WHERE id = :id;
+deleteSync: DELETE FROM sync WHERE id = :id;
+
+getAllSyncs: SELECT * FROM sync;
+getSyncById: SELECT * FROM sync WHERE id = :id;

@@ -1,0 +1,21 @@
+CREATE TABLE text_group (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    channel_id VARCHAR(255) NOT NULL,
+    topic VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+getTextGroupsAll:
+    SELECT * FROM text_group;
+getTextGroupById:
+    SELECT * FROM text_group WHERE id = :id;
+getTextGroupByChannelId:
+    SELECT * FROM text_group WHERE channel_id = :channel_id;
+deleteTextGroupById:
+    DELETE FROM text_group WHERE id = :id;
+deleteTextGroupByChannelId:
+    DELETE FROM text_group WHERE channel_id = :channel_id;
+deleteTextGroupAll:
+    DELETE FROM text_group;
+createTextGroup: INSERT INTO text_group (channel_id, topic) VALUES (:channel_id, :topic);
+updateTextGroup: UPDATE text_group SET channel_id = :channel_id, topic = :topic WHERE id = :id;

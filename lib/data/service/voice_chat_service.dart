@@ -1,30 +1,42 @@
-import 'package:mob_disocrd/data/models/voice_chat/voice_chat.dart';
-import 'package:mob_disocrd/data/repository/local/tables.dart';
+import 'package:mob_disocrd/data/database/database.dart';
+import 'package:mob_disocrd/main.dart';
 
 class VoiceChatService {
   static final _instance = VoiceChatService._internal();
   factory VoiceChatService() => _instance;
   VoiceChatService._internal();
 
-  Future<int?> createVoiceChat(VoiceChat voiceChat) async {
-    return await Tables.voiceChat.create(voiceChat.toJson());
+  Future<int> createVoiceChat(
+    int voiceChannelId,
+    int userId,
+    String chat,
+    int? replayToMessageId,
+    double joinedAt,
+    double? leftAt,
+  ) async {
+    return await db.createVoiceChat(
+      voiceChannelId,
+      userId,
+      chat,
+      replayToMessageId,
+      joinedAt,
+      leftAt,
+    );
   }
 
-  Stream<List<VoiceChat>> getAllVoiceChats() async* {
-    await for (final result in Tables.voiceChat.getAll()) {
-    yield result.map((json) => VoiceChat.fromJson(json)).toList(); }
+  Stream<List<VoiceChatData>> getAllVoiceChats() {
+    return db.getAllVoiceChats().watch();
   }
 
-  Stream<VoiceChat?> getVoiceChatById(int id) async* {
-    await for (final result in Tables.voiceChat.getById(id)) {
-    yield result != null ? VoiceChat.fromJson(result) : null; }
+  Stream<VoiceChatData?> getVoiceChatById(int id) {
+    return db.getVoiceChatById(id).watchSingleOrNull();
   }
 
-  Future<int?> updateVoiceChat(int id, VoiceChat voiceChat) async {
-    return await Tables.voiceChat.update(id, voiceChat.toJson());
+  Future<bool> updateVoiceChat(String chat, double? leftAt, int id) async {
+    return await db.updateVoiceChat(chat, leftAt, id) > 0;
   }
 
-  Future<int?> deleteVoiceChat(int id) async {
-    return await Tables.voiceChat.delete(id);
+  Future<int> deleteVoiceChat(int id) async {
+    return await db.deleteVoiceChat(id);
   }
 }

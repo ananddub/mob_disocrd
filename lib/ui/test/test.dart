@@ -1,102 +1,97 @@
 import 'package:flutter/material.dart';
-import 'package:sqlbrite/sqlbrite.dart';
-import 'package:sqflite/sqflite.dart';
+import 'package:mob_disocrd/data/database/database.dart';
 
-// ===== Database Helper =====
-class DatabaseHelpers {
-  static final DatabaseHelpers instance = DatabaseHelpers._internal();
-  Database? _db;
-  BriteDatabase? _briteDb;
-
-  DatabaseHelpers._internal();
-
-  Future<BriteDatabase> get db async {
-    if (_briteDb != null) return _briteDb!;
-    _db = await openDatabase(
-      'counter.db',
-      version: 1,
-      onCreate: (db, version) async {
-        await db.execute('''
-            CREATE TABLE counter(
-              id INTEGER PRIMARY KEY AUTOINCREMENT,
-              value INTEGER
-            )
-          ''');
-        await db.insert('counter', {'value': 0});
-      },
-    );
-    // Log the path
-    print('Database path: ${_db!.path}');
-    _briteDb = BriteDatabase(_db!);
-    return _briteDb!;
-  }
-}
-
-// ===== Counter Repository =====
-class CounterRepository {
-  final DatabaseHelpers _helper = DatabaseHelpers.instance;
-
-  Stream<int> watchCounter() async* {
-    final db = await _helper.db;
-    yield* db
-        .createRawQuery(['counter'], 'SELECT * FROM counter where value > 4')
-        .mapToOne((row) => row['value'] as int);
-  }
-
-  Future<void> increment() async {
-    await _updateCounter(1);
-  }
-
-  // Decrement counter
-  Future<void> decrement() async {
-    await _updateCounter(-1);
-  }
-
-  // Reset counter
-  Future<void> reset() async {
-    final briteDb = await _helper.db;
-    await briteDb.update('counter', {'value': 0});
-  }
-
-  // Internal helper
-  Future<void> _updateCounter(int change) async {
-    final briteDb = await _helper.db;
-    final current = await briteDb.query('counter', limit: 1);
-    if (current.isNotEmpty) {
-      final value = current.first['value'] as int;
-      await briteDb.update('counter', {'value': value + change});
-    }
-  }
-}
-
-// ===== Flutter UI =====
-
-class CounterPage extends StatelessWidget {
-  final CounterRepository repo = CounterRepository();
+class CounterWidget extends StatelessWidget {
+  final AppDatabase _db = AppDatabase();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("SqlBrite Counter")),
-      body: Center(
-        child: StreamBuilder<int>(
-          stream: repo.watchCounter(),
-          builder: (context, snapshot) {
-            final count = snapshot.data ?? 0;
-            return Text('$count', style: TextStyle(fontSize: 50));
-          },
-        ),
+      appBar: AppBar(
+        title: const Text('Drift Counter & Live Stream'),
+        backgroundColor: const Color(0xFF2F3136),
       ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            ElevatedButton(onPressed: repo.increment, child: Text("Increment")),
-            ElevatedButton(onPressed: repo.decrement, child: Text("Decrement")),
-            ElevatedButton(onPressed: repo.reset, child: Text("Reset")),
-          ],
-        ),
+      backgroundColor: const Color(0xFF36393F),
+      body: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              children: [
+                const Text(
+                  'Drift Database Counter',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                StreamBuilder<CounterData>(
+                  stream: _db.select(_db.counter).watchSingle(),
+                  builder: (context, snapshot) {
+                    print('value ${snapshot.data?.value}');
+                    final count = snapshot.data?.value ?? 0;
+                    return Text(
+                      '$count',
+                      style: const TextStyle(
+                        fontSize: 80,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF5865F2),
+                      ),
+                    );
+                  },
+                ),
+                const SizedBox(height: 30),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    ElevatedButton(
+                      onPressed: () => _db.decrementCounter(),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 15,
+                        ),
+                      ),
+                      child: const Text(
+                        '- Decrement',
+                        style: TextStyle(fontSize: 16),
+                      ),
+                    ),
+                    ElevatedButton(
+                      onPressed: () => _db.incrementCounter(),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.green,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 15,
+                        ),
+                      ),
+                      child: const Text(
+                        '+ Increment',
+                        style: TextStyle(fontSize: 16),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 15),
+                ElevatedButton(
+                  onPressed: () => _db.resetCounter(),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.orange,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 30,
+                      vertical: 15,
+                    ),
+                  ),
+                  child: const Text('🔄 Reset', style: TextStyle(fontSize: 16)),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

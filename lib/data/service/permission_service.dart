@@ -1,30 +1,32 @@
-import 'package:mob_disocrd/data/models/permission/permission.dart';
-import 'package:mob_disocrd/data/repository/local/tables.dart';
+import 'package:mob_disocrd/data/database/database.dart';
+import 'package:mob_disocrd/main.dart';
 
 class PermissionService {
   static final _instance = PermissionService._internal();
   factory PermissionService() => _instance;
   PermissionService._internal();
 
-  Future<int?> createPermission(Permission permission) async {
-    return await Tables.permission.create(permission.toJson());
+  Future<int> createPermission(String name, String? description) async {
+    return await db.createPermission(name, description);
   }
 
-  Stream<List<Permission>> getAllPermissions() async* {
-    await for (final result in Tables.permission.getAll()) {
-    yield result.map((json) => Permission.fromJson(json)).toList(); }
+  Stream<List<PermissionData>> getAllPermissions() {
+    return db.getAllPermissions().watch();
   }
 
-  Stream<Permission?> getPermissionById(int id) async* {
-    await for (final result in Tables.permission.getById(id)) {
-    yield result != null ? Permission.fromJson(result) : null; }
+  Stream<PermissionData?> getPermissionById(int id) {
+    return db.getPermissionById(id).watchSingleOrNull();
   }
 
-  Future<int?> updatePermission(int id, Permission permission) async {
-    return await Tables.permission.update(id, permission.toJson());
+  Future<bool> updatePermission(
+    int id,
+    String name,
+    String? description,
+  ) async {
+    return await db.updatePermission(name, description, id) > 0;
   }
 
-  Future<int?> deletePermission(int id) async {
-    return await Tables.permission.delete(id);
+  Future<int> deletePermission(int id) async {
+    return await db.deletePermission(id);
   }
 }

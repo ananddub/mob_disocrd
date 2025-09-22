@@ -3,17 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/core/go_router.dart';
-import 'package:mob_disocrd/data/repository/local/dbhelper.dart';
-import 'package:mob_disocrd/data/repository/local/tables.dart';
-import 'package:mob_disocrd/ui/test/temp.dart';
+import 'package:mob_disocrd/data/database/database.dart';
 import 'package:mob_disocrd/ui/test/test.dart';
 
+final db = AppDatabase();
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await DatabaseHelper().database;
-  await Tables().init();
-
-  runApp(ProviderScope(child: const tMyApp()));
+  runApp(ProviderScope(child: const MyApp()));
 }
 
 class MyApp extends StatelessWidget {

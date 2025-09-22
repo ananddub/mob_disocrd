@@ -1,30 +1,37 @@
-import 'package:mob_disocrd/data/models/channel_member/channel_member.dart';
-import 'package:mob_disocrd/data/repository/local/tables.dart';
+import 'package:mob_disocrd/data/database/database.dart';
+import 'package:mob_disocrd/main.dart';
 
 class ChannelMemberService {
   static final _instance = ChannelMemberService._internal();
   factory ChannelMemberService() => _instance;
   ChannelMemberService._internal();
 
-  Future<int?> createChannelMember(ChannelMember channelMember) async {
-    return await Tables.channelMember.create(channelMember.toJson());
+  Future<int> createChannelMember(
+    int channelId,
+    int userId,
+    String role,
+    double joinedAt,
+  ) async {
+    return await db.createChannelMember(channelId, userId, role, joinedAt);
   }
 
-  Stream<List<ChannelMember>> getAllChannelMembers() async* {
-    await for (final result in Tables.channelMember.getAll()) {
-    yield result.map((json) => ChannelMember.fromJson(json)).toList(); }
+  Stream<List<ChannelMemberData>> getAllChannelMembers() {
+    return db.getChannelMembersAll().watch();
   }
 
-  Stream<ChannelMember?> getChannelMemberById(int id) async* {
-    await for (final result in Tables.channelMember.getById(id)) {
-    yield result != null ? ChannelMember.fromJson(result) : null; }
+  Stream<ChannelMemberData?> getChannelMemberById(int id) {
+    return db.getChannelMembersById(id).watchSingleOrNull();
   }
 
-  Future<int?> updateChannelMember(int id, ChannelMember channelMember) async {
-    return await Tables.channelMember.update(id, channelMember.toJson());
+  Future<bool> updateChannelMemberRole(int id, String role) async {
+    return await db.updateChannelMemberRole(role, id) > 0;
   }
 
-  Future<int?> deleteChannelMember(int id) async {
-    return await Tables.channelMember.delete(id);
+  Future<int> deleteChannelMember(int id) async {
+    return await db.deleteChannelMemberById(id);
+  }
+
+  Future<int> deleteAllChannelMembers() async {
+    return await db.deleteChannelMemberAll();
   }
 }

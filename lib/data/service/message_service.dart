@@ -1,31 +1,41 @@
-import 'package:mob_disocrd/data/models/message/message.dart';
-import 'package:mob_disocrd/data/repository/local/tables.dart';
+import 'package:drift/drift.dart';
+import 'package:mob_disocrd/data/database/database.dart';
+import 'package:mob_disocrd/main.dart';
 
 class MessageService {
   static final _instance = MessageService._internal();
   factory MessageService() => _instance;
   MessageService._internal();
 
-  Future<int?> createMessage(MessageModel message) async {
-    return await Tables.message.create(message.toJson());
+  Future<int> createMessage(
+    int userId,
+    int senderId,
+    int? replyToMessageId,
+    String content,
+    bool isRead,
+  ) async {
+    return await db.createMessage(
+      userId,
+      senderId,
+      replyToMessageId,
+      content,
+      isRead == 1,
+    );
   }
 
-  Stream<List<MessageModel>> getAllMessages() async* {
-    await for (final result in Tables.message.getAll()) {
-    yield result.map((json) => MessageModel.fromJson(json)).toList(); }
+  Selectable<MessageData> getAllMessages() {
+    return db.getMessagesAll();
   }
 
-  Stream<List<MessageModel>> getMessageByUserId(int id) async* {
-    await for (final result in Tables.message.getUserById(id)) {
-      yield result.map((x) => MessageModel.fromJson(x)).toList();
-    }
+  Selectable<MessageData?> getMessageByUserId(int userId) {
+    return db.getMessageByUserId(userId);
   }
 
-  Future<int?> updateMessage(int id, MessageModel message) async {
-    return await Tables.message.update(id, message.toJson());
+  Future<bool> updateMessageReadStatus(int id, bool isRead) async {
+    return await db.updateMessageReadStatus(isRead, id) > 0;
   }
 
-  Future<int?> deleteMessage(int id) async {
-    return await Tables.message.delete(id);
+  Future<int> deleteMessage(int id) async {
+    return await db.deleteMessageById(id);
   }
 }

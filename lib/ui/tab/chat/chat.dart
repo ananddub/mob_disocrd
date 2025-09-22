@@ -6,8 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
-import 'package:mob_disocrd/data/models/message/message.dart';
-import 'package:mob_disocrd/data/models/user/user.dart';
+import 'package:mob_disocrd/data/database/database.dart';
 import 'package:mob_disocrd/data/service/service.dart';
 import 'package:mob_disocrd/ui/tab/chat/widget/bottom_sheet.dart';
 import 'package:mob_disocrd/ui/tab/chat/widget/chat_item.dart';
@@ -15,7 +14,7 @@ import 'package:mob_disocrd/ui/tab/chat/widget/user.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/message_list_item.dart';
 
 class ChatScreen extends ConsumerWidget {
-  final User user;
+  final UserData user;
   const ChatScreen({super.key, required this.user});
 
   void chatBottomSheet(BuildContext context) {
@@ -51,7 +50,7 @@ class ChatScreen extends ConsumerWidget {
             Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: hexToColor(user.color_code),
+                color: hexToColor(user.colorCode),
               ),
               padding: EdgeInsets.all(9),
               child: CircleAvatar(
@@ -175,8 +174,8 @@ class ChatScreen extends ConsumerWidget {
           Expanded(
             child: Container(
               color: DiscordTheme.backgroundDarker,
-              child: StreamBuilder<List<MessageModel>>(
-                stream: Services.message.getMessageByUserId(user.id),
+              child: StreamBuilder<List<MessageData?>>(
+                stream: Services.message.getMessageByUserId(user.id).watch(),
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return Center(child: CircularProgressIndicator());
@@ -186,7 +185,7 @@ class ChatScreen extends ConsumerWidget {
                   } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
                     return Center(child: Text('No messages found'));
                   } else {
-                    final List<MessageModel> messages = snapshot.data ?? [];
+                    final List<MessageData?> messages = snapshot.data ?? [];
                     return SingleChildScrollView(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.end,
@@ -204,7 +203,7 @@ class ChatScreen extends ConsumerWidget {
                               index -= 1;
                               final message = messages[0];
 
-                              return ChatItem(message: message, user: user);
+                              return ChatItem(message: message!, user: user);
                             },
                           ),
                         ],

@@ -1,32 +1,46 @@
-import 'package:mob_disocrd/data/models/text_channel/text_channel.dart';
-import 'package:mob_disocrd/data/repository/local/tables.dart';
+import 'package:drift/drift.dart';
+import 'package:mob_disocrd/data/database/database.dart';
+import 'package:mob_disocrd/main.dart';
 
 class TextChannelService {
   static final _instance = TextChannelService._internal();
   factory TextChannelService() => _instance;
   TextChannelService._internal();
 
-  Future<int?> createTextChannel(TextChannel textChannel) async {
-    return await Tables.textChannel.create(textChannel.toJson());
+  Future<int> createTextChannel(TextChannelData textChannel) async {
+    return await db.createTextChannel(
+      textChannel.groupId,
+      textChannel.topic,
+      textChannel.isArchived,
+    );
   }
 
-  Stream<List<TextChannel>> getAllTextChannels() async* {
-    await for (final result in Tables.textChannel.getAll()) {
-    yield result.map((json) => TextChannel.fromJson(json)).toList();
-    }
+  Selectable<TextChannelData> getAllTextChannels() {
+    return db.getTextChannelsAll();
   }
 
-  Stream<TextChannel?> getTextChannelById(int id) async* {
-    await for (final result in Tables.textChannel.getById(id)) {
-      yield result != null ? TextChannel.fromJson(result) : null;
-    }
+  Selectable<TextChannelData?> getTextChannelById(int id) {
+    return db.getTextChannelById(id);
   }
 
-  Future<int?> updateTextChannel(int id, TextChannel textChannel) async {
-    return await Tables.textChannel.update(id, textChannel.toJson());
+  Future<bool> updateTextChannel(int id, int? groupId, String? topic) async {
+    return await db.updateTextChannel(groupId, topic, id) > 0;
   }
 
-  Future<int?> deleteTextChannel(int id) async {
-    return await Tables.textChannel.delete(id);
+  Future<bool> updateTextChannelArchiveStatus(
+    int id,
+    bool isArchived,
+    DateTime? archivedAt,
+  ) async {
+    return await db.updateTextChannelArchiveStatus(
+          isArchived,
+          archivedAt!.microsecondsSinceEpoch.toDouble(),
+          id,
+        ) >
+        0;
+  }
+
+  Future<int> deleteTextChannel(int id) async {
+    return await db.deleteTextChannelById(id);
   }
 }

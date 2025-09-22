@@ -1,0 +1,39 @@
+import 'user.drift';
+CREATE TABLE message (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    sender_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    reply_to_message_id INTEGER REFERENCES message ON DELETE SET NULL,
+    content TEXT NOT NULL,
+    isRead BOOLEAN DEFAULT FALSE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+
+createMessage:
+  INSERT INTO message (user_id, sender_id, reply_to_message_id, content, isRead)
+  VALUES (:user_id, :sender_id, :reply_to_message_id, :content, :isRead);
+
+getMessagesAll: WITH max_messages AS (
+            SELECT
+                MIN(sender_id, user_id) AS user_a,
+                MAX(sender_id, user_id) AS user_b,
+                MAX(id) AS max_id
+            FROM message
+            GROUP BY MIN(sender_id, user_id), MAX(sender_id, user_id)
+        )
+        SELECT m.* FROM message m
+        JOIN max_messages t ON m.id = t.max_id
+        ORDER BY m.isRead ASC, m.created_at DESC;
+
+getMessageByUserId:
+        SELECT * FROM message
+        WHERE (sender_id = :user_id AND user_id = (SELECT id FROM user WHERE is_main = TRUE))
+           OR (user_id = :user_id AND sender_id = (SELECT id FROM user WHERE is_main = TRUE))
+        ORDER BY created_at DESC;
+
+updateMessageReadStatus:
+    UPDATE message SET isRead = :isRead WHERE id = :id;
+
+deleteMessageById:
+    DELETE FROM message WHERE id = :id;
