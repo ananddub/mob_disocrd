@@ -26,7 +26,7 @@ class UserSocket {
 
   void lisetDb() {
     Services.user.getMainUser().watchSingleOrNull().listen((value) {
-      cuostomEmit('status', value);
+      // cuostomEmit('status', value);
     });
   }
 }

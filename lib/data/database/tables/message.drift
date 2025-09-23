@@ -29,8 +29,8 @@ getMessagesAll: WITH max_messages AS (
 
 getMessageByUserId:
         SELECT * FROM message
-        WHERE (sender_id = :user_id AND user_id = (SELECT id FROM user WHERE is_main = TRUE))
-           OR (user_id = :user_id AND sender_id = (SELECT id FROM user WHERE is_main = TRUE))
+        WHERE (sender_id = :user_id AND user_id = (SELECT id FROM user WHERE is_main = TRUE limit 1))
+           OR (user_id = :user_id AND sender_id = (SELECT id FROM user WHERE is_main = TRUE limit 1))
         ORDER BY created_at DESC;
 
 updateMessageReadStatus:
@@ -38,3 +38,13 @@ updateMessageReadStatus:
 
 deleteMessageById:
     DELETE FROM message WHERE id = :id;
+
+    -- yield* db!
+    --     .createQuery(
+    --       tablename,
+    --       where:
+    --           '(user_id = ? AND sender_id = ?) OR (user_id = ? AND sender_id = ?)',
+    --       whereArgs: [1, id, id, 1],
+    --       orderBy: 'created_at ASC',
+    --     )
+    --     .mapToList((x) => x);
