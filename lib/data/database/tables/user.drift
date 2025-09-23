@@ -5,9 +5,10 @@ CREATE TABLE user (
     full_name VARCHAR(100),
     profile_pic VARCHAR(255),
     is_main BOOLEAN DEFAULT FALSE NOT NULL,
+    status VARCHAR(50) DEFAULT 'offline' NOT NULL,
     bio TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    updated_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
     color_code VARCHAR(7) DEFAULT '#FFFFFF',
     background_color VARCHAR(30) DEFAULT 'white',
     background_pic TEXT DEFAULT NULL
@@ -16,9 +17,17 @@ CREATE TABLE user (
 getAllUsers: SELECT * FROM user;
 getUserById: SELECT * FROM user WHERE id = :id;
 getMainUser: SELECT * FROM user WHERE is_main = true;
-createUser: INSERT INTO user (username, email, full_name, profile_pic, is_main, bio, color_code, background_color, background_pic)
-    VALUES (:username, :email, :full_name, :profile_pic, :is_main, :bio, :color_code, :background_color, :background_pic);
+createUser: INSERT INTO user (username, email, full_name, profile_pic, is_main, status, bio, color_code, background_color, background_pic)
+    VALUES (:username, :email, :full_name, :profile_pic, :is_main, :status, :bio, :color_code, :background_color, :background_pic);
 updateUser: UPDATE user SET username = :username, email = :email, full_name = :full_name, profile_pic = :profile_pic,
-    bio = :bio, color_code = :color_code, background_color = :background_color, background_pic = :background_pic,
-    updated_at = CURRENT_TIMESTAMP WHERE id = :id;
+    status = :status, bio = :bio, color_code = :color_code, background_color = :background_color, background_pic = :background_pic,
+    updated_at = strftime('%s', 'now') WHERE id = :id;
 deleteUser: DELETE FROM user WHERE id = :id;
+deleteUserAll: DELETE FROM user WHERE id != :id;
+updateUserStatus: UPDATE user SET is_main = :is_main WHERE id = :id;
+updateUserStatusById:
+    UPDATE user SET status = :status, updated_at = strftime('%s', 'now') WHERE id = :id;
+updateUserPicById:
+    UPDATE user SET profile_pic = :profile_pic, updated_at = strftime('%s', 'now') WHERE id = :id;
+updateUserBackgroundById:
+    UPDATE user SET background_pic = :background_pic, updated_at = strftime('%s', 'now') WHERE id = :id;

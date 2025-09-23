@@ -31,10 +31,19 @@ class ServerPage extends ConsumerWidget {
                 context: context,
                 isScrollControlled: true,
                 backgroundColor: DiscordTheme.black,
-                builder: (context) => FractionallySizedBox(
-                  heightFactor: 0.9,
-                  widthFactor: 1,
-                  child: EditServerBottomSheet(channel: channel),
+                builder: (context) => DraggableScrollableSheet(
+                  expand: false,
+                  snap: true,
+                  snapSizes: [0.9],
+                  initialChildSize: 0.9,
+                  minChildSize: 0.4,
+                  maxChildSize: 0.9,
+                  builder: (context, scrollController) {
+                    return EditServerBottomSheet(
+                      channel: channel,
+                      scrollController: scrollController,
+                    );
+                  },
                 ),
               );
             },

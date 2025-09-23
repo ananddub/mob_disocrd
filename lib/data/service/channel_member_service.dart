@@ -10,7 +10,7 @@ class ChannelMemberService {
     int channelId,
     int userId,
     String role,
-    double joinedAt,
+    int joinedAt,
   ) async {
     return await db.createChannelMember(channelId, userId, role, joinedAt);
   }

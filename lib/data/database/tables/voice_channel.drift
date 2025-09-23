@@ -1,16 +1,15 @@
+import 'channel.drift';
 CREATE TABLE voice_channel (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     channel_id INTEGER NOT NULL REFERENCES channel ON DELETE CASCADE,
     isActive BOOLEAN DEFAULT FALSE NOT NULL,
     started_at TIMESTAMP,
     ended_at TIMESTAMP,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+    created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL
 );
 
-createVoiceChannel: INSERT INTO voice_channel (channel_id, isActive, started_at, ended_at) 
+createVoiceChannel: INSERT INTO voice_channel (channel_id, isActive, started_at, ended_at)
     VALUES (:channel_id, :isActive, :started_at, :ended_at);
-getAllVoiceChannels: SELECT * FROM voice_channel;
-getVoiceChannelById: SELECT * FROM voice_channel WHERE id = :id;
 updateVoiceChannel: UPDATE voice_channel SET isActive = :isActive, started_at = :started_at, ended_at = :ended_at WHERE id = :id;
 deleteVoiceChannel: DELETE FROM voice_channel WHERE id = :id;
 

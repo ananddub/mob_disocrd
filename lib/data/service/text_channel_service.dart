@@ -7,12 +7,12 @@ class TextChannelService {
   factory TextChannelService() => _instance;
   TextChannelService._internal();
 
-  Future<int> createTextChannel(TextChannelData textChannel) async {
-    return await db.createTextChannel(
-      textChannel.groupId,
-      textChannel.topic,
-      textChannel.isArchived,
-    );
+  Future<int> createTextChannel(
+    int? groupId,
+    String? topic,
+    bool isArchived,
+  ) async {
+    return await db.createTextChannel(groupId, topic, isArchived);
   }
 
   Selectable<TextChannelData> getAllTextChannels() {

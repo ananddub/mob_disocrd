@@ -11,7 +11,7 @@ class VoiceChatService {
     int userId,
     String chat,
     int? replayToMessageId,
-    double joinedAt,
+    int joinedAt,
     double? leftAt,
   ) async {
     return await db.createVoiceChat(

@@ -28,10 +28,11 @@ class FinalizeServerScreen extends ConsumerWidget {
         await Services.channel.createChannel(
           Uuid().v4(),
           serverNameController.text.trim(),
-          '',
+          null,
         );
         context.go(AppRoute.tabbar);
       } catch (e) {
+        print(e);
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text('Failed to create server: $e')));

@@ -583,14 +583,14 @@ class TextGroup extends Table with TableInfo<TextGroup, TextGroupData> {
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
-  late final GeneratedColumn<double> createdAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
     'created_at',
     aliasedName,
     true,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\'))',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   @override
   List<GeneratedColumn> get $columns => [id, channelId, topic, createdAt];
@@ -653,7 +653,7 @@ class TextGroup extends Table with TableInfo<TextGroup, TextGroupData> {
         data['${effectivePrefix}topic'],
       )!,
       createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       ),
     );
@@ -672,7 +672,7 @@ class TextGroupData extends DataClass implements Insertable<TextGroupData> {
   final int id;
   final String channelId;
   final String topic;
-  final double? createdAt;
+  final int? createdAt;
   const TextGroupData({
     required this.id,
     required this.channelId,
@@ -686,7 +686,7 @@ class TextGroupData extends DataClass implements Insertable<TextGroupData> {
     map['channel_id'] = Variable<String>(channelId);
     map['topic'] = Variable<String>(topic);
     if (!nullToAbsent || createdAt != null) {
-      map['created_at'] = Variable<double>(createdAt);
+      map['created_at'] = Variable<int>(createdAt);
     }
     return map;
   }
@@ -711,7 +711,7 @@ class TextGroupData extends DataClass implements Insertable<TextGroupData> {
       id: serializer.fromJson<int>(json['id']),
       channelId: serializer.fromJson<String>(json['channel_id']),
       topic: serializer.fromJson<String>(json['topic']),
-      createdAt: serializer.fromJson<double?>(json['created_at']),
+      createdAt: serializer.fromJson<int?>(json['created_at']),
     );
   }
   @override
@@ -721,7 +721,7 @@ class TextGroupData extends DataClass implements Insertable<TextGroupData> {
       'id': serializer.toJson<int>(id),
       'channel_id': serializer.toJson<String>(channelId),
       'topic': serializer.toJson<String>(topic),
-      'created_at': serializer.toJson<double?>(createdAt),
+      'created_at': serializer.toJson<int?>(createdAt),
     };
   }
 
@@ -729,7 +729,7 @@ class TextGroupData extends DataClass implements Insertable<TextGroupData> {
     int? id,
     String? channelId,
     String? topic,
-    Value<double?> createdAt = const Value.absent(),
+    Value<int?> createdAt = const Value.absent(),
   }) => TextGroupData(
     id: id ?? this.id,
     channelId: channelId ?? this.channelId,
@@ -772,7 +772,7 @@ class TextGroupCompanion extends UpdateCompanion<TextGroupData> {
   final Value<int> id;
   final Value<String> channelId;
   final Value<String> topic;
-  final Value<double?> createdAt;
+  final Value<int?> createdAt;
   const TextGroupCompanion({
     this.id = const Value.absent(),
     this.channelId = const Value.absent(),
@@ -790,7 +790,7 @@ class TextGroupCompanion extends UpdateCompanion<TextGroupData> {
     Expression<int>? id,
     Expression<String>? channelId,
     Expression<String>? topic,
-    Expression<double>? createdAt,
+    Expression<int>? createdAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -804,7 +804,7 @@ class TextGroupCompanion extends UpdateCompanion<TextGroupData> {
     Value<int>? id,
     Value<String>? channelId,
     Value<String>? topic,
-    Value<double?>? createdAt,
+    Value<int?>? createdAt,
   }) {
     return TextGroupCompanion(
       id: id ?? this.id,
@@ -827,7 +827,7 @@ class TextGroupCompanion extends UpdateCompanion<TextGroupData> {
       map['topic'] = Variable<String>(topic.value);
     }
     if (createdAt.present) {
-      map['created_at'] = Variable<double>(createdAt.value);
+      map['created_at'] = Variable<int>(createdAt.value);
     }
     return map;
   }
@@ -882,26 +882,26 @@ class Role extends Table with TableInfo<Role, RoleData> {
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
-  late final GeneratedColumn<double> createdAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
     'created_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
-  late final GeneratedColumn<double> updatedAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
     'updated_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -977,11 +977,11 @@ class Role extends Table with TableInfo<Role, RoleData> {
         data['${effectivePrefix}description'],
       ),
       createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       )!,
       updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}updated_at'],
       )!,
     );
@@ -1000,8 +1000,8 @@ class RoleData extends DataClass implements Insertable<RoleData> {
   final int id;
   final String name;
   final String? description;
-  final double createdAt;
-  final double updatedAt;
+  final int createdAt;
+  final int updatedAt;
   const RoleData({
     required this.id,
     required this.name,
@@ -1017,8 +1017,8 @@ class RoleData extends DataClass implements Insertable<RoleData> {
     if (!nullToAbsent || description != null) {
       map['description'] = Variable<String>(description);
     }
-    map['created_at'] = Variable<double>(createdAt);
-    map['updated_at'] = Variable<double>(updatedAt);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
     return map;
   }
 
@@ -1043,8 +1043,8 @@ class RoleData extends DataClass implements Insertable<RoleData> {
       id: serializer.fromJson<int>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       description: serializer.fromJson<String?>(json['description']),
-      createdAt: serializer.fromJson<double>(json['created_at']),
-      updatedAt: serializer.fromJson<double>(json['updated_at']),
+      createdAt: serializer.fromJson<int>(json['created_at']),
+      updatedAt: serializer.fromJson<int>(json['updated_at']),
     );
   }
   @override
@@ -1054,8 +1054,8 @@ class RoleData extends DataClass implements Insertable<RoleData> {
       'id': serializer.toJson<int>(id),
       'name': serializer.toJson<String>(name),
       'description': serializer.toJson<String?>(description),
-      'created_at': serializer.toJson<double>(createdAt),
-      'updated_at': serializer.toJson<double>(updatedAt),
+      'created_at': serializer.toJson<int>(createdAt),
+      'updated_at': serializer.toJson<int>(updatedAt),
     };
   }
 
@@ -1063,8 +1063,8 @@ class RoleData extends DataClass implements Insertable<RoleData> {
     int? id,
     String? name,
     Value<String?> description = const Value.absent(),
-    double? createdAt,
-    double? updatedAt,
+    int? createdAt,
+    int? updatedAt,
   }) => RoleData(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -1113,8 +1113,8 @@ class RoleCompanion extends UpdateCompanion<RoleData> {
   final Value<int> id;
   final Value<String> name;
   final Value<String?> description;
-  final Value<double> createdAt;
-  final Value<double> updatedAt;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
   const RoleCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -1133,8 +1133,8 @@ class RoleCompanion extends UpdateCompanion<RoleData> {
     Expression<int>? id,
     Expression<String>? name,
     Expression<String>? description,
-    Expression<double>? createdAt,
-    Expression<double>? updatedAt,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1149,8 +1149,8 @@ class RoleCompanion extends UpdateCompanion<RoleData> {
     Value<int>? id,
     Value<String>? name,
     Value<String?>? description,
-    Value<double>? createdAt,
-    Value<double>? updatedAt,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
   }) {
     return RoleCompanion(
       id: id ?? this.id,
@@ -1174,10 +1174,10 @@ class RoleCompanion extends UpdateCompanion<RoleData> {
       map['description'] = Variable<String>(description.value);
     }
     if (createdAt.present) {
-      map['created_at'] = Variable<double>(createdAt.value);
+      map['created_at'] = Variable<int>(createdAt.value);
     }
     if (updatedAt.present) {
-      map['updated_at'] = Variable<double>(updatedAt.value);
+      map['updated_at'] = Variable<int>(updatedAt.value);
     }
     return map;
   }
@@ -1233,26 +1233,26 @@ class Permission extends Table with TableInfo<Permission, PermissionData> {
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
-  late final GeneratedColumn<double> createdAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
     'created_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
-  late final GeneratedColumn<double> updatedAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
     'updated_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -1328,11 +1328,11 @@ class Permission extends Table with TableInfo<Permission, PermissionData> {
         data['${effectivePrefix}description'],
       ),
       createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       )!,
       updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}updated_at'],
       )!,
     );
@@ -1351,8 +1351,8 @@ class PermissionData extends DataClass implements Insertable<PermissionData> {
   final int id;
   final String name;
   final String? description;
-  final double createdAt;
-  final double updatedAt;
+  final int createdAt;
+  final int updatedAt;
   const PermissionData({
     required this.id,
     required this.name,
@@ -1368,8 +1368,8 @@ class PermissionData extends DataClass implements Insertable<PermissionData> {
     if (!nullToAbsent || description != null) {
       map['description'] = Variable<String>(description);
     }
-    map['created_at'] = Variable<double>(createdAt);
-    map['updated_at'] = Variable<double>(updatedAt);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
     return map;
   }
 
@@ -1394,8 +1394,8 @@ class PermissionData extends DataClass implements Insertable<PermissionData> {
       id: serializer.fromJson<int>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       description: serializer.fromJson<String?>(json['description']),
-      createdAt: serializer.fromJson<double>(json['created_at']),
-      updatedAt: serializer.fromJson<double>(json['updated_at']),
+      createdAt: serializer.fromJson<int>(json['created_at']),
+      updatedAt: serializer.fromJson<int>(json['updated_at']),
     );
   }
   @override
@@ -1405,8 +1405,8 @@ class PermissionData extends DataClass implements Insertable<PermissionData> {
       'id': serializer.toJson<int>(id),
       'name': serializer.toJson<String>(name),
       'description': serializer.toJson<String?>(description),
-      'created_at': serializer.toJson<double>(createdAt),
-      'updated_at': serializer.toJson<double>(updatedAt),
+      'created_at': serializer.toJson<int>(createdAt),
+      'updated_at': serializer.toJson<int>(updatedAt),
     };
   }
 
@@ -1414,8 +1414,8 @@ class PermissionData extends DataClass implements Insertable<PermissionData> {
     int? id,
     String? name,
     Value<String?> description = const Value.absent(),
-    double? createdAt,
-    double? updatedAt,
+    int? createdAt,
+    int? updatedAt,
   }) => PermissionData(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -1464,8 +1464,8 @@ class PermissionCompanion extends UpdateCompanion<PermissionData> {
   final Value<int> id;
   final Value<String> name;
   final Value<String?> description;
-  final Value<double> createdAt;
-  final Value<double> updatedAt;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
   const PermissionCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -1484,8 +1484,8 @@ class PermissionCompanion extends UpdateCompanion<PermissionData> {
     Expression<int>? id,
     Expression<String>? name,
     Expression<String>? description,
-    Expression<double>? createdAt,
-    Expression<double>? updatedAt,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1500,8 +1500,8 @@ class PermissionCompanion extends UpdateCompanion<PermissionData> {
     Value<int>? id,
     Value<String>? name,
     Value<String?>? description,
-    Value<double>? createdAt,
-    Value<double>? updatedAt,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
   }) {
     return PermissionCompanion(
       id: id ?? this.id,
@@ -1525,10 +1525,10 @@ class PermissionCompanion extends UpdateCompanion<PermissionData> {
       map['description'] = Variable<String>(description.value);
     }
     if (createdAt.present) {
-      map['created_at'] = Variable<double>(createdAt.value);
+      map['created_at'] = Variable<int>(createdAt.value);
     }
     if (updatedAt.present) {
-      map['updated_at'] = Variable<double>(updatedAt.value);
+      map['updated_at'] = Variable<int>(updatedAt.value);
     }
     return map;
   }
@@ -1628,26 +1628,26 @@ class Channel extends Table with TableInfo<Channel, ChannelData> {
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
-  late final GeneratedColumn<double> createdAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
     'created_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
-  late final GeneratedColumn<double> updatedAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
     'updated_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -1769,11 +1769,11 @@ class Channel extends Table with TableInfo<Channel, ChannelData> {
         data['${effectivePrefix}group_id'],
       ),
       createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       )!,
       updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}updated_at'],
       )!,
     );
@@ -1796,8 +1796,8 @@ class ChannelData extends DataClass implements Insertable<ChannelData> {
   final int position;
   final String? description;
   final int? groupId;
-  final double createdAt;
-  final double updatedAt;
+  final int createdAt;
+  final int updatedAt;
   const ChannelData({
     required this.id,
     required this.uniqueId,
@@ -1825,8 +1825,8 @@ class ChannelData extends DataClass implements Insertable<ChannelData> {
     if (!nullToAbsent || groupId != null) {
       map['group_id'] = Variable<int>(groupId);
     }
-    map['created_at'] = Variable<double>(createdAt);
-    map['updated_at'] = Variable<double>(updatedAt);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
     return map;
   }
 
@@ -1861,8 +1861,8 @@ class ChannelData extends DataClass implements Insertable<ChannelData> {
       position: serializer.fromJson<int>(json['position']),
       description: serializer.fromJson<String?>(json['description']),
       groupId: serializer.fromJson<int?>(json['group_id']),
-      createdAt: serializer.fromJson<double>(json['created_at']),
-      updatedAt: serializer.fromJson<double>(json['updated_at']),
+      createdAt: serializer.fromJson<int>(json['created_at']),
+      updatedAt: serializer.fromJson<int>(json['updated_at']),
     );
   }
   @override
@@ -1876,8 +1876,8 @@ class ChannelData extends DataClass implements Insertable<ChannelData> {
       'position': serializer.toJson<int>(position),
       'description': serializer.toJson<String?>(description),
       'group_id': serializer.toJson<int?>(groupId),
-      'created_at': serializer.toJson<double>(createdAt),
-      'updated_at': serializer.toJson<double>(updatedAt),
+      'created_at': serializer.toJson<int>(createdAt),
+      'updated_at': serializer.toJson<int>(updatedAt),
     };
   }
 
@@ -1889,8 +1889,8 @@ class ChannelData extends DataClass implements Insertable<ChannelData> {
     int? position,
     Value<String?> description = const Value.absent(),
     Value<int?> groupId = const Value.absent(),
-    double? createdAt,
-    double? updatedAt,
+    int? createdAt,
+    int? updatedAt,
   }) => ChannelData(
     id: id ?? this.id,
     uniqueId: uniqueId ?? this.uniqueId,
@@ -1969,8 +1969,8 @@ class ChannelCompanion extends UpdateCompanion<ChannelData> {
   final Value<int> position;
   final Value<String?> description;
   final Value<int?> groupId;
-  final Value<double> createdAt;
-  final Value<double> updatedAt;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
   const ChannelCompanion({
     this.id = const Value.absent(),
     this.uniqueId = const Value.absent(),
@@ -2002,8 +2002,8 @@ class ChannelCompanion extends UpdateCompanion<ChannelData> {
     Expression<int>? position,
     Expression<String>? description,
     Expression<int>? groupId,
-    Expression<double>? createdAt,
-    Expression<double>? updatedAt,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -2026,8 +2026,8 @@ class ChannelCompanion extends UpdateCompanion<ChannelData> {
     Value<int>? position,
     Value<String?>? description,
     Value<int?>? groupId,
-    Value<double>? createdAt,
-    Value<double>? updatedAt,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
   }) {
     return ChannelCompanion(
       id: id ?? this.id,
@@ -2067,10 +2067,10 @@ class ChannelCompanion extends UpdateCompanion<ChannelData> {
       map['group_id'] = Variable<int>(groupId.value);
     }
     if (createdAt.present) {
-      map['created_at'] = Variable<double>(createdAt.value);
+      map['created_at'] = Variable<int>(createdAt.value);
     }
     if (updatedAt.present) {
-      map['updated_at'] = Variable<double>(updatedAt.value);
+      map['updated_at'] = Variable<int>(updatedAt.value);
     }
     return map;
   }
@@ -2159,6 +2159,16 @@ class User extends Table with TableInfo<User, UserData> {
     $customConstraints: 'DEFAULT FALSE NOT NULL',
     defaultValue: const CustomExpression('FALSE'),
   );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'DEFAULT \'offline\' NOT NULL',
+    defaultValue: const CustomExpression('\'offline\''),
+  );
   static const VerificationMeta _bioMeta = const VerificationMeta('bio');
   late final GeneratedColumn<String> bio = GeneratedColumn<String>(
     'bio',
@@ -2171,26 +2181,26 @@ class User extends Table with TableInfo<User, UserData> {
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
-  late final GeneratedColumn<double> createdAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
     'created_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
-  late final GeneratedColumn<double> updatedAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
     'updated_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   static const VerificationMeta _colorCodeMeta = const VerificationMeta(
     'colorCode',
@@ -2236,6 +2246,7 @@ class User extends Table with TableInfo<User, UserData> {
     fullName,
     profilePic,
     isMain,
+    status,
     bio,
     createdAt,
     updatedAt,
@@ -2290,6 +2301,12 @@ class User extends Table with TableInfo<User, UserData> {
       context.handle(
         _isMainMeta,
         isMain.isAcceptableOrUnknown(data['is_main']!, _isMainMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
       );
     }
     if (data.containsKey('bio')) {
@@ -2367,16 +2384,20 @@ class User extends Table with TableInfo<User, UserData> {
         DriftSqlType.bool,
         data['${effectivePrefix}is_main'],
       )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
       bio: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}bio'],
       ),
       createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       )!,
       updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}updated_at'],
       )!,
       colorCode: attachedDatabase.typeMapping.read(
@@ -2410,9 +2431,10 @@ class UserData extends DataClass implements Insertable<UserData> {
   final String? fullName;
   final String? profilePic;
   final bool isMain;
+  final String status;
   final String? bio;
-  final double createdAt;
-  final double updatedAt;
+  final int createdAt;
+  final int updatedAt;
   final String? colorCode;
   final String? backgroundColor;
   final String? backgroundPic;
@@ -2423,6 +2445,7 @@ class UserData extends DataClass implements Insertable<UserData> {
     this.fullName,
     this.profilePic,
     required this.isMain,
+    required this.status,
     this.bio,
     required this.createdAt,
     required this.updatedAt,
@@ -2443,11 +2466,12 @@ class UserData extends DataClass implements Insertable<UserData> {
       map['profile_pic'] = Variable<String>(profilePic);
     }
     map['is_main'] = Variable<bool>(isMain);
+    map['status'] = Variable<String>(status);
     if (!nullToAbsent || bio != null) {
       map['bio'] = Variable<String>(bio);
     }
-    map['created_at'] = Variable<double>(createdAt);
-    map['updated_at'] = Variable<double>(updatedAt);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
     if (!nullToAbsent || colorCode != null) {
       map['color_code'] = Variable<String>(colorCode);
     }
@@ -2472,6 +2496,7 @@ class UserData extends DataClass implements Insertable<UserData> {
           ? const Value.absent()
           : Value(profilePic),
       isMain: Value(isMain),
+      status: Value(status),
       bio: bio == null && nullToAbsent ? const Value.absent() : Value(bio),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
@@ -2499,9 +2524,10 @@ class UserData extends DataClass implements Insertable<UserData> {
       fullName: serializer.fromJson<String?>(json['full_name']),
       profilePic: serializer.fromJson<String?>(json['profile_pic']),
       isMain: serializer.fromJson<bool>(json['is_main']),
+      status: serializer.fromJson<String>(json['status']),
       bio: serializer.fromJson<String?>(json['bio']),
-      createdAt: serializer.fromJson<double>(json['created_at']),
-      updatedAt: serializer.fromJson<double>(json['updated_at']),
+      createdAt: serializer.fromJson<int>(json['created_at']),
+      updatedAt: serializer.fromJson<int>(json['updated_at']),
       colorCode: serializer.fromJson<String?>(json['color_code']),
       backgroundColor: serializer.fromJson<String?>(json['background_color']),
       backgroundPic: serializer.fromJson<String?>(json['background_pic']),
@@ -2517,9 +2543,10 @@ class UserData extends DataClass implements Insertable<UserData> {
       'full_name': serializer.toJson<String?>(fullName),
       'profile_pic': serializer.toJson<String?>(profilePic),
       'is_main': serializer.toJson<bool>(isMain),
+      'status': serializer.toJson<String>(status),
       'bio': serializer.toJson<String?>(bio),
-      'created_at': serializer.toJson<double>(createdAt),
-      'updated_at': serializer.toJson<double>(updatedAt),
+      'created_at': serializer.toJson<int>(createdAt),
+      'updated_at': serializer.toJson<int>(updatedAt),
       'color_code': serializer.toJson<String?>(colorCode),
       'background_color': serializer.toJson<String?>(backgroundColor),
       'background_pic': serializer.toJson<String?>(backgroundPic),
@@ -2533,9 +2560,10 @@ class UserData extends DataClass implements Insertable<UserData> {
     Value<String?> fullName = const Value.absent(),
     Value<String?> profilePic = const Value.absent(),
     bool? isMain,
+    String? status,
     Value<String?> bio = const Value.absent(),
-    double? createdAt,
-    double? updatedAt,
+    int? createdAt,
+    int? updatedAt,
     Value<String?> colorCode = const Value.absent(),
     Value<String?> backgroundColor = const Value.absent(),
     Value<String?> backgroundPic = const Value.absent(),
@@ -2546,6 +2574,7 @@ class UserData extends DataClass implements Insertable<UserData> {
     fullName: fullName.present ? fullName.value : this.fullName,
     profilePic: profilePic.present ? profilePic.value : this.profilePic,
     isMain: isMain ?? this.isMain,
+    status: status ?? this.status,
     bio: bio.present ? bio.value : this.bio,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -2567,6 +2596,7 @@ class UserData extends DataClass implements Insertable<UserData> {
           ? data.profilePic.value
           : this.profilePic,
       isMain: data.isMain.present ? data.isMain.value : this.isMain,
+      status: data.status.present ? data.status.value : this.status,
       bio: data.bio.present ? data.bio.value : this.bio,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
@@ -2589,6 +2619,7 @@ class UserData extends DataClass implements Insertable<UserData> {
           ..write('fullName: $fullName, ')
           ..write('profilePic: $profilePic, ')
           ..write('isMain: $isMain, ')
+          ..write('status: $status, ')
           ..write('bio: $bio, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -2607,6 +2638,7 @@ class UserData extends DataClass implements Insertable<UserData> {
     fullName,
     profilePic,
     isMain,
+    status,
     bio,
     createdAt,
     updatedAt,
@@ -2624,6 +2656,7 @@ class UserData extends DataClass implements Insertable<UserData> {
           other.fullName == this.fullName &&
           other.profilePic == this.profilePic &&
           other.isMain == this.isMain &&
+          other.status == this.status &&
           other.bio == this.bio &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
@@ -2639,9 +2672,10 @@ class UserCompanion extends UpdateCompanion<UserData> {
   final Value<String?> fullName;
   final Value<String?> profilePic;
   final Value<bool> isMain;
+  final Value<String> status;
   final Value<String?> bio;
-  final Value<double> createdAt;
-  final Value<double> updatedAt;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
   final Value<String?> colorCode;
   final Value<String?> backgroundColor;
   final Value<String?> backgroundPic;
@@ -2652,6 +2686,7 @@ class UserCompanion extends UpdateCompanion<UserData> {
     this.fullName = const Value.absent(),
     this.profilePic = const Value.absent(),
     this.isMain = const Value.absent(),
+    this.status = const Value.absent(),
     this.bio = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -2666,6 +2701,7 @@ class UserCompanion extends UpdateCompanion<UserData> {
     this.fullName = const Value.absent(),
     this.profilePic = const Value.absent(),
     this.isMain = const Value.absent(),
+    this.status = const Value.absent(),
     this.bio = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -2681,9 +2717,10 @@ class UserCompanion extends UpdateCompanion<UserData> {
     Expression<String>? fullName,
     Expression<String>? profilePic,
     Expression<bool>? isMain,
+    Expression<String>? status,
     Expression<String>? bio,
-    Expression<double>? createdAt,
-    Expression<double>? updatedAt,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
     Expression<String>? colorCode,
     Expression<String>? backgroundColor,
     Expression<String>? backgroundPic,
@@ -2695,6 +2732,7 @@ class UserCompanion extends UpdateCompanion<UserData> {
       if (fullName != null) 'full_name': fullName,
       if (profilePic != null) 'profile_pic': profilePic,
       if (isMain != null) 'is_main': isMain,
+      if (status != null) 'status': status,
       if (bio != null) 'bio': bio,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -2711,9 +2749,10 @@ class UserCompanion extends UpdateCompanion<UserData> {
     Value<String?>? fullName,
     Value<String?>? profilePic,
     Value<bool>? isMain,
+    Value<String>? status,
     Value<String?>? bio,
-    Value<double>? createdAt,
-    Value<double>? updatedAt,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
     Value<String?>? colorCode,
     Value<String?>? backgroundColor,
     Value<String?>? backgroundPic,
@@ -2725,6 +2764,7 @@ class UserCompanion extends UpdateCompanion<UserData> {
       fullName: fullName ?? this.fullName,
       profilePic: profilePic ?? this.profilePic,
       isMain: isMain ?? this.isMain,
+      status: status ?? this.status,
       bio: bio ?? this.bio,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -2755,14 +2795,17 @@ class UserCompanion extends UpdateCompanion<UserData> {
     if (isMain.present) {
       map['is_main'] = Variable<bool>(isMain.value);
     }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
     if (bio.present) {
       map['bio'] = Variable<String>(bio.value);
     }
     if (createdAt.present) {
-      map['created_at'] = Variable<double>(createdAt.value);
+      map['created_at'] = Variable<int>(createdAt.value);
     }
     if (updatedAt.present) {
-      map['updated_at'] = Variable<double>(updatedAt.value);
+      map['updated_at'] = Variable<int>(updatedAt.value);
     }
     if (colorCode.present) {
       map['color_code'] = Variable<String>(colorCode.value);
@@ -2785,6 +2828,7 @@ class UserCompanion extends UpdateCompanion<UserData> {
           ..write('fullName: $fullName, ')
           ..write('profilePic: $profilePic, ')
           ..write('isMain: $isMain, ')
+          ..write('status: $status, ')
           ..write('bio: $bio, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -2844,14 +2888,14 @@ class ChannelMember extends Table
   static const VerificationMeta _joinedAtMeta = const VerificationMeta(
     'joinedAt',
   );
-  late final GeneratedColumn<double> joinedAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> joinedAt = GeneratedColumn<int>(
     'joined_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   @override
   List<GeneratedColumn> get $columns => [id, channelId, userId, role, joinedAt];
@@ -2930,7 +2974,7 @@ class ChannelMember extends Table
         data['${effectivePrefix}role'],
       )!,
       joinedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}joined_at'],
       )!,
     );
@@ -2953,7 +2997,7 @@ class ChannelMemberData extends DataClass
   final int channelId;
   final int userId;
   final String role;
-  final double joinedAt;
+  final int joinedAt;
   const ChannelMemberData({
     required this.id,
     required this.channelId,
@@ -2968,7 +3012,7 @@ class ChannelMemberData extends DataClass
     map['channel_id'] = Variable<int>(channelId);
     map['user_id'] = Variable<int>(userId);
     map['role'] = Variable<String>(role);
-    map['joined_at'] = Variable<double>(joinedAt);
+    map['joined_at'] = Variable<int>(joinedAt);
     return map;
   }
 
@@ -2992,7 +3036,7 @@ class ChannelMemberData extends DataClass
       channelId: serializer.fromJson<int>(json['channel_id']),
       userId: serializer.fromJson<int>(json['user_id']),
       role: serializer.fromJson<String>(json['role']),
-      joinedAt: serializer.fromJson<double>(json['joined_at']),
+      joinedAt: serializer.fromJson<int>(json['joined_at']),
     );
   }
   @override
@@ -3003,7 +3047,7 @@ class ChannelMemberData extends DataClass
       'channel_id': serializer.toJson<int>(channelId),
       'user_id': serializer.toJson<int>(userId),
       'role': serializer.toJson<String>(role),
-      'joined_at': serializer.toJson<double>(joinedAt),
+      'joined_at': serializer.toJson<int>(joinedAt),
     };
   }
 
@@ -3012,7 +3056,7 @@ class ChannelMemberData extends DataClass
     int? channelId,
     int? userId,
     String? role,
-    double? joinedAt,
+    int? joinedAt,
   }) => ChannelMemberData(
     id: id ?? this.id,
     channelId: channelId ?? this.channelId,
@@ -3060,7 +3104,7 @@ class ChannelMemberCompanion extends UpdateCompanion<ChannelMemberData> {
   final Value<int> channelId;
   final Value<int> userId;
   final Value<String> role;
-  final Value<double> joinedAt;
+  final Value<int> joinedAt;
   const ChannelMemberCompanion({
     this.id = const Value.absent(),
     this.channelId = const Value.absent(),
@@ -3082,7 +3126,7 @@ class ChannelMemberCompanion extends UpdateCompanion<ChannelMemberData> {
     Expression<int>? channelId,
     Expression<int>? userId,
     Expression<String>? role,
-    Expression<double>? joinedAt,
+    Expression<int>? joinedAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -3098,7 +3142,7 @@ class ChannelMemberCompanion extends UpdateCompanion<ChannelMemberData> {
     Value<int>? channelId,
     Value<int>? userId,
     Value<String>? role,
-    Value<double>? joinedAt,
+    Value<int>? joinedAt,
   }) {
     return ChannelMemberCompanion(
       id: id ?? this.id,
@@ -3125,7 +3169,7 @@ class ChannelMemberCompanion extends UpdateCompanion<ChannelMemberData> {
       map['role'] = Variable<String>(role.value);
     }
     if (joinedAt.present) {
-      map['joined_at'] = Variable<double>(joinedAt.value);
+      map['joined_at'] = Variable<int>(joinedAt.value);
     }
     return map;
   }
@@ -3207,14 +3251,14 @@ class VoiceChannel extends Table
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
-  late final GeneratedColumn<double> createdAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
     'created_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -3302,7 +3346,7 @@ class VoiceChannel extends Table
         data['${effectivePrefix}ended_at'],
       ),
       createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       )!,
     );
@@ -3324,7 +3368,7 @@ class VoiceChannelData extends DataClass
   final bool isActive;
   final double? startedAt;
   final double? endedAt;
-  final double createdAt;
+  final int createdAt;
   const VoiceChannelData({
     required this.id,
     required this.channelId,
@@ -3345,7 +3389,7 @@ class VoiceChannelData extends DataClass
     if (!nullToAbsent || endedAt != null) {
       map['ended_at'] = Variable<double>(endedAt);
     }
-    map['created_at'] = Variable<double>(createdAt);
+    map['created_at'] = Variable<int>(createdAt);
     return map;
   }
 
@@ -3375,7 +3419,7 @@ class VoiceChannelData extends DataClass
       isActive: serializer.fromJson<bool>(json['isActive']),
       startedAt: serializer.fromJson<double?>(json['started_at']),
       endedAt: serializer.fromJson<double?>(json['ended_at']),
-      createdAt: serializer.fromJson<double>(json['created_at']),
+      createdAt: serializer.fromJson<int>(json['created_at']),
     );
   }
   @override
@@ -3387,7 +3431,7 @@ class VoiceChannelData extends DataClass
       'isActive': serializer.toJson<bool>(isActive),
       'started_at': serializer.toJson<double?>(startedAt),
       'ended_at': serializer.toJson<double?>(endedAt),
-      'created_at': serializer.toJson<double>(createdAt),
+      'created_at': serializer.toJson<int>(createdAt),
     };
   }
 
@@ -3397,7 +3441,7 @@ class VoiceChannelData extends DataClass
     bool? isActive,
     Value<double?> startedAt = const Value.absent(),
     Value<double?> endedAt = const Value.absent(),
-    double? createdAt,
+    int? createdAt,
   }) => VoiceChannelData(
     id: id ?? this.id,
     channelId: channelId ?? this.channelId,
@@ -3451,7 +3495,7 @@ class VoiceChannelCompanion extends UpdateCompanion<VoiceChannelData> {
   final Value<bool> isActive;
   final Value<double?> startedAt;
   final Value<double?> endedAt;
-  final Value<double> createdAt;
+  final Value<int> createdAt;
   const VoiceChannelCompanion({
     this.id = const Value.absent(),
     this.channelId = const Value.absent(),
@@ -3474,7 +3518,7 @@ class VoiceChannelCompanion extends UpdateCompanion<VoiceChannelData> {
     Expression<bool>? isActive,
     Expression<double>? startedAt,
     Expression<double>? endedAt,
-    Expression<double>? createdAt,
+    Expression<int>? createdAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -3492,7 +3536,7 @@ class VoiceChannelCompanion extends UpdateCompanion<VoiceChannelData> {
     Value<bool>? isActive,
     Value<double?>? startedAt,
     Value<double?>? endedAt,
-    Value<double>? createdAt,
+    Value<int>? createdAt,
   }) {
     return VoiceChannelCompanion(
       id: id ?? this.id,
@@ -3523,7 +3567,7 @@ class VoiceChannelCompanion extends UpdateCompanion<VoiceChannelData> {
       map['ended_at'] = Variable<double>(endedAt.value);
     }
     if (createdAt.present) {
-      map['created_at'] = Variable<double>(createdAt.value);
+      map['created_at'] = Variable<int>(createdAt.value);
     }
     return map;
   }
@@ -3600,14 +3644,14 @@ class VoiceChat extends Table with TableInfo<VoiceChat, VoiceChatData> {
   static const VerificationMeta _joinedAtMeta = const VerificationMeta(
     'joinedAt',
   );
-  late final GeneratedColumn<double> joinedAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> joinedAt = GeneratedColumn<int>(
     'joined_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   static const VerificationMeta _leftAtMeta = const VerificationMeta('leftAt');
   late final GeneratedColumn<double> leftAt = GeneratedColumn<double>(
@@ -3621,14 +3665,14 @@ class VoiceChat extends Table with TableInfo<VoiceChat, VoiceChatData> {
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
-  late final GeneratedColumn<double> createdAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
     'created_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -3740,7 +3784,7 @@ class VoiceChat extends Table with TableInfo<VoiceChat, VoiceChatData> {
         data['${effectivePrefix}replay_to_message_id'],
       ),
       joinedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}joined_at'],
       )!,
       leftAt: attachedDatabase.typeMapping.read(
@@ -3748,7 +3792,7 @@ class VoiceChat extends Table with TableInfo<VoiceChat, VoiceChatData> {
         data['${effectivePrefix}left_at'],
       ),
       createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       )!,
     );
@@ -3769,9 +3813,9 @@ class VoiceChatData extends DataClass implements Insertable<VoiceChatData> {
   final int userId;
   final String chat;
   final int? replayToMessageId;
-  final double joinedAt;
+  final int joinedAt;
   final double? leftAt;
-  final double createdAt;
+  final int createdAt;
   const VoiceChatData({
     required this.id,
     required this.voiceChannelId,
@@ -3792,11 +3836,11 @@ class VoiceChatData extends DataClass implements Insertable<VoiceChatData> {
     if (!nullToAbsent || replayToMessageId != null) {
       map['replay_to_message_id'] = Variable<int>(replayToMessageId);
     }
-    map['joined_at'] = Variable<double>(joinedAt);
+    map['joined_at'] = Variable<int>(joinedAt);
     if (!nullToAbsent || leftAt != null) {
       map['left_at'] = Variable<double>(leftAt);
     }
-    map['created_at'] = Variable<double>(createdAt);
+    map['created_at'] = Variable<int>(createdAt);
     return map;
   }
 
@@ -3830,9 +3874,9 @@ class VoiceChatData extends DataClass implements Insertable<VoiceChatData> {
       replayToMessageId: serializer.fromJson<int?>(
         json['replay_to_message_id'],
       ),
-      joinedAt: serializer.fromJson<double>(json['joined_at']),
+      joinedAt: serializer.fromJson<int>(json['joined_at']),
       leftAt: serializer.fromJson<double?>(json['left_at']),
-      createdAt: serializer.fromJson<double>(json['created_at']),
+      createdAt: serializer.fromJson<int>(json['created_at']),
     );
   }
   @override
@@ -3844,9 +3888,9 @@ class VoiceChatData extends DataClass implements Insertable<VoiceChatData> {
       'user_id': serializer.toJson<int>(userId),
       'chat': serializer.toJson<String>(chat),
       'replay_to_message_id': serializer.toJson<int?>(replayToMessageId),
-      'joined_at': serializer.toJson<double>(joinedAt),
+      'joined_at': serializer.toJson<int>(joinedAt),
       'left_at': serializer.toJson<double?>(leftAt),
-      'created_at': serializer.toJson<double>(createdAt),
+      'created_at': serializer.toJson<int>(createdAt),
     };
   }
 
@@ -3856,9 +3900,9 @@ class VoiceChatData extends DataClass implements Insertable<VoiceChatData> {
     int? userId,
     String? chat,
     Value<int?> replayToMessageId = const Value.absent(),
-    double? joinedAt,
+    int? joinedAt,
     Value<double?> leftAt = const Value.absent(),
-    double? createdAt,
+    int? createdAt,
   }) => VoiceChatData(
     id: id ?? this.id,
     voiceChannelId: voiceChannelId ?? this.voiceChannelId,
@@ -3934,9 +3978,9 @@ class VoiceChatCompanion extends UpdateCompanion<VoiceChatData> {
   final Value<int> userId;
   final Value<String> chat;
   final Value<int?> replayToMessageId;
-  final Value<double> joinedAt;
+  final Value<int> joinedAt;
   final Value<double?> leftAt;
-  final Value<double> createdAt;
+  final Value<int> createdAt;
   const VoiceChatCompanion({
     this.id = const Value.absent(),
     this.voiceChannelId = const Value.absent(),
@@ -3965,9 +4009,9 @@ class VoiceChatCompanion extends UpdateCompanion<VoiceChatData> {
     Expression<int>? userId,
     Expression<String>? chat,
     Expression<int>? replayToMessageId,
-    Expression<double>? joinedAt,
+    Expression<int>? joinedAt,
     Expression<double>? leftAt,
-    Expression<double>? createdAt,
+    Expression<int>? createdAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -3987,9 +4031,9 @@ class VoiceChatCompanion extends UpdateCompanion<VoiceChatData> {
     Value<int>? userId,
     Value<String>? chat,
     Value<int?>? replayToMessageId,
-    Value<double>? joinedAt,
+    Value<int>? joinedAt,
     Value<double?>? leftAt,
-    Value<double>? createdAt,
+    Value<int>? createdAt,
   }) {
     return VoiceChatCompanion(
       id: id ?? this.id,
@@ -4022,13 +4066,13 @@ class VoiceChatCompanion extends UpdateCompanion<VoiceChatData> {
       map['replay_to_message_id'] = Variable<int>(replayToMessageId.value);
     }
     if (joinedAt.present) {
-      map['joined_at'] = Variable<double>(joinedAt.value);
+      map['joined_at'] = Variable<int>(joinedAt.value);
     }
     if (leftAt.present) {
       map['left_at'] = Variable<double>(leftAt.value);
     }
     if (createdAt.present) {
-      map['created_at'] = Variable<double>(createdAt.value);
+      map['created_at'] = Variable<int>(createdAt.value);
     }
     return map;
   }
@@ -4109,14 +4153,14 @@ class TextMessage extends Table with TableInfo<TextMessage, TextMessageData> {
     $customConstraints: 'NOT NULL',
   );
   static const VerificationMeta _sentAtMeta = const VerificationMeta('sentAt');
-  late final GeneratedColumn<double> sentAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> sentAt = GeneratedColumn<int>(
     'sent_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   static const VerificationMeta _isEditedMeta = const VerificationMeta(
     'isEdited',
@@ -4133,14 +4177,14 @@ class TextMessage extends Table with TableInfo<TextMessage, TextMessageData> {
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
-  late final GeneratedColumn<double> createdAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
     'created_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -4252,7 +4296,7 @@ class TextMessage extends Table with TableInfo<TextMessage, TextMessageData> {
         data['${effectivePrefix}content'],
       )!,
       sentAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}sent_at'],
       )!,
       isEdited: attachedDatabase.typeMapping.read(
@@ -4260,7 +4304,7 @@ class TextMessage extends Table with TableInfo<TextMessage, TextMessageData> {
         data['${effectivePrefix}isEdited'],
       )!,
       createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       )!,
     );
@@ -4281,9 +4325,9 @@ class TextMessageData extends DataClass implements Insertable<TextMessageData> {
   final int senderId;
   final int? replyToMessageId;
   final String content;
-  final double sentAt;
+  final int sentAt;
   final bool isEdited;
-  final double createdAt;
+  final int createdAt;
   const TextMessageData({
     required this.id,
     required this.textChannelId,
@@ -4304,9 +4348,9 @@ class TextMessageData extends DataClass implements Insertable<TextMessageData> {
       map['reply_to_message_id'] = Variable<int>(replyToMessageId);
     }
     map['content'] = Variable<String>(content);
-    map['sent_at'] = Variable<double>(sentAt);
+    map['sent_at'] = Variable<int>(sentAt);
     map['isEdited'] = Variable<bool>(isEdited);
-    map['created_at'] = Variable<double>(createdAt);
+    map['created_at'] = Variable<int>(createdAt);
     return map;
   }
 
@@ -4336,9 +4380,9 @@ class TextMessageData extends DataClass implements Insertable<TextMessageData> {
       senderId: serializer.fromJson<int>(json['sender_id']),
       replyToMessageId: serializer.fromJson<int?>(json['reply_to_message_id']),
       content: serializer.fromJson<String>(json['content']),
-      sentAt: serializer.fromJson<double>(json['sent_at']),
+      sentAt: serializer.fromJson<int>(json['sent_at']),
       isEdited: serializer.fromJson<bool>(json['isEdited']),
-      createdAt: serializer.fromJson<double>(json['created_at']),
+      createdAt: serializer.fromJson<int>(json['created_at']),
     );
   }
   @override
@@ -4350,9 +4394,9 @@ class TextMessageData extends DataClass implements Insertable<TextMessageData> {
       'sender_id': serializer.toJson<int>(senderId),
       'reply_to_message_id': serializer.toJson<int?>(replyToMessageId),
       'content': serializer.toJson<String>(content),
-      'sent_at': serializer.toJson<double>(sentAt),
+      'sent_at': serializer.toJson<int>(sentAt),
       'isEdited': serializer.toJson<bool>(isEdited),
-      'created_at': serializer.toJson<double>(createdAt),
+      'created_at': serializer.toJson<int>(createdAt),
     };
   }
 
@@ -4362,9 +4406,9 @@ class TextMessageData extends DataClass implements Insertable<TextMessageData> {
     int? senderId,
     Value<int?> replyToMessageId = const Value.absent(),
     String? content,
-    double? sentAt,
+    int? sentAt,
     bool? isEdited,
-    double? createdAt,
+    int? createdAt,
   }) => TextMessageData(
     id: id ?? this.id,
     textChannelId: textChannelId ?? this.textChannelId,
@@ -4440,9 +4484,9 @@ class TextMessageCompanion extends UpdateCompanion<TextMessageData> {
   final Value<int> senderId;
   final Value<int?> replyToMessageId;
   final Value<String> content;
-  final Value<double> sentAt;
+  final Value<int> sentAt;
   final Value<bool> isEdited;
-  final Value<double> createdAt;
+  final Value<int> createdAt;
   const TextMessageCompanion({
     this.id = const Value.absent(),
     this.textChannelId = const Value.absent(),
@@ -4471,9 +4515,9 @@ class TextMessageCompanion extends UpdateCompanion<TextMessageData> {
     Expression<int>? senderId,
     Expression<int>? replyToMessageId,
     Expression<String>? content,
-    Expression<double>? sentAt,
+    Expression<int>? sentAt,
     Expression<bool>? isEdited,
-    Expression<double>? createdAt,
+    Expression<int>? createdAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -4493,9 +4537,9 @@ class TextMessageCompanion extends UpdateCompanion<TextMessageData> {
     Value<int>? senderId,
     Value<int?>? replyToMessageId,
     Value<String>? content,
-    Value<double>? sentAt,
+    Value<int>? sentAt,
     Value<bool>? isEdited,
-    Value<double>? createdAt,
+    Value<int>? createdAt,
   }) {
     return TextMessageCompanion(
       id: id ?? this.id,
@@ -4528,13 +4572,13 @@ class TextMessageCompanion extends UpdateCompanion<TextMessageData> {
       map['content'] = Variable<String>(content.value);
     }
     if (sentAt.present) {
-      map['sent_at'] = Variable<double>(sentAt.value);
+      map['sent_at'] = Variable<int>(sentAt.value);
     }
     if (isEdited.present) {
       map['isEdited'] = Variable<bool>(isEdited.value);
     }
     if (createdAt.present) {
-      map['created_at'] = Variable<double>(createdAt.value);
+      map['created_at'] = Variable<int>(createdAt.value);
     }
     return map;
   }
@@ -4616,14 +4660,14 @@ class TextChannel extends Table with TableInfo<TextChannel, TextChannelData> {
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
-  late final GeneratedColumn<double> createdAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
     'created_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -4709,7 +4753,7 @@ class TextChannel extends Table with TableInfo<TextChannel, TextChannelData> {
         data['${effectivePrefix}archived_at'],
       ),
       createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       )!,
     );
@@ -4730,7 +4774,7 @@ class TextChannelData extends DataClass implements Insertable<TextChannelData> {
   final String? topic;
   final bool isArchived;
   final double? archivedAt;
-  final double createdAt;
+  final int createdAt;
   const TextChannelData({
     required this.id,
     this.groupId,
@@ -4753,7 +4797,7 @@ class TextChannelData extends DataClass implements Insertable<TextChannelData> {
     if (!nullToAbsent || archivedAt != null) {
       map['archived_at'] = Variable<double>(archivedAt);
     }
-    map['created_at'] = Variable<double>(createdAt);
+    map['created_at'] = Variable<int>(createdAt);
     return map;
   }
 
@@ -4785,7 +4829,7 @@ class TextChannelData extends DataClass implements Insertable<TextChannelData> {
       topic: serializer.fromJson<String?>(json['topic']),
       isArchived: serializer.fromJson<bool>(json['isArchived']),
       archivedAt: serializer.fromJson<double?>(json['archived_at']),
-      createdAt: serializer.fromJson<double>(json['created_at']),
+      createdAt: serializer.fromJson<int>(json['created_at']),
     );
   }
   @override
@@ -4797,7 +4841,7 @@ class TextChannelData extends DataClass implements Insertable<TextChannelData> {
       'topic': serializer.toJson<String?>(topic),
       'isArchived': serializer.toJson<bool>(isArchived),
       'archived_at': serializer.toJson<double?>(archivedAt),
-      'created_at': serializer.toJson<double>(createdAt),
+      'created_at': serializer.toJson<int>(createdAt),
     };
   }
 
@@ -4807,7 +4851,7 @@ class TextChannelData extends DataClass implements Insertable<TextChannelData> {
     Value<String?> topic = const Value.absent(),
     bool? isArchived,
     Value<double?> archivedAt = const Value.absent(),
-    double? createdAt,
+    int? createdAt,
   }) => TextChannelData(
     id: id ?? this.id,
     groupId: groupId.present ? groupId.value : this.groupId,
@@ -4865,7 +4909,7 @@ class TextChannelCompanion extends UpdateCompanion<TextChannelData> {
   final Value<String?> topic;
   final Value<bool> isArchived;
   final Value<double?> archivedAt;
-  final Value<double> createdAt;
+  final Value<int> createdAt;
   const TextChannelCompanion({
     this.id = const Value.absent(),
     this.groupId = const Value.absent(),
@@ -4888,7 +4932,7 @@ class TextChannelCompanion extends UpdateCompanion<TextChannelData> {
     Expression<String>? topic,
     Expression<bool>? isArchived,
     Expression<double>? archivedAt,
-    Expression<double>? createdAt,
+    Expression<int>? createdAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -4906,7 +4950,7 @@ class TextChannelCompanion extends UpdateCompanion<TextChannelData> {
     Value<String?>? topic,
     Value<bool>? isArchived,
     Value<double?>? archivedAt,
-    Value<double>? createdAt,
+    Value<int>? createdAt,
   }) {
     return TextChannelCompanion(
       id: id ?? this.id,
@@ -4937,7 +4981,7 @@ class TextChannelCompanion extends UpdateCompanion<TextChannelData> {
       map['archived_at'] = Variable<double>(archivedAt.value);
     }
     if (createdAt.present) {
-      map['created_at'] = Variable<double>(createdAt.value);
+      map['created_at'] = Variable<int>(createdAt.value);
     }
     return map;
   }
@@ -5063,26 +5107,26 @@ class Freind extends Table with TableInfo<Freind, FreindData> {
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
-  late final GeneratedColumn<double> createdAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
     'created_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
-  late final GeneratedColumn<double> updatedAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
     'updated_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -5227,11 +5271,11 @@ class Freind extends Table with TableInfo<Freind, FreindData> {
         data['${effectivePrefix}status'],
       )!,
       createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       )!,
       updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}updated_at'],
       )!,
     );
@@ -5258,8 +5302,8 @@ class FreindData extends DataClass implements Insertable<FreindData> {
   final bool isRejected;
   final bool isPending;
   final String status;
-  final double createdAt;
-  final double updatedAt;
+  final int createdAt;
+  final int updatedAt;
   const FreindData({
     required this.id,
     this.userId,
@@ -5287,8 +5331,8 @@ class FreindData extends DataClass implements Insertable<FreindData> {
     map['is_rejected'] = Variable<bool>(isRejected);
     map['is_pending'] = Variable<bool>(isPending);
     map['status'] = Variable<String>(status);
-    map['created_at'] = Variable<double>(createdAt);
-    map['updated_at'] = Variable<double>(updatedAt);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
     return map;
   }
 
@@ -5325,8 +5369,8 @@ class FreindData extends DataClass implements Insertable<FreindData> {
       isRejected: serializer.fromJson<bool>(json['is_rejected']),
       isPending: serializer.fromJson<bool>(json['is_pending']),
       status: serializer.fromJson<String>(json['status']),
-      createdAt: serializer.fromJson<double>(json['created_at']),
-      updatedAt: serializer.fromJson<double>(json['updated_at']),
+      createdAt: serializer.fromJson<int>(json['created_at']),
+      updatedAt: serializer.fromJson<int>(json['updated_at']),
     );
   }
   @override
@@ -5342,8 +5386,8 @@ class FreindData extends DataClass implements Insertable<FreindData> {
       'is_rejected': serializer.toJson<bool>(isRejected),
       'is_pending': serializer.toJson<bool>(isPending),
       'status': serializer.toJson<String>(status),
-      'created_at': serializer.toJson<double>(createdAt),
-      'updated_at': serializer.toJson<double>(updatedAt),
+      'created_at': serializer.toJson<int>(createdAt),
+      'updated_at': serializer.toJson<int>(updatedAt),
     };
   }
 
@@ -5357,8 +5401,8 @@ class FreindData extends DataClass implements Insertable<FreindData> {
     bool? isRejected,
     bool? isPending,
     String? status,
-    double? createdAt,
-    double? updatedAt,
+    int? createdAt,
+    int? updatedAt,
   }) => FreindData(
     id: id ?? this.id,
     userId: userId.present ? userId.value : this.userId,
@@ -5453,8 +5497,8 @@ class FreindCompanion extends UpdateCompanion<FreindData> {
   final Value<bool> isRejected;
   final Value<bool> isPending;
   final Value<String> status;
-  final Value<double> createdAt;
-  final Value<double> updatedAt;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
   const FreindCompanion({
     this.id = const Value.absent(),
     this.userId = const Value.absent(),
@@ -5492,8 +5536,8 @@ class FreindCompanion extends UpdateCompanion<FreindData> {
     Expression<bool>? isRejected,
     Expression<bool>? isPending,
     Expression<String>? status,
-    Expression<double>? createdAt,
-    Expression<double>? updatedAt,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -5520,8 +5564,8 @@ class FreindCompanion extends UpdateCompanion<FreindData> {
     Value<bool>? isRejected,
     Value<bool>? isPending,
     Value<String>? status,
-    Value<double>? createdAt,
-    Value<double>? updatedAt,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
   }) {
     return FreindCompanion(
       id: id ?? this.id,
@@ -5569,10 +5613,10 @@ class FreindCompanion extends UpdateCompanion<FreindData> {
       map['status'] = Variable<String>(status.value);
     }
     if (createdAt.present) {
-      map['created_at'] = Variable<double>(createdAt.value);
+      map['created_at'] = Variable<int>(createdAt.value);
     }
     if (updatedAt.present) {
-      map['updated_at'] = Variable<double>(updatedAt.value);
+      map['updated_at'] = Variable<int>(updatedAt.value);
     }
     return map;
   }
@@ -5666,14 +5710,14 @@ class Message extends Table with TableInfo<Message, MessageData> {
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
-  late final GeneratedColumn<double> createdAt = GeneratedColumn<double>(
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
     'created_at',
     aliasedName,
     false,
-    type: DriftSqlType.double,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT CURRENT_TIMESTAMP NOT NULL',
-    defaultValue: const CustomExpression('CURRENT_TIMESTAMP'),
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -5779,7 +5823,7 @@ class Message extends Table with TableInfo<Message, MessageData> {
         data['${effectivePrefix}isRead'],
       )!,
       createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
+        DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       )!,
     );
@@ -5801,7 +5845,7 @@ class MessageData extends DataClass implements Insertable<MessageData> {
   final int? replyToMessageId;
   final String content;
   final bool isRead;
-  final double createdAt;
+  final int createdAt;
   const MessageData({
     required this.id,
     required this.userId,
@@ -5822,7 +5866,7 @@ class MessageData extends DataClass implements Insertable<MessageData> {
     }
     map['content'] = Variable<String>(content);
     map['isRead'] = Variable<bool>(isRead);
-    map['created_at'] = Variable<double>(createdAt);
+    map['created_at'] = Variable<int>(createdAt);
     return map;
   }
 
@@ -5852,7 +5896,7 @@ class MessageData extends DataClass implements Insertable<MessageData> {
       replyToMessageId: serializer.fromJson<int?>(json['reply_to_message_id']),
       content: serializer.fromJson<String>(json['content']),
       isRead: serializer.fromJson<bool>(json['isRead']),
-      createdAt: serializer.fromJson<double>(json['created_at']),
+      createdAt: serializer.fromJson<int>(json['created_at']),
     );
   }
   @override
@@ -5865,7 +5909,7 @@ class MessageData extends DataClass implements Insertable<MessageData> {
       'reply_to_message_id': serializer.toJson<int?>(replyToMessageId),
       'content': serializer.toJson<String>(content),
       'isRead': serializer.toJson<bool>(isRead),
-      'created_at': serializer.toJson<double>(createdAt),
+      'created_at': serializer.toJson<int>(createdAt),
     };
   }
 
@@ -5876,7 +5920,7 @@ class MessageData extends DataClass implements Insertable<MessageData> {
     Value<int?> replyToMessageId = const Value.absent(),
     String? content,
     bool? isRead,
-    double? createdAt,
+    int? createdAt,
   }) => MessageData(
     id: id ?? this.id,
     userId: userId ?? this.userId,
@@ -5946,7 +5990,7 @@ class MessageCompanion extends UpdateCompanion<MessageData> {
   final Value<int?> replyToMessageId;
   final Value<String> content;
   final Value<bool> isRead;
-  final Value<double> createdAt;
+  final Value<int> createdAt;
   const MessageCompanion({
     this.id = const Value.absent(),
     this.userId = const Value.absent(),
@@ -5974,7 +6018,7 @@ class MessageCompanion extends UpdateCompanion<MessageData> {
     Expression<int>? replyToMessageId,
     Expression<String>? content,
     Expression<bool>? isRead,
-    Expression<double>? createdAt,
+    Expression<int>? createdAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -5994,7 +6038,7 @@ class MessageCompanion extends UpdateCompanion<MessageData> {
     Value<int?>? replyToMessageId,
     Value<String>? content,
     Value<bool>? isRead,
-    Value<double>? createdAt,
+    Value<int>? createdAt,
   }) {
     return MessageCompanion(
       id: id ?? this.id,
@@ -6029,7 +6073,7 @@ class MessageCompanion extends UpdateCompanion<MessageData> {
       map['isRead'] = Variable<bool>(isRead.value);
     }
     if (createdAt.present) {
-      map['created_at'] = Variable<double>(createdAt.value);
+      map['created_at'] = Variable<int>(createdAt.value);
     }
     return map;
   }
@@ -6289,7 +6333,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
   Future<int> updateRole(String name, String? description, int id) {
     return customUpdate(
-      'UPDATE role SET name = ?1, description = ?2, updated_at = CURRENT_TIMESTAMP WHERE id = ?3',
+      'UPDATE role SET name = ?1, description = ?2, updated_at = strftime(\'%s\', \'now\') WHERE id = ?3',
       variables: [
         Variable<String>(name),
         Variable<String>(description),
@@ -6335,7 +6379,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
   Future<int> updatePermission(String name, String? description, int id) {
     return customUpdate(
-      'UPDATE permission SET name = ?1, description = ?2, updated_at = CURRENT_TIMESTAMP WHERE id = ?3',
+      'UPDATE permission SET name = ?1, description = ?2, updated_at = strftime(\'%s\', \'now\') WHERE id = ?3',
       variables: [
         Variable<String>(name),
         Variable<String>(description),
@@ -6359,7 +6403,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     int channelId,
     int userId,
     String role,
-    double joinedAt,
+    int joinedAt,
   ) {
     return customInsert(
       'INSERT INTO channel_member (channel_id, user_id, role, joined_at) VALUES (?1, ?2, ?3, ?4)',
@@ -6367,7 +6411,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<int>(channelId),
         Variable<int>(userId),
         Variable<String>(role),
-        Variable<double>(joinedAt),
+        Variable<int>(joinedAt),
       ],
       updates: {channelMember},
     );
@@ -6421,7 +6465,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     int userId,
     String chat,
     int? replayToMessageId,
-    double joinedAt,
+    int joinedAt,
     double? leftAt,
   ) {
     return customInsert(
@@ -6431,7 +6475,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<int>(userId),
         Variable<String>(chat),
         Variable<int>(replayToMessageId),
-        Variable<double>(joinedAt),
+        Variable<int>(joinedAt),
         Variable<double>(leftAt),
       ],
       updates: {voiceChat},
@@ -6481,7 +6525,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     int senderId,
     int? replyToMessageId,
     String content,
-    double sentAt,
+    int sentAt,
     bool isEdited,
   ) {
     return customInsert(
@@ -6491,7 +6535,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<int>(senderId),
         Variable<int>(replyToMessageId),
         Variable<String>(content),
-        Variable<double>(sentAt),
+        Variable<int>(sentAt),
         Variable<bool>(isEdited),
       ],
       updates: {textMessage},
@@ -6554,22 +6598,6 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Selectable<VoiceChannelData> getAllVoiceChannels() {
-    return customSelect(
-      'SELECT * FROM voice_channel',
-      variables: [],
-      readsFrom: {voiceChannel},
-    ).asyncMap(voiceChannel.mapFromRow);
-  }
-
-  Selectable<VoiceChannelData> getVoiceChannelById(int id) {
-    return customSelect(
-      'SELECT * FROM voice_channel WHERE id = ?1',
-      variables: [Variable<int>(id)],
-      readsFrom: {voiceChannel},
-    ).asyncMap(voiceChannel.mapFromRow);
-  }
-
   Future<int> updateVoiceChannel(
     bool isActive,
     double? startedAt,
@@ -6596,6 +6624,22 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       updates: {voiceChannel},
       updateKind: UpdateKind.delete,
     );
+  }
+
+  Selectable<VoiceChannelData> getAllVoiceChannels() {
+    return customSelect(
+      'SELECT * FROM voice_channel',
+      variables: [],
+      readsFrom: {voiceChannel},
+    ).asyncMap(voiceChannel.mapFromRow);
+  }
+
+  Selectable<VoiceChannelData> getVoiceChannelById(int id) {
+    return customSelect(
+      'SELECT * FROM voice_channel WHERE id = ?1',
+      variables: [Variable<int>(id)],
+      readsFrom: {voiceChannel},
+    ).asyncMap(voiceChannel.mapFromRow);
   }
 
   Future<int> insertTextChannel(
@@ -6743,7 +6787,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     String uniqueId,
   ) {
     return customUpdate(
-      'UPDATE channel SET name = ?1, pic = ?2, position = ?3, description = ?4, group_id = ?5, updated_at = CURRENT_TIMESTAMP WHERE unique_id = ?6',
+      'UPDATE channel SET name = ?1, pic = ?2, position = ?3, description = ?4, group_id = ?5, updated_at = strftime(\'%s\', \'now\') WHERE unique_id = ?6',
       variables: [
         Variable<String>(name),
         Variable<String>(pic),
@@ -6786,7 +6830,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
   Future<int> updateChannelPosition(int position, String uniqueId) {
     return customUpdate(
-      'UPDATE channel SET position = ?1, updated_at = CURRENT_TIMESTAMP WHERE unique_id = ?2',
+      'UPDATE channel SET position = ?1, updated_at = strftime(\'%s\', \'now\') WHERE unique_id = ?2',
       variables: [Variable<int>(position), Variable<String>(uniqueId)],
       updates: {channel},
       updateKind: UpdateKind.update,
@@ -6825,7 +6869,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     int id,
   ) {
     return customUpdate(
-      'UPDATE channel SET name = ?1, pic = ?2, description = ?3, group_id = ?4, updated_at = CURRENT_TIMESTAMP WHERE id = ?5',
+      'UPDATE channel SET name = ?1, pic = ?2, description = ?3, group_id = ?4, updated_at = strftime(\'%s\', \'now\') WHERE id = ?5',
       variables: [
         Variable<String>(name),
         Variable<String>(pic),
@@ -6835,32 +6879,6 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       ],
       updates: {channel},
       updateKind: UpdateKind.update,
-    );
-  }
-
-  Future<int> insertFriend(
-    int? userId,
-    int friendId,
-    bool isAccepted,
-    bool isBlocked,
-    bool isFavorite,
-    bool isRejected,
-    bool isPending,
-    String status,
-  ) {
-    return customInsert(
-      'INSERT INTO freind (user_id, friend_id, is_accepted, is_blocked, is_favorite, is_rejected, is_pending, status) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)',
-      variables: [
-        Variable<int>(userId),
-        Variable<int>(friendId),
-        Variable<bool>(isAccepted),
-        Variable<bool>(isBlocked),
-        Variable<bool>(isFavorite),
-        Variable<bool>(isRejected),
-        Variable<bool>(isPending),
-        Variable<String>(status),
-      ],
-      updates: {freind},
     );
   }
 
@@ -6914,17 +6932,18 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         isRejected: row.read<bool>('is_rejected'),
         isPending: row.read<bool>('is_pending'),
         status: row.read<String>('status'),
-        createdAt: row.read<double>('created_at'),
-        updatedAt: row.read<double>('updated_at'),
+        createdAt: row.read<int>('created_at'),
+        updatedAt: row.read<int>('updated_at'),
         id1: row.readNullable<int>('id'),
         username: row.readNullable<String>('username'),
         email: row.readNullable<String>('email'),
         fullName: row.readNullable<String>('full_name'),
         profilePic: row.readNullable<String>('profile_pic'),
         isMain: row.readNullable<bool>('is_main'),
+        status1: row.readNullable<String>('status'),
         bio: row.readNullable<String>('bio'),
-        createdAt1: row.readNullable<double>('created_at'),
-        updatedAt1: row.readNullable<double>('updated_at'),
+        createdAt1: row.readNullable<int>('created_at'),
+        updatedAt1: row.readNullable<int>('updated_at'),
         colorCode: row.readNullable<String>('color_code'),
         backgroundColor: row.readNullable<String>('background_color'),
         backgroundPic: row.readNullable<String>('background_pic'),
@@ -6966,7 +6985,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     int id,
   ) {
     return customUpdate(
-      'UPDATE freind SET is_accepted = ?1, is_blocked = ?2, is_favorite = ?3, is_rejected = ?4, is_pending = ?5, status = ?6, updated_at = CURRENT_TIMESTAMP WHERE id = ?7',
+      'UPDATE freind SET is_accepted = ?1, is_blocked = ?2, is_favorite = ?3, is_rejected = ?4, is_pending = ?5, status = ?6, updated_at = strftime(\'%s\', \'now\') WHERE id = ?7',
       variables: [
         Variable<bool>(isAccepted),
         Variable<bool>(isBlocked),
@@ -7083,19 +7102,21 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     String? fullName,
     String? profilePic,
     bool isMain,
+    String status,
     String? bio,
     String? colorCode,
     String? backgroundColor,
     String? backgroundPic,
   ) {
     return customInsert(
-      'INSERT INTO user (username, email, full_name, profile_pic, is_main, bio, color_code, background_color, background_pic) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)',
+      'INSERT INTO user (username, email, full_name, profile_pic, is_main, status, bio, color_code, background_color, background_pic) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)',
       variables: [
         Variable<String>(username),
         Variable<String>(email),
         Variable<String>(fullName),
         Variable<String>(profilePic),
         Variable<bool>(isMain),
+        Variable<String>(status),
         Variable<String>(bio),
         Variable<String>(colorCode),
         Variable<String>(backgroundColor),
@@ -7110,6 +7131,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     String email,
     String? fullName,
     String? profilePic,
+    String status,
     String? bio,
     String? colorCode,
     String? backgroundColor,
@@ -7117,12 +7139,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     int id,
   ) {
     return customUpdate(
-      'UPDATE user SET username = ?1, email = ?2, full_name = ?3, profile_pic = ?4, bio = ?5, color_code = ?6, background_color = ?7, background_pic = ?8, updated_at = CURRENT_TIMESTAMP WHERE id = ?9',
+      'UPDATE user SET username = ?1, email = ?2, full_name = ?3, profile_pic = ?4, status = ?5, bio = ?6, color_code = ?7, background_color = ?8, background_pic = ?9, updated_at = strftime(\'%s\', \'now\') WHERE id = ?10',
       variables: [
         Variable<String>(username),
         Variable<String>(email),
         Variable<String>(fullName),
         Variable<String>(profilePic),
+        Variable<String>(status),
         Variable<String>(bio),
         Variable<String>(colorCode),
         Variable<String>(backgroundColor),
@@ -7140,6 +7163,51 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       variables: [Variable<int>(id)],
       updates: {user},
       updateKind: UpdateKind.delete,
+    );
+  }
+
+  Future<int> deleteUserAll(int id) {
+    return customUpdate(
+      'DELETE FROM user WHERE id != ?1',
+      variables: [Variable<int>(id)],
+      updates: {user},
+      updateKind: UpdateKind.delete,
+    );
+  }
+
+  Future<int> updateUserStatus(bool isMain, int id) {
+    return customUpdate(
+      'UPDATE user SET is_main = ?1 WHERE id = ?2',
+      variables: [Variable<bool>(isMain), Variable<int>(id)],
+      updates: {user},
+      updateKind: UpdateKind.update,
+    );
+  }
+
+  Future<int> updateUserStatusById(String status, int id) {
+    return customUpdate(
+      'UPDATE user SET status = ?1, updated_at = strftime(\'%s\', \'now\') WHERE id = ?2',
+      variables: [Variable<String>(status), Variable<int>(id)],
+      updates: {user},
+      updateKind: UpdateKind.update,
+    );
+  }
+
+  Future<int> updateUserPicById(String? profilePic, int id) {
+    return customUpdate(
+      'UPDATE user SET profile_pic = ?1, updated_at = strftime(\'%s\', \'now\') WHERE id = ?2',
+      variables: [Variable<String>(profilePic), Variable<int>(id)],
+      updates: {user},
+      updateKind: UpdateKind.update,
+    );
+  }
+
+  Future<int> updateUserBackgroundById(String? backgroundPic, int id) {
+    return customUpdate(
+      'UPDATE user SET background_pic = ?1, updated_at = strftime(\'%s\', \'now\') WHERE id = ?2',
+      variables: [Variable<String>(backgroundPic), Variable<int>(id)],
+      updates: {user},
+      updateKind: UpdateKind.update,
     );
   }
 
@@ -7471,14 +7539,14 @@ typedef $TextGroupCreateCompanionBuilder =
       Value<int> id,
       required String channelId,
       required String topic,
-      Value<double?> createdAt,
+      Value<int?> createdAt,
     });
 typedef $TextGroupUpdateCompanionBuilder =
     TextGroupCompanion Function({
       Value<int> id,
       Value<String> channelId,
       Value<String> topic,
-      Value<double?> createdAt,
+      Value<int?> createdAt,
     });
 
 class $TextGroupFilterComposer extends Composer<_$AppDatabase, TextGroup> {
@@ -7504,7 +7572,7 @@ class $TextGroupFilterComposer extends Composer<_$AppDatabase, TextGroup> {
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get createdAt => $composableBuilder(
+  ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -7533,7 +7601,7 @@ class $TextGroupOrderingComposer extends Composer<_$AppDatabase, TextGroup> {
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get createdAt => $composableBuilder(
+  ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -7556,7 +7624,7 @@ class $TextGroupAnnotationComposer extends Composer<_$AppDatabase, TextGroup> {
   GeneratedColumn<String> get topic =>
       $composableBuilder(column: $table.topic, builder: (column) => column);
 
-  GeneratedColumn<double> get createdAt =>
+  GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 }
 
@@ -7594,7 +7662,7 @@ class $TextGroupTableManager
                 Value<int> id = const Value.absent(),
                 Value<String> channelId = const Value.absent(),
                 Value<String> topic = const Value.absent(),
-                Value<double?> createdAt = const Value.absent(),
+                Value<int?> createdAt = const Value.absent(),
               }) => TextGroupCompanion(
                 id: id,
                 channelId: channelId,
@@ -7606,7 +7674,7 @@ class $TextGroupTableManager
                 Value<int> id = const Value.absent(),
                 required String channelId,
                 required String topic,
-                Value<double?> createdAt = const Value.absent(),
+                Value<int?> createdAt = const Value.absent(),
               }) => TextGroupCompanion.insert(
                 id: id,
                 channelId: channelId,
@@ -7640,16 +7708,16 @@ typedef $RoleCreateCompanionBuilder =
       Value<int> id,
       required String name,
       Value<String?> description,
-      Value<double> createdAt,
-      Value<double> updatedAt,
+      Value<int> createdAt,
+      Value<int> updatedAt,
     });
 typedef $RoleUpdateCompanionBuilder =
     RoleCompanion Function({
       Value<int> id,
       Value<String> name,
       Value<String?> description,
-      Value<double> createdAt,
-      Value<double> updatedAt,
+      Value<int> createdAt,
+      Value<int> updatedAt,
     });
 
 class $RoleFilterComposer extends Composer<_$AppDatabase, Role> {
@@ -7675,12 +7743,12 @@ class $RoleFilterComposer extends Composer<_$AppDatabase, Role> {
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get createdAt => $composableBuilder(
+  ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get updatedAt => $composableBuilder(
+  ColumnFilters<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -7709,12 +7777,12 @@ class $RoleOrderingComposer extends Composer<_$AppDatabase, Role> {
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get createdAt => $composableBuilder(
+  ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get updatedAt => $composableBuilder(
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -7739,10 +7807,10 @@ class $RoleAnnotationComposer extends Composer<_$AppDatabase, Role> {
     builder: (column) => column,
   );
 
-  GeneratedColumn<double> get createdAt =>
+  GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
-  GeneratedColumn<double> get updatedAt =>
+  GeneratedColumn<int> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
 
@@ -7777,8 +7845,8 @@ class $RoleTableManager
                 Value<int> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String?> description = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
-                Value<double> updatedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
               }) => RoleCompanion(
                 id: id,
                 name: name,
@@ -7791,8 +7859,8 @@ class $RoleTableManager
                 Value<int> id = const Value.absent(),
                 required String name,
                 Value<String?> description = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
-                Value<double> updatedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
               }) => RoleCompanion.insert(
                 id: id,
                 name: name,
@@ -7827,16 +7895,16 @@ typedef $PermissionCreateCompanionBuilder =
       Value<int> id,
       required String name,
       Value<String?> description,
-      Value<double> createdAt,
-      Value<double> updatedAt,
+      Value<int> createdAt,
+      Value<int> updatedAt,
     });
 typedef $PermissionUpdateCompanionBuilder =
     PermissionCompanion Function({
       Value<int> id,
       Value<String> name,
       Value<String?> description,
-      Value<double> createdAt,
-      Value<double> updatedAt,
+      Value<int> createdAt,
+      Value<int> updatedAt,
     });
 
 class $PermissionFilterComposer extends Composer<_$AppDatabase, Permission> {
@@ -7862,12 +7930,12 @@ class $PermissionFilterComposer extends Composer<_$AppDatabase, Permission> {
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get createdAt => $composableBuilder(
+  ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get updatedAt => $composableBuilder(
+  ColumnFilters<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -7896,12 +7964,12 @@ class $PermissionOrderingComposer extends Composer<_$AppDatabase, Permission> {
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get createdAt => $composableBuilder(
+  ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get updatedAt => $composableBuilder(
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -7927,10 +7995,10 @@ class $PermissionAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<double> get createdAt =>
+  GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
-  GeneratedColumn<double> get updatedAt =>
+  GeneratedColumn<int> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
 
@@ -7968,8 +8036,8 @@ class $PermissionTableManager
                 Value<int> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String?> description = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
-                Value<double> updatedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
               }) => PermissionCompanion(
                 id: id,
                 name: name,
@@ -7982,8 +8050,8 @@ class $PermissionTableManager
                 Value<int> id = const Value.absent(),
                 required String name,
                 Value<String?> description = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
-                Value<double> updatedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
               }) => PermissionCompanion.insert(
                 id: id,
                 name: name,
@@ -8025,8 +8093,8 @@ typedef $ChannelCreateCompanionBuilder =
       Value<int> position,
       Value<String?> description,
       Value<int?> groupId,
-      Value<double> createdAt,
-      Value<double> updatedAt,
+      Value<int> createdAt,
+      Value<int> updatedAt,
     });
 typedef $ChannelUpdateCompanionBuilder =
     ChannelCompanion Function({
@@ -8037,8 +8105,8 @@ typedef $ChannelUpdateCompanionBuilder =
       Value<int> position,
       Value<String?> description,
       Value<int?> groupId,
-      Value<double> createdAt,
-      Value<double> updatedAt,
+      Value<int> createdAt,
+      Value<int> updatedAt,
     });
 
 class $ChannelFilterComposer extends Composer<_$AppDatabase, Channel> {
@@ -8084,12 +8152,12 @@ class $ChannelFilterComposer extends Composer<_$AppDatabase, Channel> {
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get createdAt => $composableBuilder(
+  ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get updatedAt => $composableBuilder(
+  ColumnFilters<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -8138,12 +8206,12 @@ class $ChannelOrderingComposer extends Composer<_$AppDatabase, Channel> {
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get createdAt => $composableBuilder(
+  ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get updatedAt => $composableBuilder(
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -8180,10 +8248,10 @@ class $ChannelAnnotationComposer extends Composer<_$AppDatabase, Channel> {
   GeneratedColumn<int> get groupId =>
       $composableBuilder(column: $table.groupId, builder: (column) => column);
 
-  GeneratedColumn<double> get createdAt =>
+  GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
-  GeneratedColumn<double> get updatedAt =>
+  GeneratedColumn<int> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
 
@@ -8222,8 +8290,8 @@ class $ChannelTableManager
                 Value<int> position = const Value.absent(),
                 Value<String?> description = const Value.absent(),
                 Value<int?> groupId = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
-                Value<double> updatedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
               }) => ChannelCompanion(
                 id: id,
                 uniqueId: uniqueId,
@@ -8244,8 +8312,8 @@ class $ChannelTableManager
                 Value<int> position = const Value.absent(),
                 Value<String?> description = const Value.absent(),
                 Value<int?> groupId = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
-                Value<double> updatedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
               }) => ChannelCompanion.insert(
                 id: id,
                 uniqueId: uniqueId,
@@ -8287,9 +8355,10 @@ typedef $UserCreateCompanionBuilder =
       Value<String?> fullName,
       Value<String?> profilePic,
       Value<bool> isMain,
+      Value<String> status,
       Value<String?> bio,
-      Value<double> createdAt,
-      Value<double> updatedAt,
+      Value<int> createdAt,
+      Value<int> updatedAt,
       Value<String?> colorCode,
       Value<String?> backgroundColor,
       Value<String?> backgroundPic,
@@ -8302,9 +8371,10 @@ typedef $UserUpdateCompanionBuilder =
       Value<String?> fullName,
       Value<String?> profilePic,
       Value<bool> isMain,
+      Value<String> status,
       Value<String?> bio,
-      Value<double> createdAt,
-      Value<double> updatedAt,
+      Value<int> createdAt,
+      Value<int> updatedAt,
       Value<String?> colorCode,
       Value<String?> backgroundColor,
       Value<String?> backgroundPic,
@@ -8348,17 +8418,22 @@ class $UserFilterComposer extends Composer<_$AppDatabase, User> {
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get bio => $composableBuilder(
     column: $table.bio,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get createdAt => $composableBuilder(
+  ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get updatedAt => $composableBuilder(
+  ColumnFilters<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -8417,17 +8492,22 @@ class $UserOrderingComposer extends Composer<_$AppDatabase, User> {
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get bio => $composableBuilder(
     column: $table.bio,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get createdAt => $composableBuilder(
+  ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get updatedAt => $composableBuilder(
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -8476,13 +8556,16 @@ class $UserAnnotationComposer extends Composer<_$AppDatabase, User> {
   GeneratedColumn<bool> get isMain =>
       $composableBuilder(column: $table.isMain, builder: (column) => column);
 
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
   GeneratedColumn<String> get bio =>
       $composableBuilder(column: $table.bio, builder: (column) => column);
 
-  GeneratedColumn<double> get createdAt =>
+  GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
-  GeneratedColumn<double> get updatedAt =>
+  GeneratedColumn<int> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
   GeneratedColumn<String> get colorCode =>
@@ -8533,9 +8616,10 @@ class $UserTableManager
                 Value<String?> fullName = const Value.absent(),
                 Value<String?> profilePic = const Value.absent(),
                 Value<bool> isMain = const Value.absent(),
+                Value<String> status = const Value.absent(),
                 Value<String?> bio = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
-                Value<double> updatedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
                 Value<String?> colorCode = const Value.absent(),
                 Value<String?> backgroundColor = const Value.absent(),
                 Value<String?> backgroundPic = const Value.absent(),
@@ -8546,6 +8630,7 @@ class $UserTableManager
                 fullName: fullName,
                 profilePic: profilePic,
                 isMain: isMain,
+                status: status,
                 bio: bio,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -8561,9 +8646,10 @@ class $UserTableManager
                 Value<String?> fullName = const Value.absent(),
                 Value<String?> profilePic = const Value.absent(),
                 Value<bool> isMain = const Value.absent(),
+                Value<String> status = const Value.absent(),
                 Value<String?> bio = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
-                Value<double> updatedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
                 Value<String?> colorCode = const Value.absent(),
                 Value<String?> backgroundColor = const Value.absent(),
                 Value<String?> backgroundPic = const Value.absent(),
@@ -8574,6 +8660,7 @@ class $UserTableManager
                 fullName: fullName,
                 profilePic: profilePic,
                 isMain: isMain,
+                status: status,
                 bio: bio,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -8609,7 +8696,7 @@ typedef $ChannelMemberCreateCompanionBuilder =
       required int channelId,
       required int userId,
       required String role,
-      Value<double> joinedAt,
+      Value<int> joinedAt,
     });
 typedef $ChannelMemberUpdateCompanionBuilder =
     ChannelMemberCompanion Function({
@@ -8617,7 +8704,7 @@ typedef $ChannelMemberUpdateCompanionBuilder =
       Value<int> channelId,
       Value<int> userId,
       Value<String> role,
-      Value<double> joinedAt,
+      Value<int> joinedAt,
     });
 
 class $ChannelMemberFilterComposer
@@ -8649,7 +8736,7 @@ class $ChannelMemberFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get joinedAt => $composableBuilder(
+  ColumnFilters<int> get joinedAt => $composableBuilder(
     column: $table.joinedAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -8684,7 +8771,7 @@ class $ChannelMemberOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get joinedAt => $composableBuilder(
+  ColumnOrderings<int> get joinedAt => $composableBuilder(
     column: $table.joinedAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -8711,7 +8798,7 @@ class $ChannelMemberAnnotationComposer
   GeneratedColumn<String> get role =>
       $composableBuilder(column: $table.role, builder: (column) => column);
 
-  GeneratedColumn<double> get joinedAt =>
+  GeneratedColumn<int> get joinedAt =>
       $composableBuilder(column: $table.joinedAt, builder: (column) => column);
 }
 
@@ -8750,7 +8837,7 @@ class $ChannelMemberTableManager
                 Value<int> channelId = const Value.absent(),
                 Value<int> userId = const Value.absent(),
                 Value<String> role = const Value.absent(),
-                Value<double> joinedAt = const Value.absent(),
+                Value<int> joinedAt = const Value.absent(),
               }) => ChannelMemberCompanion(
                 id: id,
                 channelId: channelId,
@@ -8764,7 +8851,7 @@ class $ChannelMemberTableManager
                 required int channelId,
                 required int userId,
                 required String role,
-                Value<double> joinedAt = const Value.absent(),
+                Value<int> joinedAt = const Value.absent(),
               }) => ChannelMemberCompanion.insert(
                 id: id,
                 channelId: channelId,
@@ -8804,7 +8891,7 @@ typedef $VoiceChannelCreateCompanionBuilder =
       Value<bool> isActive,
       Value<double?> startedAt,
       Value<double?> endedAt,
-      Value<double> createdAt,
+      Value<int> createdAt,
     });
 typedef $VoiceChannelUpdateCompanionBuilder =
     VoiceChannelCompanion Function({
@@ -8813,7 +8900,7 @@ typedef $VoiceChannelUpdateCompanionBuilder =
       Value<bool> isActive,
       Value<double?> startedAt,
       Value<double?> endedAt,
-      Value<double> createdAt,
+      Value<int> createdAt,
     });
 
 class $VoiceChannelFilterComposer
@@ -8850,7 +8937,7 @@ class $VoiceChannelFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get createdAt => $composableBuilder(
+  ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -8890,7 +8977,7 @@ class $VoiceChannelOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get createdAt => $composableBuilder(
+  ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -8920,7 +9007,7 @@ class $VoiceChannelAnnotationComposer
   GeneratedColumn<double> get endedAt =>
       $composableBuilder(column: $table.endedAt, builder: (column) => column);
 
-  GeneratedColumn<double> get createdAt =>
+  GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 }
 
@@ -8960,7 +9047,7 @@ class $VoiceChannelTableManager
                 Value<bool> isActive = const Value.absent(),
                 Value<double?> startedAt = const Value.absent(),
                 Value<double?> endedAt = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
               }) => VoiceChannelCompanion(
                 id: id,
                 channelId: channelId,
@@ -8976,7 +9063,7 @@ class $VoiceChannelTableManager
                 Value<bool> isActive = const Value.absent(),
                 Value<double?> startedAt = const Value.absent(),
                 Value<double?> endedAt = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
               }) => VoiceChannelCompanion.insert(
                 id: id,
                 channelId: channelId,
@@ -9017,9 +9104,9 @@ typedef $VoiceChatCreateCompanionBuilder =
       required int userId,
       required String chat,
       Value<int?> replayToMessageId,
-      Value<double> joinedAt,
+      Value<int> joinedAt,
       Value<double?> leftAt,
-      Value<double> createdAt,
+      Value<int> createdAt,
     });
 typedef $VoiceChatUpdateCompanionBuilder =
     VoiceChatCompanion Function({
@@ -9028,9 +9115,9 @@ typedef $VoiceChatUpdateCompanionBuilder =
       Value<int> userId,
       Value<String> chat,
       Value<int?> replayToMessageId,
-      Value<double> joinedAt,
+      Value<int> joinedAt,
       Value<double?> leftAt,
-      Value<double> createdAt,
+      Value<int> createdAt,
     });
 
 class $VoiceChatFilterComposer extends Composer<_$AppDatabase, VoiceChat> {
@@ -9066,7 +9153,7 @@ class $VoiceChatFilterComposer extends Composer<_$AppDatabase, VoiceChat> {
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get joinedAt => $composableBuilder(
+  ColumnFilters<int> get joinedAt => $composableBuilder(
     column: $table.joinedAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -9076,7 +9163,7 @@ class $VoiceChatFilterComposer extends Composer<_$AppDatabase, VoiceChat> {
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get createdAt => $composableBuilder(
+  ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -9115,7 +9202,7 @@ class $VoiceChatOrderingComposer extends Composer<_$AppDatabase, VoiceChat> {
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get joinedAt => $composableBuilder(
+  ColumnOrderings<int> get joinedAt => $composableBuilder(
     column: $table.joinedAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -9125,7 +9212,7 @@ class $VoiceChatOrderingComposer extends Composer<_$AppDatabase, VoiceChat> {
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get createdAt => $composableBuilder(
+  ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -9158,13 +9245,13 @@ class $VoiceChatAnnotationComposer extends Composer<_$AppDatabase, VoiceChat> {
     builder: (column) => column,
   );
 
-  GeneratedColumn<double> get joinedAt =>
+  GeneratedColumn<int> get joinedAt =>
       $composableBuilder(column: $table.joinedAt, builder: (column) => column);
 
   GeneratedColumn<double> get leftAt =>
       $composableBuilder(column: $table.leftAt, builder: (column) => column);
 
-  GeneratedColumn<double> get createdAt =>
+  GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 }
 
@@ -9204,9 +9291,9 @@ class $VoiceChatTableManager
                 Value<int> userId = const Value.absent(),
                 Value<String> chat = const Value.absent(),
                 Value<int?> replayToMessageId = const Value.absent(),
-                Value<double> joinedAt = const Value.absent(),
+                Value<int> joinedAt = const Value.absent(),
                 Value<double?> leftAt = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
               }) => VoiceChatCompanion(
                 id: id,
                 voiceChannelId: voiceChannelId,
@@ -9224,9 +9311,9 @@ class $VoiceChatTableManager
                 required int userId,
                 required String chat,
                 Value<int?> replayToMessageId = const Value.absent(),
-                Value<double> joinedAt = const Value.absent(),
+                Value<int> joinedAt = const Value.absent(),
                 Value<double?> leftAt = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
               }) => VoiceChatCompanion.insert(
                 id: id,
                 voiceChannelId: voiceChannelId,
@@ -9266,9 +9353,9 @@ typedef $TextMessageCreateCompanionBuilder =
       required int senderId,
       Value<int?> replyToMessageId,
       required String content,
-      Value<double> sentAt,
+      Value<int> sentAt,
       Value<bool> isEdited,
-      Value<double> createdAt,
+      Value<int> createdAt,
     });
 typedef $TextMessageUpdateCompanionBuilder =
     TextMessageCompanion Function({
@@ -9277,9 +9364,9 @@ typedef $TextMessageUpdateCompanionBuilder =
       Value<int> senderId,
       Value<int?> replyToMessageId,
       Value<String> content,
-      Value<double> sentAt,
+      Value<int> sentAt,
       Value<bool> isEdited,
-      Value<double> createdAt,
+      Value<int> createdAt,
     });
 
 class $TextMessageFilterComposer extends Composer<_$AppDatabase, TextMessage> {
@@ -9315,7 +9402,7 @@ class $TextMessageFilterComposer extends Composer<_$AppDatabase, TextMessage> {
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get sentAt => $composableBuilder(
+  ColumnFilters<int> get sentAt => $composableBuilder(
     column: $table.sentAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -9325,7 +9412,7 @@ class $TextMessageFilterComposer extends Composer<_$AppDatabase, TextMessage> {
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get createdAt => $composableBuilder(
+  ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -9365,7 +9452,7 @@ class $TextMessageOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get sentAt => $composableBuilder(
+  ColumnOrderings<int> get sentAt => $composableBuilder(
     column: $table.sentAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -9375,7 +9462,7 @@ class $TextMessageOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get createdAt => $composableBuilder(
+  ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -9409,13 +9496,13 @@ class $TextMessageAnnotationComposer
   GeneratedColumn<String> get content =>
       $composableBuilder(column: $table.content, builder: (column) => column);
 
-  GeneratedColumn<double> get sentAt =>
+  GeneratedColumn<int> get sentAt =>
       $composableBuilder(column: $table.sentAt, builder: (column) => column);
 
   GeneratedColumn<bool> get isEdited =>
       $composableBuilder(column: $table.isEdited, builder: (column) => column);
 
-  GeneratedColumn<double> get createdAt =>
+  GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 }
 
@@ -9455,9 +9542,9 @@ class $TextMessageTableManager
                 Value<int> senderId = const Value.absent(),
                 Value<int?> replyToMessageId = const Value.absent(),
                 Value<String> content = const Value.absent(),
-                Value<double> sentAt = const Value.absent(),
+                Value<int> sentAt = const Value.absent(),
                 Value<bool> isEdited = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
               }) => TextMessageCompanion(
                 id: id,
                 textChannelId: textChannelId,
@@ -9475,9 +9562,9 @@ class $TextMessageTableManager
                 required int senderId,
                 Value<int?> replyToMessageId = const Value.absent(),
                 required String content,
-                Value<double> sentAt = const Value.absent(),
+                Value<int> sentAt = const Value.absent(),
                 Value<bool> isEdited = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
               }) => TextMessageCompanion.insert(
                 id: id,
                 textChannelId: textChannelId,
@@ -9520,7 +9607,7 @@ typedef $TextChannelCreateCompanionBuilder =
       Value<String?> topic,
       Value<bool> isArchived,
       Value<double?> archivedAt,
-      Value<double> createdAt,
+      Value<int> createdAt,
     });
 typedef $TextChannelUpdateCompanionBuilder =
     TextChannelCompanion Function({
@@ -9529,7 +9616,7 @@ typedef $TextChannelUpdateCompanionBuilder =
       Value<String?> topic,
       Value<bool> isArchived,
       Value<double?> archivedAt,
-      Value<double> createdAt,
+      Value<int> createdAt,
     });
 
 class $TextChannelFilterComposer extends Composer<_$AppDatabase, TextChannel> {
@@ -9565,7 +9652,7 @@ class $TextChannelFilterComposer extends Composer<_$AppDatabase, TextChannel> {
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get createdAt => $composableBuilder(
+  ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -9605,7 +9692,7 @@ class $TextChannelOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get createdAt => $composableBuilder(
+  ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -9639,7 +9726,7 @@ class $TextChannelAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<double> get createdAt =>
+  GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 }
 
@@ -9679,7 +9766,7 @@ class $TextChannelTableManager
                 Value<String?> topic = const Value.absent(),
                 Value<bool> isArchived = const Value.absent(),
                 Value<double?> archivedAt = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
               }) => TextChannelCompanion(
                 id: id,
                 groupId: groupId,
@@ -9695,7 +9782,7 @@ class $TextChannelTableManager
                 Value<String?> topic = const Value.absent(),
                 Value<bool> isArchived = const Value.absent(),
                 Value<double?> archivedAt = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
               }) => TextChannelCompanion.insert(
                 id: id,
                 groupId: groupId,
@@ -9740,8 +9827,8 @@ typedef $FreindCreateCompanionBuilder =
       Value<bool> isRejected,
       Value<bool> isPending,
       required String status,
-      Value<double> createdAt,
-      Value<double> updatedAt,
+      Value<int> createdAt,
+      Value<int> updatedAt,
     });
 typedef $FreindUpdateCompanionBuilder =
     FreindCompanion Function({
@@ -9754,8 +9841,8 @@ typedef $FreindUpdateCompanionBuilder =
       Value<bool> isRejected,
       Value<bool> isPending,
       Value<String> status,
-      Value<double> createdAt,
-      Value<double> updatedAt,
+      Value<int> createdAt,
+      Value<int> updatedAt,
     });
 
 class $FreindFilterComposer extends Composer<_$AppDatabase, Freind> {
@@ -9811,12 +9898,12 @@ class $FreindFilterComposer extends Composer<_$AppDatabase, Freind> {
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get createdAt => $composableBuilder(
+  ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get updatedAt => $composableBuilder(
+  ColumnFilters<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -9875,12 +9962,12 @@ class $FreindOrderingComposer extends Composer<_$AppDatabase, Freind> {
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get createdAt => $composableBuilder(
+  ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get updatedAt => $composableBuilder(
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -9927,10 +10014,10 @@ class $FreindAnnotationComposer extends Composer<_$AppDatabase, Freind> {
   GeneratedColumn<String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => column);
 
-  GeneratedColumn<double> get createdAt =>
+  GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
-  GeneratedColumn<double> get updatedAt =>
+  GeneratedColumn<int> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
 
@@ -9971,8 +10058,8 @@ class $FreindTableManager
                 Value<bool> isRejected = const Value.absent(),
                 Value<bool> isPending = const Value.absent(),
                 Value<String> status = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
-                Value<double> updatedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
               }) => FreindCompanion(
                 id: id,
                 userId: userId,
@@ -9997,8 +10084,8 @@ class $FreindTableManager
                 Value<bool> isRejected = const Value.absent(),
                 Value<bool> isPending = const Value.absent(),
                 required String status,
-                Value<double> createdAt = const Value.absent(),
-                Value<double> updatedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
               }) => FreindCompanion.insert(
                 id: id,
                 userId: userId,
@@ -10042,7 +10129,7 @@ typedef $MessageCreateCompanionBuilder =
       Value<int?> replyToMessageId,
       required String content,
       Value<bool> isRead,
-      Value<double> createdAt,
+      Value<int> createdAt,
     });
 typedef $MessageUpdateCompanionBuilder =
     MessageCompanion Function({
@@ -10052,7 +10139,7 @@ typedef $MessageUpdateCompanionBuilder =
       Value<int?> replyToMessageId,
       Value<String> content,
       Value<bool> isRead,
-      Value<double> createdAt,
+      Value<int> createdAt,
     });
 
 class $MessageFilterComposer extends Composer<_$AppDatabase, Message> {
@@ -10093,7 +10180,7 @@ class $MessageFilterComposer extends Composer<_$AppDatabase, Message> {
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get createdAt => $composableBuilder(
+  ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -10137,7 +10224,7 @@ class $MessageOrderingComposer extends Composer<_$AppDatabase, Message> {
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get createdAt => $composableBuilder(
+  ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -10171,7 +10258,7 @@ class $MessageAnnotationComposer extends Composer<_$AppDatabase, Message> {
   GeneratedColumn<bool> get isRead =>
       $composableBuilder(column: $table.isRead, builder: (column) => column);
 
-  GeneratedColumn<double> get createdAt =>
+  GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 }
 
@@ -10209,7 +10296,7 @@ class $MessageTableManager
                 Value<int?> replyToMessageId = const Value.absent(),
                 Value<String> content = const Value.absent(),
                 Value<bool> isRead = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
               }) => MessageCompanion(
                 id: id,
                 userId: userId,
@@ -10227,7 +10314,7 @@ class $MessageTableManager
                 Value<int?> replyToMessageId = const Value.absent(),
                 required String content,
                 Value<bool> isRead = const Value.absent(),
-                Value<double> createdAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
               }) => MessageCompanion.insert(
                 id: id,
                 userId: userId,
@@ -10296,17 +10383,18 @@ class GetFreindsByIdResult {
   final bool isRejected;
   final bool isPending;
   final String status;
-  final double createdAt;
-  final double updatedAt;
+  final int createdAt;
+  final int updatedAt;
   final int? id1;
   final String? username;
   final String? email;
   final String? fullName;
   final String? profilePic;
   final bool? isMain;
+  final String? status1;
   final String? bio;
-  final double? createdAt1;
-  final double? updatedAt1;
+  final int? createdAt1;
+  final int? updatedAt1;
   final String? colorCode;
   final String? backgroundColor;
   final String? backgroundPic;
@@ -10328,6 +10416,7 @@ class GetFreindsByIdResult {
     this.fullName,
     this.profilePic,
     this.isMain,
+    this.status1,
     this.bio,
     this.createdAt1,
     this.updatedAt1,

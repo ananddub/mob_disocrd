@@ -13,7 +13,7 @@ class ChannelService {
       final data = await db.getAllChannels().get();
       for (var i = 0; i < data.length; i++) {
         final channel = data[i];
-        await db.updateChannelPosition(channel.position, channel.uniqueId);
+        await db.updateChannelPosition(i, channel.uniqueId);
       }
     });
   }

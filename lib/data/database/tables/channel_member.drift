@@ -5,13 +5,14 @@ CREATE TABLE channel_member (
     channel_id INTEGER NOT NULL REFERENCES channel ON DELETE CASCADE,
     user_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
     role VARCHAR(50) NOT NULL,
-    joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    joined_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
     UNIQUE (channel_id, user_id)
 );
 
 createChannelMember:
   INSERT INTO channel_member (channel_id, user_id, role, joined_at)
   VALUES (:channel_id, :user_id, :role, :joined_at);
+
 getChannelMembersAll:
     SELECT * FROM channel_member;
 

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:mob_disocrd/data/database/database.dart';
+import 'package:mob_disocrd/main.dart';
 
 class CounterWidget extends StatelessWidget {
-  final AppDatabase _db = AppDatabase();
-
+  const CounterWidget({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,7 +28,7 @@ class CounterWidget extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
                 StreamBuilder<CounterData>(
-                  stream: _db.select(_db.counter).watchSingle(),
+                  stream: db.getAllCounters().watchSingle(),
                   builder: (context, snapshot) {
                     print('value ${snapshot.data?.value}');
                     final count = snapshot.data?.value ?? 0;
@@ -47,7 +47,7 @@ class CounterWidget extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     ElevatedButton(
-                      onPressed: () => _db.decrementCounter(),
+                      onPressed: () => db.decrementCounter(),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.red,
                         padding: const EdgeInsets.symmetric(
@@ -61,7 +61,7 @@ class CounterWidget extends StatelessWidget {
                       ),
                     ),
                     ElevatedButton(
-                      onPressed: () => _db.incrementCounter(),
+                      onPressed: () => db.incrementCounter(),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.green,
                         padding: const EdgeInsets.symmetric(
@@ -78,7 +78,7 @@ class CounterWidget extends StatelessWidget {
                 ),
                 const SizedBox(height: 15),
                 ElevatedButton(
-                  onPressed: () => _db.resetCounter(),
+                  onPressed: () => db.resetCounter(),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.orange,
                     padding: const EdgeInsets.symmetric(

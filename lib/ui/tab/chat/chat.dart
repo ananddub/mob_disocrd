@@ -1,7 +1,9 @@
 import 'dart:developer';
 
+import 'package:amicons/amicons.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_advanced_avatar/flutter_advanced_avatar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/app_icons.dart';
@@ -12,6 +14,7 @@ import 'package:mob_disocrd/ui/tab/chat/widget/bottom_sheet.dart';
 import 'package:mob_disocrd/ui/tab/chat/widget/chat_item.dart';
 import 'package:mob_disocrd/ui/tab/chat/widget/user.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/message_list_item.dart';
+import 'package:mob_disocrd/ui/tab/user/avtar.dart';
 
 class ChatScreen extends ConsumerWidget {
   final UserData user;
@@ -45,38 +48,39 @@ class ChatScreen extends ConsumerWidget {
           },
         ),
         leadingWidth: 20.w,
-        title: Row(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: hexToColor(user.colorCode),
-              ),
-              padding: EdgeInsets.all(9),
-              child: CircleAvatar(
-                backgroundColor: Colors.transparent,
-                radius: 8.r,
-                child: Image.asset(AppIcons.img_log_dark),
-              ),
-            ),
-            SizedBox(width: 8),
-            GestureDetector(
-              onTap: () => chatBottomSheet(context),
-              child: Row(
-                children: [
-                  Text(
-                    user!.username ?? "",
-                    style: TextStyle(
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+        title: StreamBuilder(
+          stream: Services.user.getUserById(user.id).watchSingleOrNull(),
+          builder: (context, asyncSnapshot) {
+            if (asyncSnapshot.connectionState == ConnectionState.waiting) {
+              return Center(child: CircularProgressIndicator());
+            }
+            if (asyncSnapshot.hasError) {
+              return Center(child: Text('Error: ${asyncSnapshot.error}'));
+            }
+            final user = asyncSnapshot.data!;
+            return Row(
+              children: [
+                avtar(user),
+                SizedBox(width: 8),
+                GestureDetector(
+                  onTap: () => chatBottomSheet(context),
+                  child: Row(
+                    children: [
+                      Text(
+                        user!.username ?? "",
+                        style: TextStyle(
+                          fontSize: 20.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
 
-                  Icon(Icons.chevron_right, size: 16.sp),
-                ],
-              ),
-            ),
-          ],
+                      Icon(Icons.chevron_right, size: 16.sp),
+                    ],
+                  ),
+                ),
+              ],
+            );
+          },
         ),
         backgroundColor: DiscordTheme.backgroundDarker,
         surfaceTintColor: DiscordTheme.backgroundDarker,
@@ -109,9 +113,54 @@ class ChatScreen extends ConsumerWidget {
           decoration: BoxDecoration(color: DiscordTheme.backgroundDarker),
           child: Row(
             children: [
-              Icon(Icons.add, color: Colors.white54, size: 20.sp),
-              Icon(Icons.games, color: Colors.white54, size: 20.sp),
-              Icon(Icons.card_giftcard, color: Colors.white54, size: 20.sp),
+              IconButton.filled(
+                onPressed: () {},
+                style: IconButton.styleFrom(
+                  backgroundColor: DiscordTheme.backgroundDark,
+                  iconSize: 20.sp,
+                  fixedSize: Size(30.w, 30.h),
+
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(100.r),
+                  ),
+                  shadowColor: Colors.transparent,
+                ),
+                icon: Icon(Icons.add, color: Colors.white54, size: 20.sp),
+              ),
+              IconButton.filled(
+                onPressed: () {},
+                style: IconButton.styleFrom(
+                  backgroundColor: DiscordTheme.backgroundDark,
+                  iconSize: 20.sp,
+                  fixedSize: Size(30.w, 30.h),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(100.r),
+                  ),
+                  shadowColor: Colors.transparent,
+                ),
+                icon: Icon(
+                  Amicons.flaticon_gamepad_rounded_fill,
+                  color: Colors.white54,
+                  size: 20.sp,
+                ),
+              ),
+              IconButton.filled(
+                onPressed: () {},
+                style: IconButton.styleFrom(
+                  backgroundColor: DiscordTheme.backgroundDark,
+                  iconSize: 20.sp,
+                  fixedSize: Size(30.w, 30.h),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(100.r),
+                  ),
+                  shadowColor: Colors.transparent,
+                ),
+                icon: Icon(
+                  Amicons.vuesax_gift_fill,
+                  color: Colors.white54,
+                  size: 20.sp,
+                ),
+              ),
 
               SizedBox(width: 10.w),
               Expanded(
@@ -216,6 +265,30 @@ class ChatScreen extends ConsumerWidget {
           ),
           Divider(color: DiscordTheme.backgroundDark, height: 1.h),
         ],
+      ),
+    );
+  }
+
+  Widget avtar(UserData user) {
+    return AdvancedAvatar(
+      statusSize: 12.sp,
+
+      statusColor: getStatusColorCode(user.status),
+      child: Container(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: hexToColor(user.colorCode),
+        ),
+        padding: EdgeInsets.all(10.w),
+        child: CircleAvatar(
+          radius: 15.r,
+          backgroundColor: Colors.transparent,
+          child: Image.asset(AppIcons.img_log_dark),
+        ),
+      ),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: [BoxShadow(color: Colors.black54, blurRadius: 16.0)],
       ),
     );
   }

@@ -13,6 +13,7 @@ class UserService {
     String? fullName,
     String? profilePic,
     bool isMain,
+    String status,
     String? bio,
     String? colorCode,
     String? backgroundColor,
@@ -24,6 +25,7 @@ class UserService {
       fullName,
       profilePic,
       isMain,
+      status,
       bio,
       colorCode,
       backgroundColor,
@@ -48,6 +50,7 @@ class UserService {
     String email,
     String? fullName,
     String? profilePic,
+    String status,
     String? bio,
     String? colorCode,
     String? backgroundColor,
@@ -59,6 +62,7 @@ class UserService {
           email,
           fullName,
           profilePic,
+          status,
           bio,
           colorCode,
           backgroundColor,
@@ -70,5 +74,13 @@ class UserService {
 
   Future<int> deleteUser(int id) async {
     return await db.deleteUser(id);
+  }
+
+  Future<int> deleteAllUsers() async {
+    return await db.deleteUserAll(-1);
+  }
+
+  Future<void> updateStatus(String status, int id) async {
+    await db.updateUserStatusById(status, id);
   }
 }

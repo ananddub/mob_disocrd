@@ -6,17 +6,17 @@ pic VARCHAR(255),
 position INTEGER DEFAULT -1 NOT NULL,
 description TEXT,
 group_id INTEGER DEFAULT NULL,
-created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+updated_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL
 );
 
 createChannel: INSERT INTO channel (unique_id, name, pic) VALUES (:unique_id, :name, :pic);
-updateChannel: UPDATE channel SET name = :name, pic = :pic, position = :position, description = :description, group_id = :group_id, updated_at = CURRENT_TIMESTAMP WHERE unique_id = :unique_id;
+updateChannel: UPDATE channel SET name = :name, pic = :pic, position = :position, description = :description, group_id = :group_id, updated_at = strftime('%s', 'now') WHERE unique_id = :unique_id;
 deleteChannelByUniqueid: DELETE FROM channel WHERE unique_id = :unique_id;
 deleteChannelById: DELETE FROM channel WHERE id = :unique_id;
 deleteChannelAll: DELETE FROM channel;
-updateChannelPosition: UPDATE channel SET position = :position, updated_at = CURRENT_TIMESTAMP WHERE unique_id = :unique_id;
+updateChannelPosition: UPDATE channel SET position = :position, updated_at = strftime('%s', 'now') WHERE unique_id = :unique_id;
 getChannelByUniqueId: SELECT * FROM channel WHERE unique_id = :unique_id;
 getChannelById: SELECT * FROM channel WHERE id = :id;
 getAllChannels: SELECT * FROM channel ORDER BY position ASC;
-updateChannelData: UPDATE channel SET name = :name, pic = :pic, description = :description, group_id = :group_id, updated_at = CURRENT_TIMESTAMP WHERE id = :id;
+updateChannelData: UPDATE channel SET name = :name, pic = :pic, description = :description, group_id = :group_id, updated_at = strftime('%s', 'now') WHERE id = :id;

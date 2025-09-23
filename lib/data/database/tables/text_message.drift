@@ -4,9 +4,9 @@ CREATE TABLE text_message (
     sender_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
     reply_to_message_id INTEGER REFERENCES text_message ON DELETE SET NULL,
     content TEXT NOT NULL,
-    sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    sent_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
     isEdited BOOLEAN DEFAULT FALSE NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+    created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL
 );
 
 createTextMessage: INSERT INTO text_message (text_channel_id, sender_id, reply_to_message_id, content, sent_at, isEdited) 

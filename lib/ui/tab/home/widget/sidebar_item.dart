@@ -33,18 +33,20 @@ class SidebarItem extends StatelessWidget {
       duration: const Duration(milliseconds: 300),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20.r),
-        color: isActive && channel.pic == null
+        color:
+            isActive && channel.pic == null || isActive && channel.pic!.isEmpty
             ? DiscordTheme.brand
             : DiscordTheme.backgroundDark,
       ),
       height: 42.h,
       width: 40.h,
       alignment: Alignment.center,
-      child: channel.pic != null
+      child: channel.pic != null && channel.pic!.isNotEmpty
           ? CircleAvatar(
               radius: 50.r,
-              backgroundImage: NetworkImage(channel.pic!),
               backgroundColor: Colors.transparent,
+              backgroundImage: NetworkImage(channel.pic!),
+              onBackgroundImageError: (_, __) {},
             )
           : Text(
               channel.name.isNotEmpty ? name() : '',

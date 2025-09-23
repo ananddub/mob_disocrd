@@ -11,7 +11,7 @@ class TextMessageService {
     int senderId,
     int? replyToMessageId,
     String content,
-    double sentAt,
+    int sentAt,
     bool isEdited,
   ) async {
     return await db.createTextMessage(

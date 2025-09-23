@@ -7,6 +7,22 @@ import 'package:mob_disocrd/core/color_theme.dart';
 enum UserStatus { online, idle, doNotDisturb, invisible, offline }
 
 final statusProvider = StateProvider<UserStatus>((ref) => UserStatus.online);
+Color getStatusColorCode(code) {
+  switch (code) {
+    case "online":
+      return DiscordTheme.green;
+    case "idle":
+      return DiscordTheme.yellow;
+    case "dnd":
+      return DiscordTheme.red;
+    case "invisible":
+      return DiscordTheme.backgroundDark;
+    case "offline":
+      return DiscordTheme.backgroundDark;
+    default:
+      return DiscordTheme.backgroundDark;
+  }
+}
 
 class UserImage extends ConsumerWidget {
   final String? imageUrl;

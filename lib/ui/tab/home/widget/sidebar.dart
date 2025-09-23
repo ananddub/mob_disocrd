@@ -8,7 +8,6 @@ import 'package:mob_disocrd/core/app_route.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/data/database/database.dart';
 import 'package:mob_disocrd/data/service/service.dart';
-import 'package:mob_disocrd/ui/tab/home/provider/server.dart';
 import 'sidebar_item.dart';
 
 final sidebarIndex = StateProvider<int>((ref) => 0);
@@ -59,7 +58,6 @@ class Sidebar extends ConsumerWidget {
       child: StreamBuilder<List<ChannelData?>>(
         stream: Services.channel.getAllChannels().watch(),
         builder: (context, snapshot) {
-          print(' your data i=->${snapshot}');
           if (snapshot.hasError) {
             return Center(
               child: Text(

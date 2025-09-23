@@ -4,10 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/data/database/database.dart';
+import 'package:flutter_advanced_avatar/flutter_advanced_avatar.dart';
 
 class EditServerBottomSheet extends ConsumerWidget {
   final ChannelData channel;
-  const EditServerBottomSheet({super.key, required this.channel});
+  final ScrollController scrollController;
+  const EditServerBottomSheet({
+    super.key,
+    required this.channel,
+    required this.scrollController,
+  });
 
   Widget _iconCol(
     IconData icon,
@@ -100,6 +106,10 @@ class EditServerBottomSheet extends ConsumerWidget {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 5.h),
       child: SingleChildScrollView(
+        controller: scrollController,
+        physics: const BouncingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -111,6 +121,7 @@ class EditServerBottomSheet extends ConsumerWidget {
               radius: BorderRadius.all(Radius.circular(10.r)),
             ),
             SidebarItem(index: -1, channel: channel, isActive: true),
+            SizedBox(height: 5.h),
             SizedBox(height: 5.h),
             Text(
               '${channel.name} Server',
@@ -231,14 +242,16 @@ class SidebarItem extends StatelessWidget {
       duration: const Duration(milliseconds: 300),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20.r),
-        color: isActive && channel.pic == null
+        color:
+            isActive && channel.pic == null ||
+                isActive && channel.pic != null && channel.pic!.isEmpty
             ? DiscordTheme.brand
             : DiscordTheme.backgroundDark,
       ),
       height: 60.h,
       width: 60.h,
       alignment: Alignment.center,
-      child: channel.pic != null
+      child: channel.pic != null && channel.pic!.isNotEmpty
           ? CircleAvatar(
               radius: 50.r,
               backgroundImage: NetworkImage(channel.pic!),
