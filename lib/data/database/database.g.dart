@@ -7048,10 +7048,36 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
   Selectable<MessageData> getMessageByUserId(int userId) {
     return customSelect(
-      'SELECT * FROM message WHERE(sender_id = ?1 AND user_id = (SELECT id FROM user WHERE is_main = TRUE))OR(user_id = ?1 AND sender_id = (SELECT id FROM user WHERE is_main = TRUE))ORDER BY created_at DESC',
+      'SELECT * FROM message WHERE(sender_id = ?1 AND user_id = (SELECT id FROM user WHERE is_main = TRUE LIMIT 1))OR(user_id = ?1 AND sender_id = (SELECT id FROM user WHERE is_main = TRUE LIMIT 1))ORDER BY created_at',
       variables: [Variable<int>(userId)],
       readsFrom: {message, user},
     ).asyncMap(message.mapFromRow);
+  }
+
+  Selectable<GetMessageUnreadTotalResult> getMessageUnreadTotal() {
+    return customSelect(
+      'SELECT u.*, m.isRead, COUNT(isRead) AS total FROM message AS m LEFT JOIN user AS u ON m.sender_id = u.id WHERE u.is_main == FALSE GROUP BY u.id',
+      variables: [],
+      readsFrom: {message, user},
+    ).map(
+      (QueryRow row) => GetMessageUnreadTotalResult(
+        id: row.readNullable<int>('id'),
+        username: row.readNullable<String>('username'),
+        email: row.readNullable<String>('email'),
+        fullName: row.readNullable<String>('full_name'),
+        profilePic: row.readNullable<String>('profile_pic'),
+        isMain: row.readNullable<bool>('is_main'),
+        status: row.readNullable<String>('status'),
+        bio: row.readNullable<String>('bio'),
+        createdAt: row.readNullable<int>('created_at'),
+        updatedAt: row.readNullable<int>('updated_at'),
+        colorCode: row.readNullable<String>('color_code'),
+        backgroundColor: row.readNullable<String>('background_color'),
+        backgroundPic: row.readNullable<String>('background_pic'),
+        isRead: row.read<bool>('isRead'),
+        total: row.read<int>('total'),
+      ),
+    );
   }
 
   Future<int> updateMessageReadStatus(bool isRead, int id) {
@@ -7069,6 +7095,15 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       variables: [Variable<int>(id)],
       updates: {message},
       updateKind: UpdateKind.delete,
+    );
+  }
+
+  Future<int> updateMessageReadById(int id) {
+    return customUpdate(
+      'UPDATE message SET isRead = TRUE WHERE id = ?1',
+      variables: [Variable<int>(id)],
+      updates: {message},
+      updateKind: UpdateKind.update,
     );
   }
 
@@ -10423,5 +10458,40 @@ class GetFreindsByIdResult {
     this.colorCode,
     this.backgroundColor,
     this.backgroundPic,
+  });
+}
+
+class GetMessageUnreadTotalResult {
+  final int? id;
+  final String? username;
+  final String? email;
+  final String? fullName;
+  final String? profilePic;
+  final bool? isMain;
+  final String? status;
+  final String? bio;
+  final int? createdAt;
+  final int? updatedAt;
+  final String? colorCode;
+  final String? backgroundColor;
+  final String? backgroundPic;
+  final bool isRead;
+  final int total;
+  GetMessageUnreadTotalResult({
+    this.id,
+    this.username,
+    this.email,
+    this.fullName,
+    this.profilePic,
+    this.isMain,
+    this.status,
+    this.bio,
+    this.createdAt,
+    this.updatedAt,
+    this.colorCode,
+    this.backgroundColor,
+    this.backgroundPic,
+    required this.isRead,
+    required this.total,
   });
 }

@@ -32,7 +32,6 @@ class MessageListItem extends ConsumerWidget {
     return StreamBuilder(
       stream: Services.user.getUserById(user_id).watchSingleOrNull(),
       builder: (context, snapshot) {
-        print('user id ${snapshot.data}');
         if (snapshot.connectionState == ConnectionState.waiting) {
           return Center(child: CircularProgressIndicator());
         }
@@ -55,18 +54,6 @@ class MessageListItem extends ConsumerWidget {
               style: ListTileStyle.list,
               contentPadding: EdgeInsets.only(left: 10.w, top: 0, bottom: 0),
               leading: avtar(user),
-              // leading: Container(
-              //   decoration: BoxDecoration(
-              //     shape: BoxShape.circle,
-              //     color: hexToColor(user.colorCode),
-              //   ),
-              //   padding: EdgeInsets.all(8.w),
-              //   child: CircleAvatar(
-              //     radius: 8.r,
-              //     backgroundColor: Colors.transparent,
-              //     child: Image.asset(AppIcons.img_log_dark),
-              //   ),
-              // ),
               title: Text(
                 user.username,
                 style: TextStyle(
@@ -109,6 +96,9 @@ class MessageListItem extends ConsumerWidget {
     return AdvancedAvatar(
       statusSize: 12.sp,
       statusColor: getStatusColorCode(user.status),
+      image: user.profilePic != null && user.profilePic!.isNotEmpty
+          ? NetworkImage(user.profilePic!)
+          : null,
       child: Container(
         decoration: BoxDecoration(
           shape: BoxShape.circle,

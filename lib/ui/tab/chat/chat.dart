@@ -15,10 +15,14 @@ import 'package:mob_disocrd/ui/tab/chat/widget/chat_item.dart';
 import 'package:mob_disocrd/ui/tab/chat/widget/user.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/message_list_item.dart';
 import 'package:mob_disocrd/ui/tab/user/avtar.dart';
+import 'package:rxdart/rxdart.dart';
 
 class ChatScreen extends ConsumerWidget {
   final UserData user;
-  const ChatScreen({super.key, required this.user});
+  final activeUser = BehaviorSubject<UserData?>.seeded(null);
+  final senderUser = BehaviorSubject<UserData?>.seeded(null);
+  final chat = BehaviorSubject<List<MessageData?>>.seeded([]);
+  ChatScreen({super.key, required this.user});
 
   void chatBottomSheet(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -30,14 +34,26 @@ class ChatScreen extends ConsumerWidget {
       isScrollControlled: true,
       builder: (context) => FractionallySizedBox(
         heightFactor: 0.8,
-        child: ChatBottomSheet(user: user, size: size),
+        child: ChatBottomSheet(user: senderUser, size: size),
       ),
     );
   }
 
+  void listner() {
+    Services.user.getMainUser().watchSingleOrNull().listen((event) {
+      activeUser.add(event);
+    });
+    Services.user.getUserById(user.id).watchSingleOrNull().listen((event) {
+      senderUser.add(event);
+    });
+    Services.message.getMessageByUserId(user.id).watch().listen((event) {
+      chat.add(event);
+    });
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final size = MediaQuery.of(context).size;
+    listner();
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -49,7 +65,7 @@ class ChatScreen extends ConsumerWidget {
         ),
         leadingWidth: 20.w,
         title: StreamBuilder(
-          stream: Services.user.getUserById(user.id).watchSingleOrNull(),
+          stream: senderUser.stream,
           builder: (context, asyncSnapshot) {
             if (asyncSnapshot.connectionState == ConnectionState.waiting) {
               return Center(child: CircularProgressIndicator());
@@ -224,41 +240,42 @@ class ChatScreen extends ConsumerWidget {
             child: Container(
               color: DiscordTheme.backgroundDarker,
               child: StreamBuilder<List<MessageData?>>(
-                stream: Services.message.getMessageByUserId(user.id).watch(),
+                stream: chat.stream,
                 builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return Center(child: CircularProgressIndicator());
-                  } else if (snapshot.hasError) {
-                    log('Error fetching messages: ${snapshot.error}');
-                    return Center(child: Text('Error fetching messages'));
-                  } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                    return Center(child: Text('No messages found'));
-                  } else {
-                    final List<MessageData?> messages = snapshot.data ?? [];
-                    return SingleChildScrollView(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          ListView.builder(
-                            shrinkWrap: true,
-                            physics: NeverScrollableScrollPhysics(),
-                            itemCount: messages.length + 1,
-                            itemBuilder: (context, index) {
-                              if (index == 0) {
-                                return Flexible(child: ChatUser(user: user));
-
-                                return SizedBox(child: ChatUser(user: user));
-                              }
-                              index -= 1;
-                              final message = messages[0];
-
-                              return ChatItem(message: message!, user: user);
-                            },
-                          ),
-                        ],
-                      ),
-                    );
-                  }
+                  final List<MessageData?> messages = snapshot.data ?? [];
+                  return SingleChildScrollView(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        ListView.builder(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: messages.length + 1,
+                          itemBuilder: (context, index) {
+                            if (index == 0) {
+                              return ChatUser(user: senderUser);
+                            }
+                            index -= 1;
+                            final message = messages[index];
+                            if (message == null) {
+                              return SizedBox.shrink();
+                            }
+                            if (message.senderId == activeUser.value?.id) {
+                              return ChatItem(
+                                message: message,
+                                user: activeUser,
+                              );
+                            } else {
+                              return ChatItem(
+                                message: message,
+                                user: senderUser,
+                              );
+                            }
+                          },
+                        ),
+                      ],
+                    ),
+                  );
                 },
               ),
             ),
@@ -274,6 +291,9 @@ class ChatScreen extends ConsumerWidget {
       statusSize: 12.sp,
 
       statusColor: getStatusColorCode(user.status),
+      image: user.profilePic != null && user.profilePic!.isNotEmpty
+          ? NetworkImage(user.profilePic!)
+          : null,
       child: Container(
         decoration: BoxDecoration(
           shape: BoxShape.circle,

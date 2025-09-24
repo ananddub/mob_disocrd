@@ -21,6 +21,6 @@ final messageProvider = StreamProvider<List<MessageData>?>((ref) {
   return Services.message.getAllMessages().watch();
 });
 
-final userProvder = StreamProvider.family((ref, int id) {
-  return Services.user.getUserById(id).watchSingleOrNull();
+final userProvder = FutureProvider.family((ref, int id) {
+  return Services.user.getUserById(id).getSingleOrNull();
 });

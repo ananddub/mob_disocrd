@@ -24,7 +24,7 @@ void main() async {
     print('disconnect from server');
   });
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(ProviderScope(child: const tMyApp()));
+  runApp(ProviderScope(child: const MyApp()));
 }
 
 class MyApp extends StatelessWidget {

@@ -11,7 +11,7 @@ class MessagesList extends ConsumerWidget {
     return StreamBuilder<List<MessageData>>(
       stream: Services.message.getAllMessages().watch(),
       builder: (context, snapshot) {
-        print('data go ${snapshot.data}');
+        // print('data go ${snapshot.data}');
         if (snapshot.connectionState == ConnectionState.waiting) {
           return Center(child: CircularProgressIndicator());
         } else if (snapshot.hasError) {

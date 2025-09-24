@@ -3,9 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/data/database/database.dart';
 import 'package:mob_disocrd/ui/tab/chat/widget/user.dart';
+import 'package:rxdart/rxdart.dart';
 
 class ChatBottomSheet extends StatelessWidget {
-  final UserData user;
+  final BehaviorSubject<UserData?> user;
   final Size size;
   const ChatBottomSheet({super.key, required this.user, required this.size});
   @override

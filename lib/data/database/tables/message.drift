@@ -31,7 +31,13 @@ getMessageByUserId:
         SELECT * FROM message
         WHERE (sender_id = :user_id AND user_id = (SELECT id FROM user WHERE is_main = TRUE limit 1))
            OR (user_id = :user_id AND sender_id = (SELECT id FROM user WHERE is_main = TRUE limit 1))
-        ORDER BY created_at DESC;
+        ORDER BY created_at ;
+
+getMessageUnreadTotal:
+        select u.*,m.isRead,COUNT(isRead) as total from message m
+                  left join user u on m.sender_id = u.id
+            where u.is_main == FALSE
+        GROUP BY u.id ;
 
 updateMessageReadStatus:
     UPDATE message SET isRead = :isRead WHERE id = :id;
@@ -39,6 +45,8 @@ updateMessageReadStatus:
 deleteMessageById:
     DELETE FROM message WHERE id = :id;
 
+updateMessageReadById:
+    UPDATE message SET isRead = TRUE WHERE id = :id;
     -- yield* db!
     --     .createQuery(
     --       tablename,

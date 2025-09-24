@@ -31,6 +31,14 @@ class MessageService {
     return db.getMessageByUserId(userId);
   }
 
+  Selectable<GetMessageUnreadTotalResult?> getUnReadTotal() {
+    return db.getMessageUnreadTotal();
+  }
+
+  Future<void> markAllMessagesAsRead(int userId) async {
+    await db.updateMessageReadById(userId);
+  }
+
   Future<bool> updateMessageReadStatus(int id, bool isRead) async {
     return await db.updateMessageReadStatus(isRead, id) > 0;
   }

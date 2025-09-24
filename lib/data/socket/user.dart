@@ -12,15 +12,26 @@ class UserSocket {
   }
 
   void listnerServer() {
-    socket.on('status', (data) {
-      print('get status status: $data');
+    socket.on('update:profile', (data) {
+      print('user update: $data');
       if (data == null ||
           !(data is Map) ||
-          !data.containsKey('status') ||
+          !data.containsKey('username') ||
+          !data.containsKey('email') ||
           !data.containsKey('id'))
         return;
-
-      Services.user.updateStatus(data['status'], data['id']);
+      Services.user.updateUser(
+        data['username'],
+        data['email'],
+        data['fullName'],
+        data['profilePic'],
+        data['status'] ?? 'offline',
+        data['bio'],
+        data['colorCode'],
+        data['backgroundColor'],
+        data['backgroundPic'],
+        data['id'],
+      );
     });
   }
 
