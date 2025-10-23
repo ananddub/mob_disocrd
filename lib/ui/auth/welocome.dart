@@ -8,6 +8,8 @@ import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/core/app_route.dart';
 
 class WelocomeScreen extends ConsumerWidget {
+  const WelocomeScreen({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     void navigateToRegister() {

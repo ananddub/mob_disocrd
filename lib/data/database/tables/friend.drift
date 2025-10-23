@@ -1,9 +1,8 @@
 import 'user.drift';
 
 CREATE TABLE freind (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER REFERENCES user ON DELETE CASCADE,
-    friend_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    friend_id INTEGER NOT NULL UNIQUE REFERENCES user ON DELETE CASCADE,
     is_accepted BOOLEAN DEFAULT FALSE NOT NULL,
     is_blocked BOOLEAN DEFAULT FALSE NOT NULL,
     is_favorite BOOLEAN DEFAULT FALSE NOT NULL,
@@ -17,7 +16,7 @@ CREATE TABLE freind (
 
 
 createFriend:
-  INSERT INTO freind (user_id, friend_id, is_accepted, is_blocked, is_favorite, is_rejected, is_pending, status )
+  INSERT OR REPLACE INTO freind (user_id, friend_id, is_accepted, is_blocked, is_favorite, is_rejected, is_pending, status )
   VALUES (:user_id, :friend_id, :is_accepted, :is_blocked, :is_favorite, :is_rejected, :is_pending, :status );
 
 getFriendsAll:
@@ -50,10 +49,13 @@ getFreindsPending: SELECT u.* FROM freind f
 updateFreindStatus:
     UPDATE freind SET is_accepted = :is_accepted, is_blocked = :is_blocked, is_favorite = :is_favorite,
         is_rejected = :is_rejected, is_pending = :is_pending, status = :status, updated_at = strftime('%s', 'now')
-    WHERE id = :id;
+    WHERE friend_id = :id;
 
 deleteFreindById:
-    DELETE FROM freind WHERE id = :id;
+    DELETE FROM freind WHERE friend_id = :id;
 
 deleteFreindAll:
     DELETE FROM freind;
+
+getFreindsOnly:
+    SELECT * FROM freind WHERE friend_id = (SELECT id FROM user WHERE is_main=true );

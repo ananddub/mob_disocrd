@@ -11,7 +11,7 @@ import 'package:rxdart/rxdart.dart';
 
 class ChatUser extends ConsumerWidget {
   final BehaviorSubject<UserData?> user;
-  const ChatUser({Key? key, required this.user}) : super(key: key);
+  const ChatUser({super.key, required this.user});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -70,6 +70,10 @@ class ChatUser extends ConsumerWidget {
       image: user.profilePic != null && user.profilePic!.isNotEmpty
           ? NetworkImage(user.profilePic!)
           : null,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        // boxShadow: [BoxShadow(color: Colors.black54, blurRadius: 16.0)],
+      ),
       child: Container(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
@@ -81,10 +85,6 @@ class ChatUser extends ConsumerWidget {
           backgroundColor: Colors.transparent,
           child: Image.asset(AppIcons.img_log_dark),
         ),
-      ),
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        // boxShadow: [BoxShadow(color: Colors.black54, blurRadius: 16.0)],
       ),
     );
   }

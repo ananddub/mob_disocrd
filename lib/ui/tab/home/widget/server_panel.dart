@@ -4,6 +4,8 @@ import 'package:mob_disocrd/core/app_fonts.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 
 class ServerPanel extends StatelessWidget {
+  const ServerPanel({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Row(

@@ -1,7 +1,6 @@
-import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mob_disocrd/data/database/database.dart';
-import 'package:mob_disocrd/data/service/service.dart';
+import 'package:mob_disocrd/data/repo/service.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/sidebar.dart';
 
 final serverProvider = StreamProvider<List<ChannelData?>>((ref) {

@@ -2,13 +2,18 @@ import 'package:amicons/amicons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mob_disocrd/core/app_icons.dart';
+import 'package:mob_disocrd/data/repo/service.dart';
+import 'package:mob_disocrd/data/socket/chat.dart';
+import 'package:mob_disocrd/data/socket/socket.dart';
+import 'package:mob_disocrd/data/socket/user.dart';
 import 'package:mob_disocrd/ui/tab/home/home.dart';
 import 'package:mob_disocrd/ui/tab/notifcation/notification.dart';
 import 'package:mob_disocrd/ui/tab/user/avtar.dart';
 import 'package:mob_disocrd/ui/tab/you/you.dart';
 
 class TabBarLayout extends ConsumerStatefulWidget {
+  const TabBarLayout({super.key});
+
   @override
   _TabBarLayoutState createState() => _TabBarLayoutState();
 }
@@ -27,13 +32,29 @@ class _TabBarLayoutState extends ConsumerState<TabBarLayout> {
       _selectedIndex = index;
     });
   }
+  void userId()async {
+    final userId = await Services.user.getMainUser().getSingleOrNull();
+    try{
 
+    
+    await UserSocket.init();
+    await MsgSocket.init();
+    }catch(e){
+      debugPrint("socket error $e");
+    }
+    debugPrint("your id is ${userId?.id}");
+  }
+
+  
+  
   @override
   Widget build(BuildContext context) {
+    userId();
+
     return Scaffold(
       body: _pages[_selectedIndex],
       bottomNavigationBar: MediaQuery(
-        data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
+        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(1.0)),
         child: Theme(
           data: Theme.of(context).copyWith(
             splashColor: Colors.transparent,
@@ -53,7 +74,7 @@ class _TabBarLayoutState extends ConsumerState<TabBarLayout> {
                 label: 'Notification',
               ),
               BottomNavigationBarItem(
-                icon: Container(
+                icon: SizedBox(
                   width: 26.w,
                   height: 26.h,
                   child: Stack(

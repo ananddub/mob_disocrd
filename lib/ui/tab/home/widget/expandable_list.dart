@@ -1,16 +1,13 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/app_fonts.dart';
-import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/data/database/database.dart';
 import 'package:mob_disocrd/ui/tab/home/provider/server.dart';
 
 class ExpandableList extends ConsumerWidget {
   final TextGroupData gruop;
-  const ExpandableList({required this.gruop});
+  const ExpandableList({super.key, required this.gruop});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return StreamBuilder(

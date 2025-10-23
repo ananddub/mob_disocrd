@@ -16,6 +16,8 @@ class CounterWidgetTest extends StatelessWidget {
     'Peach',
   ];
 
+  CounterWidgetTest({super.key});
+
   @override
   Widget build(BuildContext context) {
     final filteredItemsStream = searchSubject.stream.distinct().map(

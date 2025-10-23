@@ -6,7 +6,7 @@ CREATE TABLE role (
     updated_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL
 );
 
-createRole: INSERT INTO role (name, description) VALUES (:name, :description);
+createRole: INSERT OR REPLACE INTO role (id,name, description) VALUES (:id,:name, :description);
 getAllRoles: SELECT * FROM role;
 getRoleById: SELECT * FROM role WHERE id = :id;
 updateRole: UPDATE role SET name = :name, description = :description, updated_at = strftime('%s', 'now') WHERE id = :id;

@@ -1,0 +1,103 @@
+import 'package:drift/drift.dart';
+import 'package:mob_disocrd/data/database/database.dart';
+import 'package:mob_disocrd/main.dart';
+
+class UserService {
+  static final _instance = UserService._internal();
+  factory UserService() => _instance;
+  UserService._internal();
+
+  Future<int> createUser(
+    {
+    required String username,
+    required String email,
+    required String? fullName,
+    required String? profilePic,
+    required bool isMain,
+    required String status,
+    required String? bio,
+    required String? colorCode,
+    required String? backgroundColor,
+    required String? backgroundPic,
+    required int id,
+       bool isSilent = false,
+    }
+  ) async {
+    final mydb = isSilent ? silentDb : db;  
+    final value = await mydb.getMainUser().getSingleOrNull();
+    if (value!=null && value.id == id) {
+      print("User with id $id is already the main user.");
+      return 0;
+    }
+    final existingUser = await mydb.getUserById(id).getSingleOrNull();
+    return await mydb.createUser(
+      id,
+      username,
+      email,
+      fullName,
+      profilePic,
+      isMain,
+      status,
+      bio,
+      colorCode,
+      backgroundColor,
+      backgroundPic,
+    );
+  }
+
+  Selectable<UserData> getAllUsers() {
+    return db.getAllUsers();
+  }
+
+  Selectable<UserData> getUserById(int id) {
+    return db.getUserById(id);
+  }
+
+  Selectable<UserData?> getMainUser() {
+    return db.getMainUser();
+  }
+
+  Future<bool> updateUser(
+    String username,
+    String email,
+    String? fullName,
+    String? profilePic,
+    String status,
+    String? bio,
+    String? colorCode,
+    String? backgroundColor,
+    String? backgroundPic,
+    int id, {
+    bool isSilent = false,
+  }) async {
+    final mydb = isSilent ? silentDb : db;
+    return await mydb.updateUser(
+          username,
+          email,
+          fullName,
+          profilePic,
+          status,
+          bio,
+          colorCode,
+          backgroundColor,
+          backgroundPic,
+          id,
+        ) >
+        0;
+  }
+
+  Future<int> deleteUser(int id, {bool isSilent = false}) async {
+    final mydb = isSilent ? silentDb : db;
+    return await mydb.deleteUser(id);
+  }
+
+  Future<int> deleteAllUsers({bool isSilent = false}) async {
+    final mydb = isSilent ? silentDb : db;
+    return await mydb.deleteUserAll(-1);
+  }
+
+  Future<void> updateStatus(String status, int id, {bool isSilent = false}) async {
+    final mydb = isSilent ? silentDb : db;
+    await mydb.updateUserStatusById(status, id);
+  }
+}

@@ -40,8 +40,7 @@ QueryExecutor _openConnection() {
       Platform.isWindows) {
     final db = LazyDatabase(() async {
       final dbFolder = await getApplicationDocumentsDirectory();
-      final path = '${dbFolder.path}/discord_db.sqlite';
-      print('Database full path: $path');
+      final path = '${dbFolder.path}/fdasdf.sqlite';
       return NativeDatabase(File(path));
     });
     return db;

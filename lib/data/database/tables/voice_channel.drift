@@ -8,7 +8,7 @@ CREATE TABLE voice_channel (
     created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL
 );
 
-createVoiceChannel: INSERT INTO voice_channel (channel_id, isActive, started_at, ended_at)
+createVoiceChannel: INSERT OR REPLACE INTO voice_channel (channel_id, isActive, started_at, ended_at)
     VALUES (:channel_id, :isActive, :started_at, :ended_at);
 updateVoiceChannel: UPDATE voice_channel SET isActive = :isActive, started_at = :started_at, ended_at = :ended_at WHERE id = :id;
 deleteVoiceChannel: DELETE FROM voice_channel WHERE id = :id;

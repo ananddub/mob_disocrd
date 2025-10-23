@@ -77,14 +77,11 @@ class DiscordTheme {
 
       surface: backgroundLight,
       onSurface: textPrimary,
-      surfaceVariant: surfaceLight,
+      surfaceContainerHighest: surfaceLight,
       onSurfaceVariant: textSecondary,
 
       outline: gray300,
       outlineVariant: gray200,
-
-      background: backgroundLight,
-      onBackground: textPrimary,
 
       inverseSurface: backgroundDark,
       onInverseSurface: white,
@@ -187,14 +184,11 @@ class DiscordTheme {
 
       surface: backgroundDarker,
       onSurface: white,
-      surfaceVariant: surfaceDark,
+      surfaceContainerHighest: surfaceDark,
       onSurfaceVariant: Color(0xFFB9BBBE),
 
       outline: Color(0xFF4F545C),
       outlineVariant: Color(0xFF40444B),
-
-      background: backgroundDarker,
-      onBackground: white,
 
       inverseSurface: backgroundLight,
       onInverseSurface: textPrimary,

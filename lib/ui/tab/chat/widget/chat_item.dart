@@ -1,4 +1,3 @@
-import 'package:avatar_stack/avatar_stack.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_advanced_avatar/flutter_advanced_avatar.dart';
@@ -6,8 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/data/database/database.dart';
-import 'package:mob_disocrd/data/service/service.dart';
-import 'package:mob_disocrd/ui/tab/home/provider/server.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/message_list_item.dart';
 import 'package:mob_disocrd/ui/tab/user/avtar.dart';
 import 'package:rxdart/rxdart.dart';
@@ -15,8 +12,7 @@ import 'package:rxdart/rxdart.dart';
 class ChatItem extends ConsumerWidget {
   final MessageData message;
   final BehaviorSubject<UserData?> user;
-  const ChatItem({Key? key, required this.message, required this.user})
-    : super(key: key);
+  const ChatItem({super.key, required this.message, required this.user});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Container(
@@ -80,6 +76,10 @@ class ChatItem extends ConsumerWidget {
           ? NetworkImage(user.profilePic!)
           : null,
       statusColor: getStatusColorCode(user.status),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: [BoxShadow(color: Colors.black54, blurRadius: 16.0)],
+      ),
       child: Container(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
@@ -91,10 +91,6 @@ class ChatItem extends ConsumerWidget {
           backgroundColor: Colors.transparent,
           child: Image.asset(AppIcons.img_log_dark),
         ),
-      ),
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        boxShadow: [BoxShadow(color: Colors.black54, blurRadius: 16.0)],
       ),
     );
   }

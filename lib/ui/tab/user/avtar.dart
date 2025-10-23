@@ -26,7 +26,7 @@ Color getStatusColorCode(code) {
 
 class UserImage extends ConsumerWidget {
   final String? imageUrl;
-  const UserImage({Key? key, this.imageUrl}) : super(key: key);
+  const UserImage({super.key, this.imageUrl});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

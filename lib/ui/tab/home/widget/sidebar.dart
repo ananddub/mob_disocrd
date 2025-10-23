@@ -9,7 +9,7 @@ import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/core/app_route.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/data/database/database.dart';
-import 'package:mob_disocrd/data/service/service.dart';
+import 'package:mob_disocrd/data/repo/service.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/message_list_item.dart';
 import 'package:mob_disocrd/ui/tab/user/avtar.dart';
 import 'package:rxdart/rxdart.dart';
@@ -22,10 +22,17 @@ class Sidebar extends ConsumerWidget {
   Sidebar({super.key});
   final BehaviorSubject<List<GetMessageUnreadTotalResult?>> unreadTotal =
       BehaviorSubject.seeded([]);
+  final BehaviorSubject<List<ChannelData>> channelData = BehaviorSubject.seeded(
+    [],
+  );
 
   void listner() {
     Services.message.getUnReadTotal().watch().listen((event) {
       unreadTotal.add(event);
+    });
+
+    Services.channel.getAllChannels().watch().listen((event) {
+      channelData.add(event);
     });
   }
 
@@ -59,151 +66,201 @@ class Sidebar extends ConsumerWidget {
     );
   }
 
+  void moveToChat(
+    BuildContext context,
+    WidgetRef ref,
+    GetMessageUnreadTotalResult user,
+  ) {
+    ref.read(sidebarIndex.notifier).state = 0;
+    ref.read(activeChannel.notifier).state = null;
+    context.push(
+      AppRoute.chat,
+      extra: UserData(
+        id: user.id!,
+        username: user.username!,
+        email: user.email!,
+        isMain: user.isMain!,
+        profilePic: user.profilePic,
+        colorCode: user.colorCode,
+        status: user.status!,
+        bio: user.bio,
+        createdAt: user.createdAt!,
+        updatedAt: user.updatedAt!,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    listner();
     final selectedIndex = ref.watch(sidebarIndex);
-
     return Container(
       width: 50.h,
       // width: 100.w,
       height: double.infinity,
       color: DiscordTheme.black,
-      child: StreamBuilder<List<ChannelData?>>(
-        stream: Services.channel.getAllChannels().watch(),
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return Center(
-              child: Text(
-                snapshot.error.toString(),
-                style: TextStyle(color: Colors.white, fontSize: 12.sp),
-              ),
-            );
-          }
-          if (!snapshot.hasData) {
-            return Center(
-              child: CircularProgressIndicator(color: DiscordTheme.brand),
-            );
-          }
-          final data = snapshot.data!;
-          return ReorderableListView.builder(
-            itemCount: data.length + 2,
-            onReorder: (oldIndex, newIndex) {
-              if (oldIndex == 0 || oldIndex == data.length + 1) return;
-              if (newIndex == 0 || newIndex == data.length + 2) return;
+      child: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 4.w),
+              child: buildSidebarIcon(
+                icon: Amicons.iconly_chat_fill,
+                color: DiscordTheme.brand,
+                isActive: selectedIndex == 0,
 
-              if (newIndex > oldIndex) newIndex -= 1;
-              final movedItem = data.removeAt(oldIndex - 1);
-              data.insert(newIndex - 1, movedItem);
-              Services.channel.updateChannelPosition(data);
-            },
-            proxyDecorator:
-                (Widget child, int index, Animation<double> animation) {
-                  return Material(
-                    elevation: 6,
-                    color: Colors.transparent,
-                    child: AnimatedBuilder(
-                      animation: animation,
-                      builder: (context, child) {
-                        return Container(
-                          decoration: BoxDecoration(
-                            color: Colors.transparent,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: child,
-                        );
+                onTap: () {
+                  ref.read(sidebarIndex.notifier).state = 0;
+                  ref.read(activeChannel.notifier).state = null;
+                },
+              ),
+            ),
+          ),
+          StreamBuilder<List<GetMessageUnreadTotalResult?>>(
+            stream: unreadTotal.stream,
+            builder: (context, snapshot) {
+              final users = snapshot.data ?? [];
+              return SliverList(
+                delegate: SliverChildBuilderDelegate(childCount: users.length, (
+                  context,
+                  index,
+                ) {
+                  final user = users[index];
+                  if (user == null) return SizedBox.shrink();
+                  return Padding(
+                    padding: EdgeInsets.symmetric(
+                      vertical: 4.h,
+                      horizontal: 4.w,
+                    ),
+                    child: GestureDetector(
+                      onTap: () {
+                        moveToChat(context, ref, user);
                       },
-                      child: child,
+                      child: avtar(user),
+                    ),
+                  );
+                }),
+              );
+            },
+          ),
+          SliverToBoxAdapter(
+            child: Divider(
+              color: DiscordTheme.backgroundDarker,
+              thickness: 2.h,
+              height: 10.h,
+            ),
+          ),
+          StreamBuilder<List<ChannelData?>>(
+            stream: channelData.stream,
+            builder: (context, snapshot) {
+              if (snapshot.data == null) {
+                return SliverToBoxAdapter(
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              }
+              final data = snapshot.data!;
+              return SliverReorderableList(
+                itemCount: data.length,
+                onReorder: (oldIndex, newIndex) {
+                  final movedItem = data.removeAt(oldIndex);
+                  data.insert(newIndex, movedItem);
+                  Services.channel.updateChannelPosition(data);
+                },
+                proxyDecorator:
+                    (Widget child, int index, Animation<double> animation) {
+                      return Material(
+                        elevation: 6,
+                        color: Colors.transparent,
+                        child: AnimatedBuilder(
+                          animation: animation,
+                          builder: (context, child) {
+                            return Container(
+                              decoration: BoxDecoration(
+                                color: Colors.transparent,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: child,
+                            );
+                          },
+                          child: child,
+                        ),
+                      );
+                    },
+                itemBuilder: (context, index) {
+                  final itemIndex = index;
+                  final channelData = data[itemIndex];
+                  if (channelData == null) {
+                    return Container(
+                      key: ValueKey('default-$itemIndex'),
+                      child: const SizedBox.shrink(),
+                    );
+                  }
+                  return Padding(
+                    key: ValueKey(channelData.id),
+                    padding: EdgeInsets.symmetric(
+                      vertical: 4.h,
+                      horizontal: 4.w,
+                    ),
+                    child: GestureDetector(
+                      onTap: () {
+                        ref.read(sidebarIndex.notifier).state = index + 1;
+                        ref.read(activeChannel.notifier).state = channelData;
+                      },
+                      child: SidebarItem(
+                        index: index,
+                        channel: channelData,
+                        isActive: (selectedIndex - 1) == index,
+                      ),
                     ),
                   );
                 },
-            itemBuilder: (context, index) {
-              if (index == 0) {
-                return Padding(
-                  key: ValueKey('##default-0'),
-                  padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 4.w),
-                  child: buildSidebarIcon(
-                    icon: Amicons.iconly_chat_fill,
-                    color: DiscordTheme.brand,
-                    isActive: selectedIndex == 0,
-                    below: Divider(
-                      color: DiscordTheme.backgroundDarker,
-                      thickness: 2.h,
-                      height: 10.h,
-                    ),
-                    onTap: () {
-                      ref.read(sidebarIndex.notifier).state = 0;
-                      ref.read(activeChannel.notifier).state = null;
-                    },
-                  ),
-                );
-              } else if (index == data.length + 1) {
-                return Padding(
-                  key: ValueKey('default-${data.length + 1}'),
-                  padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 4.w),
-                  child: GestureDetector(
-                    onTap: () {
-                      context.push(AppRoute.createServer);
-                    },
-                    child: Container(
-                      height: 42.h,
-                      width: 40.h,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(100.r),
-                        color: DiscordTheme.backgroundDark,
-                      ),
-                      child: Icon(
-                        Icons.add,
-                        color: DiscordTheme.green,
-                        size: 28.sp,
-                      ),
-                    ),
-                  ),
-                );
-              } else {
-                final itemIndex = index - 1;
-                final channelData = data[itemIndex];
-                if (channelData == null) {
-                  return const SizedBox.shrink();
-                }
-                return Padding(
-                  key: ValueKey('default-$itemIndex'),
-                  padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 4.w),
-                  child: GestureDetector(
-                    onTap: () {
-                      ref.read(sidebarIndex.notifier).state = itemIndex + 1;
-                      ref.read(activeChannel.notifier).state = channelData;
-                      debugPrint("index ${channelData.uniqueId}");
-                    },
-                    child: SidebarItem(
-                      index: itemIndex,
-                      channel: channelData,
-                      isActive: (selectedIndex - 1) == itemIndex,
-                    ),
-                  ),
-                );
-              }
+              );
             },
-          );
-        },
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 4.w),
+              child: GestureDetector(
+                onTap: () {
+                  context.push(AppRoute.createServer);
+                },
+                child: Container(
+                  height: 42.h,
+                  width: 40.h,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(100.r),
+                    color: DiscordTheme.backgroundDark,
+                  ),
+                  child: Icon(
+                    Icons.add,
+                    color: DiscordTheme.green,
+                    size: 28.sp,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
 
   Widget avtar(GetMessageUnreadTotalResult user) {
     return AdvancedAvatar(
-      statusSize: 12.sp,
+      statusSize: 0.sp,
       statusColor: getStatusColorCode(user.status),
       image: user.profilePic != null && user.profilePic!.isNotEmpty
           ? NetworkImage(user.profilePic!)
           : null,
+      size: 43.r,
       child: Container(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: hexToColor(user.colorCode),
         ),
-        padding: EdgeInsets.all(10.w),
+        padding: EdgeInsets.all(9.w),
         child: CircleAvatar(
-          radius: 15.r,
+          radius: 15.w,
           backgroundColor: Colors.transparent,
           child: Image.asset(AppIcons.img_log_dark),
         ),
@@ -211,10 +268,16 @@ class Sidebar extends ConsumerWidget {
       children: [
         Align(
           alignment: Alignment.bottomRight,
-          child: Container(
-              width: 16.0,
-              height: 16.0,
-              color: DiscordTheme.red,
+          child: Transform.translate(
+            offset: Offset(3.w, 3.h),
+            child: Container(
+              width: 20.w,
+              height: 20.h,
+              decoration: BoxDecoration(
+                color: DiscordTheme.red,
+                shape: BoxShape.circle,
+                border: Border.all(color: DiscordTheme.black, width: 2.w),
+              ),
               child: Center(
                 child: Text(
                   user.total.toString(),
@@ -224,8 +287,8 @@ class Sidebar extends ConsumerWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-              )),
-
+              ),
+            ),
           ),
         ),
       ],

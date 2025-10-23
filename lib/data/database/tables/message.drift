@@ -1,27 +1,28 @@
 import 'user.drift';
 
 CREATE TABLE message (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    id VARCHAR(100) UNIQUE PRIMARY KEY ,
+    reciver_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
     sender_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
     reply_to_message_id INTEGER REFERENCES message ON DELETE SET NULL,
     content TEXT NOT NULL,
     isRead BOOLEAN DEFAULT FALSE NOT NULL,
+    isDelivered BOOLEAN DEFAULT FALSE NOT NULL,
     created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL
 );
 
 
 createMessage:
-  INSERT INTO message (user_id, sender_id, reply_to_message_id, content, isRead)
-  VALUES (:user_id, :sender_id, :reply_to_message_id, :content, :isRead);
+  INSERT OR REPLACE INTO message (id,reciver_id, sender_id, reply_to_message_id, content, isRead, isDelivered)
+  VALUES (:id,:reciver_id, :sender_id, :reply_to_message_id, :content, :isRead, :isDelivered);
 
 getMessagesAll: WITH max_messages AS (
             SELECT
-                MIN(sender_id, user_id) AS user_a,
-                MAX(sender_id, user_id) AS user_b,
+                MIN(sender_id, reciver_id) AS user_a,
+                MAX(sender_id, reciver_id) AS user_b,
                 MAX(id) AS max_id
             FROM message
-            GROUP BY MIN(sender_id, user_id), MAX(sender_id, user_id)
+            GROUP BY MIN(sender_id, reciver_id), MAX(sender_id, reciver_id)
         )
         SELECT m.* FROM message m
         JOIN max_messages t ON m.id = t.max_id
@@ -29,30 +30,45 @@ getMessagesAll: WITH max_messages AS (
 
 getMessageByUserId:
         SELECT * FROM message
-        WHERE (sender_id = :user_id AND user_id = (SELECT id FROM user WHERE is_main = TRUE limit 1))
-           OR (user_id = :user_id AND sender_id = (SELECT id FROM user WHERE is_main = TRUE limit 1))
-        ORDER BY created_at ;
+        WHERE (sender_id = :user_id AND reciver_id = (SELECT id FROM user WHERE is_main = TRUE limit 1))
+           OR (reciver_id = :user_id AND sender_id = (SELECT id FROM user WHERE is_main = TRUE limit 1))
+        ORDER BY created_at;
 
-getMessageUnreadTotal:
-        select u.*,m.isRead,COUNT(isRead) as total from message m
-                  left join user u on m.sender_id = u.id
-            where u.is_main == FALSE
-        GROUP BY u.id ;
-
-updateMessageReadStatus:
-    UPDATE message SET isRead = :isRead WHERE id = :id;
+getMessageUnreadTotal: SELECT
+                        u.*,
+                        m.isRead,
+                        COUNT(m.isRead) AS total,
+                        MAX(m.created_at) AS last_message_time
+                    FROM message m
+                    LEFT JOIN user u ON m.sender_id = u.id
+                    WHERE u.is_main = FALSE
+                    AND m.isRead = FALSE
+                    GROUP BY u.id
+                    ORDER BY last_message_time DESC;
 
 deleteMessageById:
     DELETE FROM message WHERE id = :id;
 
+deleteMessageAll:
+    DELETE FROM message;
+
 updateMessageReadById:
-    UPDATE message SET isRead = TRUE WHERE id = :id;
-    -- yield* db!
-    --     .createQuery(
-    --       tablename,
-    --       where:
-    --           '(user_id = ? AND sender_id = ?) OR (user_id = ? AND sender_id = ?)',
-    --       whereArgs: [1, id, id, 1],
-    --       orderBy: 'created_at ASC',
-    --     )
-    --     .mapToList((x) => x);
+    UPDATE message SET isRead = :isRead WHERE sender_id = :sender_id;
+
+getMessageIsReadByIdCount:
+    SELECT COUNT(*) FROM message WHERE isRead = FALSE AND sender_id = :sender_id;
+
+getMainUserMessages:
+    SELECT * FROM message
+    WHERE reciver_id = (SELECT id FROM user WHERE is_main = TRUE limit 1)
+       OR sender_id = (SELECT id FROM user WHERE is_main = TRUE limit 1)
+    ORDER BY created_at DESC;
+
+updateMesageDeliveryById:
+    UPDATE message SET isDelivered = :isDelivered WHERE id = :id;
+
+getMessageMainUndeliverd:
+    SELECT * FROM message
+    WHERE sender_id = (SELECT id FROM user WHERE is_main = TRUE limit 1)
+       AND isDelivered = FALSE
+    ORDER BY created_at ASC;

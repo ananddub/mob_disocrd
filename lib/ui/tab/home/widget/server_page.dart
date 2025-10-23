@@ -11,6 +11,8 @@ import 'package:mob_disocrd/ui/tab/home/widget/sidebar.dart';
 import 'messages_header.dart';
 
 class ServerPage extends ConsumerWidget {
+  const ServerPage({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final channel = ref.read(activeChannel);
@@ -92,6 +94,8 @@ class ServerPage extends ConsumerWidget {
 }
 
 class MessagesActions extends StatelessWidget {
+  const MessagesActions({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Row(
