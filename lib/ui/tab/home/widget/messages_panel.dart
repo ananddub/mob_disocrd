@@ -7,6 +7,8 @@ import 'package:mob_disocrd/ui/tab/home/widget/sidebar.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/user_page.dart';
 
 class MessagePannel extends ConsumerStatefulWidget {
+  const MessagePannel({super.key});
+
   @override
   ConsumerState<MessagePannel> createState() => _MessagePannelState();
 }

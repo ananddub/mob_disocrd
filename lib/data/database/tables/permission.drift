@@ -6,11 +6,10 @@ CREATE TABLE permission (
     updated_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL
 );
 
-createPermission: INSERT INTO permission (name, description) VALUES (:name, :description);
+createPermission: INSERT OR REPLACE INTO permission (name, description) VALUES (:name, :description);
 getAllPermissions: SELECT * FROM permission;
 getPermissionById: SELECT * FROM permission WHERE id = :id;
 updatePermission: UPDATE permission SET name = :name, description = :description, updated_at = strftime('%s', 'now') WHERE id = :id;
 deletePermission: DELETE FROM permission WHERE id = :id;
-
 getAllPermissions: SELECT * FROM permission;
 getPermissionById: SELECT * FROM permission WHERE id = :id;

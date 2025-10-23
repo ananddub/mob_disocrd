@@ -1,13 +1,12 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mob_disocrd/core/app_fonts.dart';
-import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 
 class RegisterScreen extends ConsumerWidget {
+  const RegisterScreen({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final heeight = 60.h;

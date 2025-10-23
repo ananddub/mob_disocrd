@@ -10,7 +10,7 @@ created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
 updated_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL
 );
 
-createChannel: INSERT INTO channel (unique_id, name, pic) VALUES (:unique_id, :name, :pic);
+createChannel: INSERT OR REPLACE INTO channel (unique_id, name, pic) VALUES (:unique_id, :name, :pic);
 updateChannel: UPDATE channel SET name = :name, pic = :pic, position = :position, description = :description, group_id = :group_id, updated_at = strftime('%s', 'now') WHERE unique_id = :unique_id;
 deleteChannelByUniqueid: DELETE FROM channel WHERE unique_id = :unique_id;
 deleteChannelById: DELETE FROM channel WHERE id = :unique_id;

@@ -1,4 +1,3 @@
-import 'dart:developer';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mob_disocrd/core/app_route.dart';
-import 'package:mob_disocrd/data/service/service.dart';
+import 'package:mob_disocrd/data/repo/service.dart';
 import 'package:uuid/uuid.dart';
 
 class FinalizeServerScreen extends ConsumerWidget {
@@ -15,12 +14,12 @@ class FinalizeServerScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final TextEditingController serverNameController = TextEditingController();
-    final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+    final GlobalKey<FormState> formKey = GlobalKey<FormState>();
     final ValueNotifier<bool> isLoading = ValueNotifier(false);
     final ValueNotifier<bool> isButtonEnabled = ValueNotifier(false);
 
     void onCreateServer(BuildContext context) async {
-      if (!_formKey.currentState!.validate()) {
+      if (!formKey.currentState!.validate()) {
         return;
       }
       isLoading.value = true;
@@ -58,7 +57,7 @@ class FinalizeServerScreen extends ConsumerWidget {
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Form(
-          key: _formKey,
+          key: formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [

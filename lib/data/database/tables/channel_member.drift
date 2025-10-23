@@ -10,7 +10,7 @@ CREATE TABLE channel_member (
 );
 
 createChannelMember:
-  INSERT INTO channel_member (channel_id, user_id, role, joined_at)
+  INSERT OR REPLACE INTO channel_member (channel_id, user_id, role, joined_at)
   VALUES (:channel_id, :user_id, :role, :joined_at);
 
 getChannelMembersAll:

@@ -17,8 +17,8 @@ CREATE TABLE user (
 getAllUsers: SELECT * FROM user;
 getUserById: SELECT * FROM user WHERE id = :id;
 getMainUser: SELECT * FROM user WHERE is_main = true;
-createUser: INSERT INTO user (username, email, full_name, profile_pic, is_main, status, bio, color_code, background_color, background_pic)
-    VALUES (:username, :email, :full_name, :profile_pic, :is_main, :status, :bio, :color_code, :background_color, :background_pic);
+createUser: INSERT OR REPLACE INTO user (id,username, email, full_name, profile_pic, is_main, status, bio, color_code, background_color, background_pic)
+    VALUES (:id,:username, :email, :full_name, :profile_pic, :is_main, :status, :bio, :color_code, :background_color, :background_pic);
 updateUser: UPDATE user SET username = :username, email = :email, full_name = :full_name, profile_pic = :profile_pic,
     status = :status, bio = :bio, color_code = :color_code, background_color = :background_color, background_pic = :background_pic,
     updated_at = strftime('%s', 'now') WHERE id = :id;
@@ -31,3 +31,6 @@ updateUserPicById:
     UPDATE user SET profile_pic = :profile_pic, updated_at = strftime('%s', 'now') WHERE id = :id;
 updateUserBackgroundById:
     UPDATE user SET background_pic = :background_pic, updated_at = strftime('%s', 'now') WHERE id = :id;
+
+deletUserAllExceptMain:
+    DELETE FROM user WHERE is_main = FALSE;

@@ -4093,6 +4093,407 @@ class VoiceChatCompanion extends UpdateCompanion<VoiceChatData> {
   }
 }
 
+class TextChannel extends Table with TableInfo<TextChannel, TextChannelData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  TextChannel(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'PRIMARY KEY AUTOINCREMENT',
+  );
+  static const VerificationMeta _groupIdMeta = const VerificationMeta(
+    'groupId',
+  );
+  late final GeneratedColumn<int> groupId = GeneratedColumn<int>(
+    'group_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'REFERENCES text_group(id)ON DELETE CASCADE',
+  );
+  static const VerificationMeta _topicMeta = const VerificationMeta('topic');
+  late final GeneratedColumn<String> topic = GeneratedColumn<String>(
+    'topic',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
+  static const VerificationMeta _isArchivedMeta = const VerificationMeta(
+    'isArchived',
+  );
+  late final GeneratedColumn<bool> isArchived = GeneratedColumn<bool>(
+    'isArchived',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'DEFAULT FALSE NOT NULL',
+    defaultValue: const CustomExpression('FALSE'),
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  late final GeneratedColumn<double> archivedAt = GeneratedColumn<double>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
+    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    groupId,
+    topic,
+    isArchived,
+    archivedAt,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'text_channel';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TextChannelData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('group_id')) {
+      context.handle(
+        _groupIdMeta,
+        groupId.isAcceptableOrUnknown(data['group_id']!, _groupIdMeta),
+      );
+    }
+    if (data.containsKey('topic')) {
+      context.handle(
+        _topicMeta,
+        topic.isAcceptableOrUnknown(data['topic']!, _topicMeta),
+      );
+    }
+    if (data.containsKey('isArchived')) {
+      context.handle(
+        _isArchivedMeta,
+        isArchived.isAcceptableOrUnknown(data['isArchived']!, _isArchivedMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TextChannelData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TextChannelData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      groupId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}group_id'],
+      ),
+      topic: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}topic'],
+      ),
+      isArchived: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}isArchived'],
+      )!,
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}archived_at'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  TextChannel createAlias(String alias) {
+    return TextChannel(attachedDatabase, alias);
+  }
+
+  @override
+  bool get dontWriteConstraints => true;
+}
+
+class TextChannelData extends DataClass implements Insertable<TextChannelData> {
+  final int id;
+  final int? groupId;
+  final String? topic;
+  final bool isArchived;
+  final double? archivedAt;
+  final int createdAt;
+  const TextChannelData({
+    required this.id,
+    this.groupId,
+    this.topic,
+    required this.isArchived,
+    this.archivedAt,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || groupId != null) {
+      map['group_id'] = Variable<int>(groupId);
+    }
+    if (!nullToAbsent || topic != null) {
+      map['topic'] = Variable<String>(topic);
+    }
+    map['isArchived'] = Variable<bool>(isArchived);
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<double>(archivedAt);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  TextChannelCompanion toCompanion(bool nullToAbsent) {
+    return TextChannelCompanion(
+      id: Value(id),
+      groupId: groupId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(groupId),
+      topic: topic == null && nullToAbsent
+          ? const Value.absent()
+          : Value(topic),
+      isArchived: Value(isArchived),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory TextChannelData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TextChannelData(
+      id: serializer.fromJson<int>(json['id']),
+      groupId: serializer.fromJson<int?>(json['group_id']),
+      topic: serializer.fromJson<String?>(json['topic']),
+      isArchived: serializer.fromJson<bool>(json['isArchived']),
+      archivedAt: serializer.fromJson<double?>(json['archived_at']),
+      createdAt: serializer.fromJson<int>(json['created_at']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'group_id': serializer.toJson<int?>(groupId),
+      'topic': serializer.toJson<String?>(topic),
+      'isArchived': serializer.toJson<bool>(isArchived),
+      'archived_at': serializer.toJson<double?>(archivedAt),
+      'created_at': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  TextChannelData copyWith({
+    int? id,
+    Value<int?> groupId = const Value.absent(),
+    Value<String?> topic = const Value.absent(),
+    bool? isArchived,
+    Value<double?> archivedAt = const Value.absent(),
+    int? createdAt,
+  }) => TextChannelData(
+    id: id ?? this.id,
+    groupId: groupId.present ? groupId.value : this.groupId,
+    topic: topic.present ? topic.value : this.topic,
+    isArchived: isArchived ?? this.isArchived,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  TextChannelData copyWithCompanion(TextChannelCompanion data) {
+    return TextChannelData(
+      id: data.id.present ? data.id.value : this.id,
+      groupId: data.groupId.present ? data.groupId.value : this.groupId,
+      topic: data.topic.present ? data.topic.value : this.topic,
+      isArchived: data.isArchived.present
+          ? data.isArchived.value
+          : this.isArchived,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TextChannelData(')
+          ..write('id: $id, ')
+          ..write('groupId: $groupId, ')
+          ..write('topic: $topic, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('archivedAt: $archivedAt, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, groupId, topic, isArchived, archivedAt, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TextChannelData &&
+          other.id == this.id &&
+          other.groupId == this.groupId &&
+          other.topic == this.topic &&
+          other.isArchived == this.isArchived &&
+          other.archivedAt == this.archivedAt &&
+          other.createdAt == this.createdAt);
+}
+
+class TextChannelCompanion extends UpdateCompanion<TextChannelData> {
+  final Value<int> id;
+  final Value<int?> groupId;
+  final Value<String?> topic;
+  final Value<bool> isArchived;
+  final Value<double?> archivedAt;
+  final Value<int> createdAt;
+  const TextChannelCompanion({
+    this.id = const Value.absent(),
+    this.groupId = const Value.absent(),
+    this.topic = const Value.absent(),
+    this.isArchived = const Value.absent(),
+    this.archivedAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  TextChannelCompanion.insert({
+    this.id = const Value.absent(),
+    this.groupId = const Value.absent(),
+    this.topic = const Value.absent(),
+    this.isArchived = const Value.absent(),
+    this.archivedAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  static Insertable<TextChannelData> custom({
+    Expression<int>? id,
+    Expression<int>? groupId,
+    Expression<String>? topic,
+    Expression<bool>? isArchived,
+    Expression<double>? archivedAt,
+    Expression<int>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (groupId != null) 'group_id': groupId,
+      if (topic != null) 'topic': topic,
+      if (isArchived != null) 'isArchived': isArchived,
+      if (archivedAt != null) 'archived_at': archivedAt,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  TextChannelCompanion copyWith({
+    Value<int>? id,
+    Value<int?>? groupId,
+    Value<String?>? topic,
+    Value<bool>? isArchived,
+    Value<double?>? archivedAt,
+    Value<int>? createdAt,
+  }) {
+    return TextChannelCompanion(
+      id: id ?? this.id,
+      groupId: groupId ?? this.groupId,
+      topic: topic ?? this.topic,
+      isArchived: isArchived ?? this.isArchived,
+      archivedAt: archivedAt ?? this.archivedAt,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (groupId.present) {
+      map['group_id'] = Variable<int>(groupId.value);
+    }
+    if (topic.present) {
+      map['topic'] = Variable<String>(topic.value);
+    }
+    if (isArchived.present) {
+      map['isArchived'] = Variable<bool>(isArchived.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<double>(archivedAt.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TextChannelCompanion(')
+          ..write('id: $id, ')
+          ..write('groupId: $groupId, ')
+          ..write('topic: $topic, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('archivedAt: $archivedAt, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class TextMessage extends Table with TableInfo<TextMessage, TextMessageData> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -4599,422 +5000,11 @@ class TextMessageCompanion extends UpdateCompanion<TextMessageData> {
   }
 }
 
-class TextChannel extends Table with TableInfo<TextChannel, TextChannelData> {
-  @override
-  final GeneratedDatabase attachedDatabase;
-  final String? _alias;
-  TextChannel(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _idMeta = const VerificationMeta('id');
-  late final GeneratedColumn<int> id = GeneratedColumn<int>(
-    'id',
-    aliasedName,
-    false,
-    hasAutoIncrement: true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    $customConstraints: 'PRIMARY KEY AUTOINCREMENT',
-  );
-  static const VerificationMeta _groupIdMeta = const VerificationMeta(
-    'groupId',
-  );
-  late final GeneratedColumn<int> groupId = GeneratedColumn<int>(
-    'group_id',
-    aliasedName,
-    true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    $customConstraints: 'REFERENCES text_group(id)ON DELETE CASCADE',
-  );
-  static const VerificationMeta _topicMeta = const VerificationMeta('topic');
-  late final GeneratedColumn<String> topic = GeneratedColumn<String>(
-    'topic',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-    $customConstraints: '',
-  );
-  static const VerificationMeta _isArchivedMeta = const VerificationMeta(
-    'isArchived',
-  );
-  late final GeneratedColumn<bool> isArchived = GeneratedColumn<bool>(
-    'isArchived',
-    aliasedName,
-    false,
-    type: DriftSqlType.bool,
-    requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT FALSE NOT NULL',
-    defaultValue: const CustomExpression('FALSE'),
-  );
-  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
-    'archivedAt',
-  );
-  late final GeneratedColumn<double> archivedAt = GeneratedColumn<double>(
-    'archived_at',
-    aliasedName,
-    true,
-    type: DriftSqlType.double,
-    requiredDuringInsert: false,
-    $customConstraints: '',
-  );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta(
-    'createdAt',
-  );
-  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
-    'created_at',
-    aliasedName,
-    false,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    $customConstraints: 'DEFAULT (strftime(\'%s\', \'now\')) NOT NULL',
-    defaultValue: const CustomExpression('strftime(\'%s\', \'now\')'),
-  );
-  @override
-  List<GeneratedColumn> get $columns => [
-    id,
-    groupId,
-    topic,
-    isArchived,
-    archivedAt,
-    createdAt,
-  ];
-  @override
-  String get aliasedName => _alias ?? actualTableName;
-  @override
-  String get actualTableName => $name;
-  static const String $name = 'text_channel';
-  @override
-  VerificationContext validateIntegrity(
-    Insertable<TextChannelData> instance, {
-    bool isInserting = false,
-  }) {
-    final context = VerificationContext();
-    final data = instance.toColumns(true);
-    if (data.containsKey('id')) {
-      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
-    }
-    if (data.containsKey('group_id')) {
-      context.handle(
-        _groupIdMeta,
-        groupId.isAcceptableOrUnknown(data['group_id']!, _groupIdMeta),
-      );
-    }
-    if (data.containsKey('topic')) {
-      context.handle(
-        _topicMeta,
-        topic.isAcceptableOrUnknown(data['topic']!, _topicMeta),
-      );
-    }
-    if (data.containsKey('isArchived')) {
-      context.handle(
-        _isArchivedMeta,
-        isArchived.isAcceptableOrUnknown(data['isArchived']!, _isArchivedMeta),
-      );
-    }
-    if (data.containsKey('archived_at')) {
-      context.handle(
-        _archivedAtMeta,
-        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
-      );
-    }
-    if (data.containsKey('created_at')) {
-      context.handle(
-        _createdAtMeta,
-        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
-      );
-    }
-    return context;
-  }
-
-  @override
-  Set<GeneratedColumn> get $primaryKey => {id};
-  @override
-  TextChannelData map(Map<String, dynamic> data, {String? tablePrefix}) {
-    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return TextChannelData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      groupId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}group_id'],
-      ),
-      topic: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}topic'],
-      ),
-      isArchived: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}isArchived'],
-      )!,
-      archivedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
-        data['${effectivePrefix}archived_at'],
-      ),
-      createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}created_at'],
-      )!,
-    );
-  }
-
-  @override
-  TextChannel createAlias(String alias) {
-    return TextChannel(attachedDatabase, alias);
-  }
-
-  @override
-  bool get dontWriteConstraints => true;
-}
-
-class TextChannelData extends DataClass implements Insertable<TextChannelData> {
-  final int id;
-  final int? groupId;
-  final String? topic;
-  final bool isArchived;
-  final double? archivedAt;
-  final int createdAt;
-  const TextChannelData({
-    required this.id,
-    this.groupId,
-    this.topic,
-    required this.isArchived,
-    this.archivedAt,
-    required this.createdAt,
-  });
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    map['id'] = Variable<int>(id);
-    if (!nullToAbsent || groupId != null) {
-      map['group_id'] = Variable<int>(groupId);
-    }
-    if (!nullToAbsent || topic != null) {
-      map['topic'] = Variable<String>(topic);
-    }
-    map['isArchived'] = Variable<bool>(isArchived);
-    if (!nullToAbsent || archivedAt != null) {
-      map['archived_at'] = Variable<double>(archivedAt);
-    }
-    map['created_at'] = Variable<int>(createdAt);
-    return map;
-  }
-
-  TextChannelCompanion toCompanion(bool nullToAbsent) {
-    return TextChannelCompanion(
-      id: Value(id),
-      groupId: groupId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(groupId),
-      topic: topic == null && nullToAbsent
-          ? const Value.absent()
-          : Value(topic),
-      isArchived: Value(isArchived),
-      archivedAt: archivedAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(archivedAt),
-      createdAt: Value(createdAt),
-    );
-  }
-
-  factory TextChannelData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return TextChannelData(
-      id: serializer.fromJson<int>(json['id']),
-      groupId: serializer.fromJson<int?>(json['group_id']),
-      topic: serializer.fromJson<String?>(json['topic']),
-      isArchived: serializer.fromJson<bool>(json['isArchived']),
-      archivedAt: serializer.fromJson<double?>(json['archived_at']),
-      createdAt: serializer.fromJson<int>(json['created_at']),
-    );
-  }
-  @override
-  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'id': serializer.toJson<int>(id),
-      'group_id': serializer.toJson<int?>(groupId),
-      'topic': serializer.toJson<String?>(topic),
-      'isArchived': serializer.toJson<bool>(isArchived),
-      'archived_at': serializer.toJson<double?>(archivedAt),
-      'created_at': serializer.toJson<int>(createdAt),
-    };
-  }
-
-  TextChannelData copyWith({
-    int? id,
-    Value<int?> groupId = const Value.absent(),
-    Value<String?> topic = const Value.absent(),
-    bool? isArchived,
-    Value<double?> archivedAt = const Value.absent(),
-    int? createdAt,
-  }) => TextChannelData(
-    id: id ?? this.id,
-    groupId: groupId.present ? groupId.value : this.groupId,
-    topic: topic.present ? topic.value : this.topic,
-    isArchived: isArchived ?? this.isArchived,
-    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
-    createdAt: createdAt ?? this.createdAt,
-  );
-  TextChannelData copyWithCompanion(TextChannelCompanion data) {
-    return TextChannelData(
-      id: data.id.present ? data.id.value : this.id,
-      groupId: data.groupId.present ? data.groupId.value : this.groupId,
-      topic: data.topic.present ? data.topic.value : this.topic,
-      isArchived: data.isArchived.present
-          ? data.isArchived.value
-          : this.isArchived,
-      archivedAt: data.archivedAt.present
-          ? data.archivedAt.value
-          : this.archivedAt,
-      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
-    );
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('TextChannelData(')
-          ..write('id: $id, ')
-          ..write('groupId: $groupId, ')
-          ..write('topic: $topic, ')
-          ..write('isArchived: $isArchived, ')
-          ..write('archivedAt: $archivedAt, ')
-          ..write('createdAt: $createdAt')
-          ..write(')'))
-        .toString();
-  }
-
-  @override
-  int get hashCode =>
-      Object.hash(id, groupId, topic, isArchived, archivedAt, createdAt);
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is TextChannelData &&
-          other.id == this.id &&
-          other.groupId == this.groupId &&
-          other.topic == this.topic &&
-          other.isArchived == this.isArchived &&
-          other.archivedAt == this.archivedAt &&
-          other.createdAt == this.createdAt);
-}
-
-class TextChannelCompanion extends UpdateCompanion<TextChannelData> {
-  final Value<int> id;
-  final Value<int?> groupId;
-  final Value<String?> topic;
-  final Value<bool> isArchived;
-  final Value<double?> archivedAt;
-  final Value<int> createdAt;
-  const TextChannelCompanion({
-    this.id = const Value.absent(),
-    this.groupId = const Value.absent(),
-    this.topic = const Value.absent(),
-    this.isArchived = const Value.absent(),
-    this.archivedAt = const Value.absent(),
-    this.createdAt = const Value.absent(),
-  });
-  TextChannelCompanion.insert({
-    this.id = const Value.absent(),
-    this.groupId = const Value.absent(),
-    this.topic = const Value.absent(),
-    this.isArchived = const Value.absent(),
-    this.archivedAt = const Value.absent(),
-    this.createdAt = const Value.absent(),
-  });
-  static Insertable<TextChannelData> custom({
-    Expression<int>? id,
-    Expression<int>? groupId,
-    Expression<String>? topic,
-    Expression<bool>? isArchived,
-    Expression<double>? archivedAt,
-    Expression<int>? createdAt,
-  }) {
-    return RawValuesInsertable({
-      if (id != null) 'id': id,
-      if (groupId != null) 'group_id': groupId,
-      if (topic != null) 'topic': topic,
-      if (isArchived != null) 'isArchived': isArchived,
-      if (archivedAt != null) 'archived_at': archivedAt,
-      if (createdAt != null) 'created_at': createdAt,
-    });
-  }
-
-  TextChannelCompanion copyWith({
-    Value<int>? id,
-    Value<int?>? groupId,
-    Value<String?>? topic,
-    Value<bool>? isArchived,
-    Value<double?>? archivedAt,
-    Value<int>? createdAt,
-  }) {
-    return TextChannelCompanion(
-      id: id ?? this.id,
-      groupId: groupId ?? this.groupId,
-      topic: topic ?? this.topic,
-      isArchived: isArchived ?? this.isArchived,
-      archivedAt: archivedAt ?? this.archivedAt,
-      createdAt: createdAt ?? this.createdAt,
-    );
-  }
-
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    if (id.present) {
-      map['id'] = Variable<int>(id.value);
-    }
-    if (groupId.present) {
-      map['group_id'] = Variable<int>(groupId.value);
-    }
-    if (topic.present) {
-      map['topic'] = Variable<String>(topic.value);
-    }
-    if (isArchived.present) {
-      map['isArchived'] = Variable<bool>(isArchived.value);
-    }
-    if (archivedAt.present) {
-      map['archived_at'] = Variable<double>(archivedAt.value);
-    }
-    if (createdAt.present) {
-      map['created_at'] = Variable<int>(createdAt.value);
-    }
-    return map;
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('TextChannelCompanion(')
-          ..write('id: $id, ')
-          ..write('groupId: $groupId, ')
-          ..write('topic: $topic, ')
-          ..write('isArchived: $isArchived, ')
-          ..write('archivedAt: $archivedAt, ')
-          ..write('createdAt: $createdAt')
-          ..write(')'))
-        .toString();
-  }
-}
-
 class Freind extends Table with TableInfo<Freind, FreindData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   Freind(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _idMeta = const VerificationMeta('id');
-  late final GeneratedColumn<int> id = GeneratedColumn<int>(
-    'id',
-    aliasedName,
-    false,
-    hasAutoIncrement: true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    $customConstraints: 'PRIMARY KEY AUTOINCREMENT',
-  );
   static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
   late final GeneratedColumn<int> userId = GeneratedColumn<int>(
     'user_id',
@@ -5033,7 +5023,7 @@ class Freind extends Table with TableInfo<Freind, FreindData> {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES user ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL UNIQUE REFERENCES user ON DELETE CASCADE',
   );
   static const VerificationMeta _isAcceptedMeta = const VerificationMeta(
     'isAccepted',
@@ -5130,7 +5120,6 @@ class Freind extends Table with TableInfo<Freind, FreindData> {
   );
   @override
   List<GeneratedColumn> get $columns => [
-    id,
     userId,
     friendId,
     isAccepted,
@@ -5154,9 +5143,6 @@ class Freind extends Table with TableInfo<Freind, FreindData> {
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('id')) {
-      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
-    }
     if (data.containsKey('user_id')) {
       context.handle(
         _userIdMeta,
@@ -5225,7 +5211,7 @@ class Freind extends Table with TableInfo<Freind, FreindData> {
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {id};
+  Set<GeneratedColumn> get $primaryKey => const {};
   @override
   List<Set<GeneratedColumn>> get uniqueKeys => [
     {userId, friendId},
@@ -5234,10 +5220,6 @@ class Freind extends Table with TableInfo<Freind, FreindData> {
   FreindData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return FreindData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
       userId: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}user_id'],
@@ -5293,7 +5275,6 @@ class Freind extends Table with TableInfo<Freind, FreindData> {
 }
 
 class FreindData extends DataClass implements Insertable<FreindData> {
-  final int id;
   final int? userId;
   final int friendId;
   final bool isAccepted;
@@ -5305,7 +5286,6 @@ class FreindData extends DataClass implements Insertable<FreindData> {
   final int createdAt;
   final int updatedAt;
   const FreindData({
-    required this.id,
     this.userId,
     required this.friendId,
     required this.isAccepted,
@@ -5320,7 +5300,6 @@ class FreindData extends DataClass implements Insertable<FreindData> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    map['id'] = Variable<int>(id);
     if (!nullToAbsent || userId != null) {
       map['user_id'] = Variable<int>(userId);
     }
@@ -5338,7 +5317,6 @@ class FreindData extends DataClass implements Insertable<FreindData> {
 
   FreindCompanion toCompanion(bool nullToAbsent) {
     return FreindCompanion(
-      id: Value(id),
       userId: userId == null && nullToAbsent
           ? const Value.absent()
           : Value(userId),
@@ -5360,7 +5338,6 @@ class FreindData extends DataClass implements Insertable<FreindData> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return FreindData(
-      id: serializer.fromJson<int>(json['id']),
       userId: serializer.fromJson<int?>(json['user_id']),
       friendId: serializer.fromJson<int>(json['friend_id']),
       isAccepted: serializer.fromJson<bool>(json['is_accepted']),
@@ -5377,7 +5354,6 @@ class FreindData extends DataClass implements Insertable<FreindData> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
-      'id': serializer.toJson<int>(id),
       'user_id': serializer.toJson<int?>(userId),
       'friend_id': serializer.toJson<int>(friendId),
       'is_accepted': serializer.toJson<bool>(isAccepted),
@@ -5392,7 +5368,6 @@ class FreindData extends DataClass implements Insertable<FreindData> {
   }
 
   FreindData copyWith({
-    int? id,
     Value<int?> userId = const Value.absent(),
     int? friendId,
     bool? isAccepted,
@@ -5404,7 +5379,6 @@ class FreindData extends DataClass implements Insertable<FreindData> {
     int? createdAt,
     int? updatedAt,
   }) => FreindData(
-    id: id ?? this.id,
     userId: userId.present ? userId.value : this.userId,
     friendId: friendId ?? this.friendId,
     isAccepted: isAccepted ?? this.isAccepted,
@@ -5418,7 +5392,6 @@ class FreindData extends DataClass implements Insertable<FreindData> {
   );
   FreindData copyWithCompanion(FreindCompanion data) {
     return FreindData(
-      id: data.id.present ? data.id.value : this.id,
       userId: data.userId.present ? data.userId.value : this.userId,
       friendId: data.friendId.present ? data.friendId.value : this.friendId,
       isAccepted: data.isAccepted.present
@@ -5441,7 +5414,6 @@ class FreindData extends DataClass implements Insertable<FreindData> {
   @override
   String toString() {
     return (StringBuffer('FreindData(')
-          ..write('id: $id, ')
           ..write('userId: $userId, ')
           ..write('friendId: $friendId, ')
           ..write('isAccepted: $isAccepted, ')
@@ -5458,7 +5430,6 @@ class FreindData extends DataClass implements Insertable<FreindData> {
 
   @override
   int get hashCode => Object.hash(
-    id,
     userId,
     friendId,
     isAccepted,
@@ -5474,7 +5445,6 @@ class FreindData extends DataClass implements Insertable<FreindData> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is FreindData &&
-          other.id == this.id &&
           other.userId == this.userId &&
           other.friendId == this.friendId &&
           other.isAccepted == this.isAccepted &&
@@ -5488,7 +5458,6 @@ class FreindData extends DataClass implements Insertable<FreindData> {
 }
 
 class FreindCompanion extends UpdateCompanion<FreindData> {
-  final Value<int> id;
   final Value<int?> userId;
   final Value<int> friendId;
   final Value<bool> isAccepted;
@@ -5499,8 +5468,8 @@ class FreindCompanion extends UpdateCompanion<FreindData> {
   final Value<String> status;
   final Value<int> createdAt;
   final Value<int> updatedAt;
+  final Value<int> rowid;
   const FreindCompanion({
-    this.id = const Value.absent(),
     this.userId = const Value.absent(),
     this.friendId = const Value.absent(),
     this.isAccepted = const Value.absent(),
@@ -5511,9 +5480,9 @@ class FreindCompanion extends UpdateCompanion<FreindData> {
     this.status = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
   });
   FreindCompanion.insert({
-    this.id = const Value.absent(),
     this.userId = const Value.absent(),
     required int friendId,
     this.isAccepted = const Value.absent(),
@@ -5524,10 +5493,10 @@ class FreindCompanion extends UpdateCompanion<FreindData> {
     required String status,
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
   }) : friendId = Value(friendId),
        status = Value(status);
   static Insertable<FreindData> custom({
-    Expression<int>? id,
     Expression<int>? userId,
     Expression<int>? friendId,
     Expression<bool>? isAccepted,
@@ -5538,9 +5507,9 @@ class FreindCompanion extends UpdateCompanion<FreindData> {
     Expression<String>? status,
     Expression<int>? createdAt,
     Expression<int>? updatedAt,
+    Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
-      if (id != null) 'id': id,
       if (userId != null) 'user_id': userId,
       if (friendId != null) 'friend_id': friendId,
       if (isAccepted != null) 'is_accepted': isAccepted,
@@ -5551,11 +5520,11 @@ class FreindCompanion extends UpdateCompanion<FreindData> {
       if (status != null) 'status': status,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
     });
   }
 
   FreindCompanion copyWith({
-    Value<int>? id,
     Value<int?>? userId,
     Value<int>? friendId,
     Value<bool>? isAccepted,
@@ -5566,9 +5535,9 @@ class FreindCompanion extends UpdateCompanion<FreindData> {
     Value<String>? status,
     Value<int>? createdAt,
     Value<int>? updatedAt,
+    Value<int>? rowid,
   }) {
     return FreindCompanion(
-      id: id ?? this.id,
       userId: userId ?? this.userId,
       friendId: friendId ?? this.friendId,
       isAccepted: isAccepted ?? this.isAccepted,
@@ -5579,15 +5548,13 @@ class FreindCompanion extends UpdateCompanion<FreindData> {
       status: status ?? this.status,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
     );
   }
 
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    if (id.present) {
-      map['id'] = Variable<int>(id.value);
-    }
     if (userId.present) {
       map['user_id'] = Variable<int>(userId.value);
     }
@@ -5618,13 +5585,15 @@ class FreindCompanion extends UpdateCompanion<FreindData> {
     if (updatedAt.present) {
       map['updated_at'] = Variable<int>(updatedAt.value);
     }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
     return map;
   }
 
   @override
   String toString() {
     return (StringBuffer('FreindCompanion(')
-          ..write('id: $id, ')
           ..write('userId: $userId, ')
           ..write('friendId: $friendId, ')
           ..write('isAccepted: $isAccepted, ')
@@ -5634,7 +5603,8 @@ class FreindCompanion extends UpdateCompanion<FreindData> {
           ..write('isPending: $isPending, ')
           ..write('status: $status, ')
           ..write('createdAt: $createdAt, ')
-          ..write('updatedAt: $updatedAt')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
           ..write(')'))
         .toString();
   }
@@ -5646,18 +5616,19 @@ class Message extends Table with TableInfo<Message, MessageData> {
   final String? _alias;
   Message(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
-  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
     'id',
     aliasedName,
-    false,
-    hasAutoIncrement: true,
-    type: DriftSqlType.int,
+    true,
+    type: DriftSqlType.string,
     requiredDuringInsert: false,
-    $customConstraints: 'PRIMARY KEY AUTOINCREMENT',
+    $customConstraints: 'UNIQUE PRIMARY KEY',
   );
-  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
-  late final GeneratedColumn<int> userId = GeneratedColumn<int>(
-    'user_id',
+  static const VerificationMeta _reciverIdMeta = const VerificationMeta(
+    'reciverId',
+  );
+  late final GeneratedColumn<int> reciverId = GeneratedColumn<int>(
+    'reciver_id',
     aliasedName,
     false,
     type: DriftSqlType.int,
@@ -5707,6 +5678,18 @@ class Message extends Table with TableInfo<Message, MessageData> {
     $customConstraints: 'DEFAULT FALSE NOT NULL',
     defaultValue: const CustomExpression('FALSE'),
   );
+  static const VerificationMeta _isDeliveredMeta = const VerificationMeta(
+    'isDelivered',
+  );
+  late final GeneratedColumn<bool> isDelivered = GeneratedColumn<bool>(
+    'isDelivered',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'DEFAULT FALSE NOT NULL',
+    defaultValue: const CustomExpression('FALSE'),
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -5722,11 +5705,12 @@ class Message extends Table with TableInfo<Message, MessageData> {
   @override
   List<GeneratedColumn> get $columns => [
     id,
-    userId,
+    reciverId,
     senderId,
     replyToMessageId,
     content,
     isRead,
+    isDelivered,
     createdAt,
   ];
   @override
@@ -5744,13 +5728,13 @@ class Message extends Table with TableInfo<Message, MessageData> {
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
-    if (data.containsKey('user_id')) {
+    if (data.containsKey('reciver_id')) {
       context.handle(
-        _userIdMeta,
-        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+        _reciverIdMeta,
+        reciverId.isAcceptableOrUnknown(data['reciver_id']!, _reciverIdMeta),
       );
     } else if (isInserting) {
-      context.missing(_userIdMeta);
+      context.missing(_reciverIdMeta);
     }
     if (data.containsKey('sender_id')) {
       context.handle(
@@ -5783,6 +5767,15 @@ class Message extends Table with TableInfo<Message, MessageData> {
         isRead.isAcceptableOrUnknown(data['isRead']!, _isReadMeta),
       );
     }
+    if (data.containsKey('isDelivered')) {
+      context.handle(
+        _isDeliveredMeta,
+        isDelivered.isAcceptableOrUnknown(
+          data['isDelivered']!,
+          _isDeliveredMeta,
+        ),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -5799,12 +5792,12 @@ class Message extends Table with TableInfo<Message, MessageData> {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return MessageData(
       id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
+        DriftSqlType.string,
         data['${effectivePrefix}id'],
-      )!,
-      userId: attachedDatabase.typeMapping.read(
+      ),
+      reciverId: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
-        data['${effectivePrefix}user_id'],
+        data['${effectivePrefix}reciver_id'],
       )!,
       senderId: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
@@ -5821,6 +5814,10 @@ class Message extends Table with TableInfo<Message, MessageData> {
       isRead: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}isRead'],
+      )!,
+      isDelivered: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}isDelivered'],
       )!,
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
@@ -5839,47 +5836,53 @@ class Message extends Table with TableInfo<Message, MessageData> {
 }
 
 class MessageData extends DataClass implements Insertable<MessageData> {
-  final int id;
-  final int userId;
+  final String? id;
+  final int reciverId;
   final int senderId;
   final int? replyToMessageId;
   final String content;
   final bool isRead;
+  final bool isDelivered;
   final int createdAt;
   const MessageData({
-    required this.id,
-    required this.userId,
+    this.id,
+    required this.reciverId,
     required this.senderId,
     this.replyToMessageId,
     required this.content,
     required this.isRead,
+    required this.isDelivered,
     required this.createdAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    map['id'] = Variable<int>(id);
-    map['user_id'] = Variable<int>(userId);
+    if (!nullToAbsent || id != null) {
+      map['id'] = Variable<String>(id);
+    }
+    map['reciver_id'] = Variable<int>(reciverId);
     map['sender_id'] = Variable<int>(senderId);
     if (!nullToAbsent || replyToMessageId != null) {
       map['reply_to_message_id'] = Variable<int>(replyToMessageId);
     }
     map['content'] = Variable<String>(content);
     map['isRead'] = Variable<bool>(isRead);
+    map['isDelivered'] = Variable<bool>(isDelivered);
     map['created_at'] = Variable<int>(createdAt);
     return map;
   }
 
   MessageCompanion toCompanion(bool nullToAbsent) {
     return MessageCompanion(
-      id: Value(id),
-      userId: Value(userId),
+      id: id == null && nullToAbsent ? const Value.absent() : Value(id),
+      reciverId: Value(reciverId),
       senderId: Value(senderId),
       replyToMessageId: replyToMessageId == null && nullToAbsent
           ? const Value.absent()
           : Value(replyToMessageId),
       content: Value(content),
       isRead: Value(isRead),
+      isDelivered: Value(isDelivered),
       createdAt: Value(createdAt),
     );
   }
@@ -5890,12 +5893,13 @@ class MessageData extends DataClass implements Insertable<MessageData> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return MessageData(
-      id: serializer.fromJson<int>(json['id']),
-      userId: serializer.fromJson<int>(json['user_id']),
+      id: serializer.fromJson<String?>(json['id']),
+      reciverId: serializer.fromJson<int>(json['reciver_id']),
       senderId: serializer.fromJson<int>(json['sender_id']),
       replyToMessageId: serializer.fromJson<int?>(json['reply_to_message_id']),
       content: serializer.fromJson<String>(json['content']),
       isRead: serializer.fromJson<bool>(json['isRead']),
+      isDelivered: serializer.fromJson<bool>(json['isDelivered']),
       createdAt: serializer.fromJson<int>(json['created_at']),
     );
   }
@@ -5903,45 +5907,51 @@ class MessageData extends DataClass implements Insertable<MessageData> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
-      'id': serializer.toJson<int>(id),
-      'user_id': serializer.toJson<int>(userId),
+      'id': serializer.toJson<String?>(id),
+      'reciver_id': serializer.toJson<int>(reciverId),
       'sender_id': serializer.toJson<int>(senderId),
       'reply_to_message_id': serializer.toJson<int?>(replyToMessageId),
       'content': serializer.toJson<String>(content),
       'isRead': serializer.toJson<bool>(isRead),
+      'isDelivered': serializer.toJson<bool>(isDelivered),
       'created_at': serializer.toJson<int>(createdAt),
     };
   }
 
   MessageData copyWith({
-    int? id,
-    int? userId,
+    Value<String?> id = const Value.absent(),
+    int? reciverId,
     int? senderId,
     Value<int?> replyToMessageId = const Value.absent(),
     String? content,
     bool? isRead,
+    bool? isDelivered,
     int? createdAt,
   }) => MessageData(
-    id: id ?? this.id,
-    userId: userId ?? this.userId,
+    id: id.present ? id.value : this.id,
+    reciverId: reciverId ?? this.reciverId,
     senderId: senderId ?? this.senderId,
     replyToMessageId: replyToMessageId.present
         ? replyToMessageId.value
         : this.replyToMessageId,
     content: content ?? this.content,
     isRead: isRead ?? this.isRead,
+    isDelivered: isDelivered ?? this.isDelivered,
     createdAt: createdAt ?? this.createdAt,
   );
   MessageData copyWithCompanion(MessageCompanion data) {
     return MessageData(
       id: data.id.present ? data.id.value : this.id,
-      userId: data.userId.present ? data.userId.value : this.userId,
+      reciverId: data.reciverId.present ? data.reciverId.value : this.reciverId,
       senderId: data.senderId.present ? data.senderId.value : this.senderId,
       replyToMessageId: data.replyToMessageId.present
           ? data.replyToMessageId.value
           : this.replyToMessageId,
       content: data.content.present ? data.content.value : this.content,
       isRead: data.isRead.present ? data.isRead.value : this.isRead,
+      isDelivered: data.isDelivered.present
+          ? data.isDelivered.value
+          : this.isDelivered,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
     );
   }
@@ -5950,11 +5960,12 @@ class MessageData extends DataClass implements Insertable<MessageData> {
   String toString() {
     return (StringBuffer('MessageData(')
           ..write('id: $id, ')
-          ..write('userId: $userId, ')
+          ..write('reciverId: $reciverId, ')
           ..write('senderId: $senderId, ')
           ..write('replyToMessageId: $replyToMessageId, ')
           ..write('content: $content, ')
           ..write('isRead: $isRead, ')
+          ..write('isDelivered: $isDelivered, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
@@ -5963,11 +5974,12 @@ class MessageData extends DataClass implements Insertable<MessageData> {
   @override
   int get hashCode => Object.hash(
     id,
-    userId,
+    reciverId,
     senderId,
     replyToMessageId,
     content,
     isRead,
+    isDelivered,
     createdAt,
   );
   @override
@@ -5975,79 +5987,94 @@ class MessageData extends DataClass implements Insertable<MessageData> {
       identical(this, other) ||
       (other is MessageData &&
           other.id == this.id &&
-          other.userId == this.userId &&
+          other.reciverId == this.reciverId &&
           other.senderId == this.senderId &&
           other.replyToMessageId == this.replyToMessageId &&
           other.content == this.content &&
           other.isRead == this.isRead &&
+          other.isDelivered == this.isDelivered &&
           other.createdAt == this.createdAt);
 }
 
 class MessageCompanion extends UpdateCompanion<MessageData> {
-  final Value<int> id;
-  final Value<int> userId;
+  final Value<String?> id;
+  final Value<int> reciverId;
   final Value<int> senderId;
   final Value<int?> replyToMessageId;
   final Value<String> content;
   final Value<bool> isRead;
+  final Value<bool> isDelivered;
   final Value<int> createdAt;
+  final Value<int> rowid;
   const MessageCompanion({
     this.id = const Value.absent(),
-    this.userId = const Value.absent(),
+    this.reciverId = const Value.absent(),
     this.senderId = const Value.absent(),
     this.replyToMessageId = const Value.absent(),
     this.content = const Value.absent(),
     this.isRead = const Value.absent(),
+    this.isDelivered = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
   });
   MessageCompanion.insert({
     this.id = const Value.absent(),
-    required int userId,
+    required int reciverId,
     required int senderId,
     this.replyToMessageId = const Value.absent(),
     required String content,
     this.isRead = const Value.absent(),
+    this.isDelivered = const Value.absent(),
     this.createdAt = const Value.absent(),
-  }) : userId = Value(userId),
+    this.rowid = const Value.absent(),
+  }) : reciverId = Value(reciverId),
        senderId = Value(senderId),
        content = Value(content);
   static Insertable<MessageData> custom({
-    Expression<int>? id,
-    Expression<int>? userId,
+    Expression<String>? id,
+    Expression<int>? reciverId,
     Expression<int>? senderId,
     Expression<int>? replyToMessageId,
     Expression<String>? content,
     Expression<bool>? isRead,
+    Expression<bool>? isDelivered,
     Expression<int>? createdAt,
+    Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
-      if (userId != null) 'user_id': userId,
+      if (reciverId != null) 'reciver_id': reciverId,
       if (senderId != null) 'sender_id': senderId,
       if (replyToMessageId != null) 'reply_to_message_id': replyToMessageId,
       if (content != null) 'content': content,
       if (isRead != null) 'isRead': isRead,
+      if (isDelivered != null) 'isDelivered': isDelivered,
       if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
     });
   }
 
   MessageCompanion copyWith({
-    Value<int>? id,
-    Value<int>? userId,
+    Value<String?>? id,
+    Value<int>? reciverId,
     Value<int>? senderId,
     Value<int?>? replyToMessageId,
     Value<String>? content,
     Value<bool>? isRead,
+    Value<bool>? isDelivered,
     Value<int>? createdAt,
+    Value<int>? rowid,
   }) {
     return MessageCompanion(
       id: id ?? this.id,
-      userId: userId ?? this.userId,
+      reciverId: reciverId ?? this.reciverId,
       senderId: senderId ?? this.senderId,
       replyToMessageId: replyToMessageId ?? this.replyToMessageId,
       content: content ?? this.content,
       isRead: isRead ?? this.isRead,
+      isDelivered: isDelivered ?? this.isDelivered,
       createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
     );
   }
 
@@ -6055,10 +6082,10 @@ class MessageCompanion extends UpdateCompanion<MessageData> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     if (id.present) {
-      map['id'] = Variable<int>(id.value);
+      map['id'] = Variable<String>(id.value);
     }
-    if (userId.present) {
-      map['user_id'] = Variable<int>(userId.value);
+    if (reciverId.present) {
+      map['reciver_id'] = Variable<int>(reciverId.value);
     }
     if (senderId.present) {
       map['sender_id'] = Variable<int>(senderId.value);
@@ -6072,8 +6099,14 @@ class MessageCompanion extends UpdateCompanion<MessageData> {
     if (isRead.present) {
       map['isRead'] = Variable<bool>(isRead.value);
     }
+    if (isDelivered.present) {
+      map['isDelivered'] = Variable<bool>(isDelivered.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
     }
     return map;
   }
@@ -6082,12 +6115,14 @@ class MessageCompanion extends UpdateCompanion<MessageData> {
   String toString() {
     return (StringBuffer('MessageCompanion(')
           ..write('id: $id, ')
-          ..write('userId: $userId, ')
+          ..write('reciverId: $reciverId, ')
           ..write('senderId: $senderId, ')
           ..write('replyToMessageId: $replyToMessageId, ')
           ..write('content: $content, ')
           ..write('isRead: $isRead, ')
-          ..write('createdAt: $createdAt')
+          ..write('isDelivered: $isDelivered, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
           ..write(')'))
         .toString();
   }
@@ -6106,8 +6141,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final ChannelMember channelMember = ChannelMember(this);
   late final VoiceChannel voiceChannel = VoiceChannel(this);
   late final VoiceChat voiceChat = VoiceChat(this);
-  late final TextMessage textMessage = TextMessage(this);
   late final TextChannel textChannel = TextChannel(this);
+  late final TextMessage textMessage = TextMessage(this);
   late final Freind freind = Freind(this);
   late final Message message = Message(this);
   Selectable<CounterData> getAllCounters() {
@@ -6147,7 +6182,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
   Future<int> createCounter(int? value) {
     return customInsert(
-      'INSERT INTO counter (value) VALUES (?1)',
+      'INSERT OR REPLACE INTO counter (value) VALUES (?1)',
       variables: [Variable<int>(value)],
       updates: {counter},
     );
@@ -6178,7 +6213,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     String status,
   ) {
     return customInsert(
-      'INSERT INTO sync (name, last_sync, isSyned, status) VALUES (?1, ?2, ?3, ?4)',
+      'INSERT OR REPLACE INTO sync (name, last_sync, isSyned, status) VALUES (?1, ?2, ?3, ?4)',
       variables: [
         Variable<String>(name),
         Variable<double>(lastSync),
@@ -6288,7 +6323,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
   Future<int> createTextGroup(String channelId, String topic) {
     return customInsert(
-      'INSERT INTO text_group (channel_id, topic) VALUES (?1, ?2)',
+      'INSERT OR REPLACE INTO text_group (channel_id, topic) VALUES (?1, ?2)',
       variables: [Variable<String>(channelId), Variable<String>(topic)],
       updates: {textGroup},
     );
@@ -6307,10 +6342,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createRole(String name, String? description) {
+  Future<int> createRole(int id, String name, String? description) {
     return customInsert(
-      'INSERT INTO role (name, description) VALUES (?1, ?2)',
-      variables: [Variable<String>(name), Variable<String>(description)],
+      'INSERT OR REPLACE INTO role (id, name, description) VALUES (?1, ?2, ?3)',
+      variables: [
+        Variable<int>(id),
+        Variable<String>(name),
+        Variable<String>(description),
+      ],
       updates: {role},
     );
   }
@@ -6355,7 +6394,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
   Future<int> createPermission(String name, String? description) {
     return customInsert(
-      'INSERT INTO permission (name, description) VALUES (?1, ?2)',
+      'INSERT OR REPLACE INTO permission (name, description) VALUES (?1, ?2)',
       variables: [Variable<String>(name), Variable<String>(description)],
       updates: {permission},
     );
@@ -6406,7 +6445,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     int joinedAt,
   ) {
     return customInsert(
-      'INSERT INTO channel_member (channel_id, user_id, role, joined_at) VALUES (?1, ?2, ?3, ?4)',
+      'INSERT OR REPLACE INTO channel_member (channel_id, user_id, role, joined_at) VALUES (?1, ?2, ?3, ?4)',
       variables: [
         Variable<int>(channelId),
         Variable<int>(userId),
@@ -6469,7 +6508,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     double? leftAt,
   ) {
     return customInsert(
-      'INSERT INTO voice_chat (voice_channel_id, user_id, chat, replay_to_message_id, joined_at, left_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)',
+      'INSERT OR REPLACE INTO voice_chat (voice_channel_id, user_id, chat, replay_to_message_id, joined_at, left_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)',
       variables: [
         Variable<int>(voiceChannelId),
         Variable<int>(userId),
@@ -6529,7 +6568,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     bool isEdited,
   ) {
     return customInsert(
-      'INSERT INTO text_message (text_channel_id, sender_id, reply_to_message_id, content, sent_at, isEdited) VALUES (?1, ?2, ?3, ?4, ?5, ?6)',
+      'INSERT OR REPLACE INTO text_message (text_channel_id, sender_id, reply_to_message_id, content, sent_at, isEdited) VALUES (?1, ?2, ?3, ?4, ?5, ?6)',
       variables: [
         Variable<int>(textChannelId),
         Variable<int>(senderId),
@@ -6540,22 +6579,6 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       ],
       updates: {textMessage},
     );
-  }
-
-  Selectable<TextMessageData> getAllTextMessages() {
-    return customSelect(
-      'SELECT * FROM text_message',
-      variables: [],
-      readsFrom: {textMessage},
-    ).asyncMap(textMessage.mapFromRow);
-  }
-
-  Selectable<TextMessageData> getTextMessageById(int id) {
-    return customSelect(
-      'SELECT * FROM text_message WHERE id = ?1',
-      variables: [Variable<int>(id)],
-      readsFrom: {textMessage},
-    ).asyncMap(textMessage.mapFromRow);
   }
 
   Future<int> updateTextMessage(String content, bool isEdited, int id) {
@@ -6580,6 +6603,22 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
+  Selectable<TextMessageData> getAllTextMessages() {
+    return customSelect(
+      'SELECT * FROM text_message',
+      variables: [],
+      readsFrom: {textMessage},
+    ).asyncMap(textMessage.mapFromRow);
+  }
+
+  Selectable<TextMessageData> getTextMessageById(int id) {
+    return customSelect(
+      'SELECT * FROM text_message WHERE id = ?1',
+      variables: [Variable<int>(id)],
+      readsFrom: {textMessage},
+    ).asyncMap(textMessage.mapFromRow);
+  }
+
   Future<int> createVoiceChannel(
     int channelId,
     bool isActive,
@@ -6587,7 +6626,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     double? endedAt,
   ) {
     return customInsert(
-      'INSERT INTO voice_channel (channel_id, isActive, started_at, ended_at) VALUES (?1, ?2, ?3, ?4)',
+      'INSERT OR REPLACE INTO voice_channel (channel_id, isActive, started_at, ended_at) VALUES (?1, ?2, ?3, ?4)',
       variables: [
         Variable<int>(channelId),
         Variable<bool>(isActive),
@@ -6649,7 +6688,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     double? archivedAt,
   ) {
     return customInsert(
-      'INSERT INTO text_channel (group_id, topic, isArchived, archived_at) VALUES (?1, ?2, ?3, ?4)',
+      'INSERT OR REPLACE INTO text_channel (group_id, topic, isArchived, archived_at) VALUES (?1, ?2, ?3, ?4)',
       variables: [
         Variable<int>(groupId),
         Variable<String>(topic),
@@ -6743,7 +6782,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
   Future<int> createTextChannel(int? groupId, String? topic, bool isArchived) {
     return customInsert(
-      'INSERT INTO text_channel (group_id, topic, isArchived) VALUES (?1, ?2, ?3)',
+      'INSERT OR REPLACE INTO text_channel (group_id, topic, isArchived) VALUES (?1, ?2, ?3)',
       variables: [
         Variable<int>(groupId),
         Variable<String>(topic),
@@ -6768,7 +6807,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
   Future<int> createChannel(String uniqueId, String name, String? pic) {
     return customInsert(
-      'INSERT INTO channel (unique_id, name, pic) VALUES (?1, ?2, ?3)',
+      'INSERT OR REPLACE INTO channel (unique_id, name, pic) VALUES (?1, ?2, ?3)',
       variables: [
         Variable<String>(uniqueId),
         Variable<String>(name),
@@ -6893,7 +6932,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     String status,
   ) {
     return customInsert(
-      'INSERT INTO freind (user_id, friend_id, is_accepted, is_blocked, is_favorite, is_rejected, is_pending, status) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)',
+      'INSERT OR REPLACE INTO freind (user_id, friend_id, is_accepted, is_blocked, is_favorite, is_rejected, is_pending, status) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)',
       variables: [
         Variable<int>(userId),
         Variable<int>(friendId),
@@ -6916,14 +6955,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     ).asyncMap(freind.mapFromRow);
   }
 
-  Selectable<GetFreindsByIdResult> getFreindsById(int id) {
+  Selectable<GetFreindsByIdResult> getFreindsById(String id) {
     return customSelect(
       'SELECT * FROM freind AS f LEFT JOIN user AS u ON u.id = f.user_id WHERE f.id = ?1 AND u.is_main = FALSE',
-      variables: [Variable<int>(id)],
+      variables: [Variable<String>(id)],
       readsFrom: {freind, user},
     ).map(
       (QueryRow row) => GetFreindsByIdResult(
-        id: row.read<int>('id'),
         userId: row.readNullable<int>('user_id'),
         friendId: row.read<int>('friend_id'),
         isAccepted: row.read<bool>('is_accepted'),
@@ -6934,7 +6972,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         status: row.read<String>('status'),
         createdAt: row.read<int>('created_at'),
         updatedAt: row.read<int>('updated_at'),
-        id1: row.readNullable<int>('id'),
+        id: row.readNullable<int>('id'),
         username: row.readNullable<String>('username'),
         email: row.readNullable<String>('email'),
         fullName: row.readNullable<String>('full_name'),
@@ -6985,7 +7023,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     int id,
   ) {
     return customUpdate(
-      'UPDATE freind SET is_accepted = ?1, is_blocked = ?2, is_favorite = ?3, is_rejected = ?4, is_pending = ?5, status = ?6, updated_at = strftime(\'%s\', \'now\') WHERE id = ?7',
+      'UPDATE freind SET is_accepted = ?1, is_blocked = ?2, is_favorite = ?3, is_rejected = ?4, is_pending = ?5, status = ?6, updated_at = strftime(\'%s\', \'now\') WHERE friend_id = ?7',
       variables: [
         Variable<bool>(isAccepted),
         Variable<bool>(isBlocked),
@@ -7002,7 +7040,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
   Future<int> deleteFreindById(int id) {
     return customUpdate(
-      'DELETE FROM freind WHERE id = ?1',
+      'DELETE FROM freind WHERE friend_id = ?1',
       variables: [Variable<int>(id)],
       updates: {freind},
       updateKind: UpdateKind.delete,
@@ -7018,21 +7056,33 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
+  Selectable<FreindData> getFreindsOnly() {
+    return customSelect(
+      'SELECT * FROM freind WHERE friend_id = (SELECT id FROM user WHERE is_main = TRUE)',
+      variables: [],
+      readsFrom: {freind, user},
+    ).asyncMap(freind.mapFromRow);
+  }
+
   Future<int> createMessage(
-    int userId,
+    String? id,
+    int reciverId,
     int senderId,
     int? replyToMessageId,
     String content,
     bool isRead,
+    bool isDelivered,
   ) {
     return customInsert(
-      'INSERT INTO message (user_id, sender_id, reply_to_message_id, content, isRead) VALUES (?1, ?2, ?3, ?4, ?5)',
+      'INSERT OR REPLACE INTO message (id, reciver_id, sender_id, reply_to_message_id, content, isRead, isDelivered) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)',
       variables: [
-        Variable<int>(userId),
+        Variable<String>(id),
+        Variable<int>(reciverId),
         Variable<int>(senderId),
         Variable<int>(replyToMessageId),
         Variable<String>(content),
         Variable<bool>(isRead),
+        Variable<bool>(isDelivered),
       ],
       updates: {message},
     );
@@ -7040,7 +7090,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
   Selectable<MessageData> getMessagesAll() {
     return customSelect(
-      'WITH max_messages AS (SELECT MIN(sender_id, user_id) AS user_a, MAX(sender_id, user_id) AS user_b, MAX(id) AS max_id FROM message GROUP BY MIN(sender_id, user_id), MAX(sender_id, user_id)) SELECT m.* FROM message AS m JOIN max_messages AS t ON m.id = t.max_id ORDER BY m.isRead ASC, m.created_at DESC',
+      'WITH max_messages AS (SELECT MIN(sender_id, reciver_id) AS user_a, MAX(sender_id, reciver_id) AS user_b, MAX(id) AS max_id FROM message GROUP BY MIN(sender_id, reciver_id), MAX(sender_id, reciver_id)) SELECT m.* FROM message AS m JOIN max_messages AS t ON m.id = t.max_id ORDER BY m.isRead ASC, m.created_at DESC',
       variables: [],
       readsFrom: {message},
     ).asyncMap(message.mapFromRow);
@@ -7048,7 +7098,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
   Selectable<MessageData> getMessageByUserId(int userId) {
     return customSelect(
-      'SELECT * FROM message WHERE(sender_id = ?1 AND user_id = (SELECT id FROM user WHERE is_main = TRUE LIMIT 1))OR(user_id = ?1 AND sender_id = (SELECT id FROM user WHERE is_main = TRUE LIMIT 1))ORDER BY created_at',
+      'SELECT * FROM message WHERE(sender_id = ?1 AND reciver_id = (SELECT id FROM user WHERE is_main = TRUE LIMIT 1))OR(reciver_id = ?1 AND sender_id = (SELECT id FROM user WHERE is_main = TRUE LIMIT 1))ORDER BY created_at',
       variables: [Variable<int>(userId)],
       readsFrom: {message, user},
     ).asyncMap(message.mapFromRow);
@@ -7056,7 +7106,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
   Selectable<GetMessageUnreadTotalResult> getMessageUnreadTotal() {
     return customSelect(
-      'SELECT u.*, m.isRead, COUNT(isRead) AS total FROM message AS m LEFT JOIN user AS u ON m.sender_id = u.id WHERE u.is_main == FALSE GROUP BY u.id',
+      'SELECT u.*, m.isRead, COUNT(m.isRead) AS total, MAX(m.created_at) AS last_message_time FROM message AS m LEFT JOIN user AS u ON m.sender_id = u.id WHERE u.is_main = FALSE AND m.isRead = FALSE GROUP BY u.id ORDER BY last_message_time DESC',
       variables: [],
       readsFrom: {message, user},
     ).map(
@@ -7076,35 +7126,69 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         backgroundPic: row.readNullable<String>('background_pic'),
         isRead: row.read<bool>('isRead'),
         total: row.read<int>('total'),
+        lastMessageTime: row.readNullable<int>('last_message_time'),
       ),
     );
   }
 
-  Future<int> updateMessageReadStatus(bool isRead, int id) {
-    return customUpdate(
-      'UPDATE message SET isRead = ?1 WHERE id = ?2',
-      variables: [Variable<bool>(isRead), Variable<int>(id)],
-      updates: {message},
-      updateKind: UpdateKind.update,
-    );
-  }
-
-  Future<int> deleteMessageById(int id) {
+  Future<int> deleteMessageById(String? id) {
     return customUpdate(
       'DELETE FROM message WHERE id = ?1',
-      variables: [Variable<int>(id)],
+      variables: [Variable<String>(id)],
       updates: {message},
       updateKind: UpdateKind.delete,
     );
   }
 
-  Future<int> updateMessageReadById(int id) {
+  Future<int> deleteMessageAll() {
     return customUpdate(
-      'UPDATE message SET isRead = TRUE WHERE id = ?1',
-      variables: [Variable<int>(id)],
+      'DELETE FROM message',
+      variables: [],
+      updates: {message},
+      updateKind: UpdateKind.delete,
+    );
+  }
+
+  Future<int> updateMessageReadById(bool isRead, int senderId) {
+    return customUpdate(
+      'UPDATE message SET isRead = ?1 WHERE sender_id = ?2',
+      variables: [Variable<bool>(isRead), Variable<int>(senderId)],
       updates: {message},
       updateKind: UpdateKind.update,
     );
+  }
+
+  Selectable<int> getMessageIsReadByIdCount(int senderId) {
+    return customSelect(
+      'SELECT COUNT(*) AS _c0 FROM message WHERE isRead = FALSE AND sender_id = ?1',
+      variables: [Variable<int>(senderId)],
+      readsFrom: {message},
+    ).map((QueryRow row) => row.read<int>('_c0'));
+  }
+
+  Selectable<MessageData> getMainUserMessages() {
+    return customSelect(
+      'SELECT * FROM message WHERE reciver_id = (SELECT id FROM user WHERE is_main = TRUE LIMIT 1) OR sender_id = (SELECT id FROM user WHERE is_main = TRUE LIMIT 1) ORDER BY created_at DESC',
+      variables: [],
+      readsFrom: {message, user},
+    ).asyncMap(message.mapFromRow);
+  }
+
+  Future<int> updateMesageDeliveryById(bool isDelivered, String? id) {
+    return customUpdate(
+      'UPDATE message SET isDelivered = ?1 WHERE id = ?2',
+      variables: [Variable<bool>(isDelivered), Variable<String>(id)],
+      updates: {message},
+      updateKind: UpdateKind.update,
+    );
+  }
+
+  Selectable<MessageData> getMessageMainUndeliverd() {
+    return customSelect(
+      'SELECT * FROM message WHERE sender_id = (SELECT id FROM user WHERE is_main = TRUE LIMIT 1) AND isDelivered = FALSE ORDER BY created_at ASC',
+      variables: [],
+      readsFrom: {message, user},
+    ).asyncMap(message.mapFromRow);
   }
 
   Selectable<UserData> getAllUsers() {
@@ -7132,6 +7216,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   }
 
   Future<int> createUser(
+    int id,
     String username,
     String email,
     String? fullName,
@@ -7144,8 +7229,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     String? backgroundPic,
   ) {
     return customInsert(
-      'INSERT INTO user (username, email, full_name, profile_pic, is_main, status, bio, color_code, background_color, background_pic) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)',
+      'INSERT OR REPLACE INTO user (id, username, email, full_name, profile_pic, is_main, status, bio, color_code, background_color, background_pic) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)',
       variables: [
+        Variable<int>(id),
         Variable<String>(username),
         Variable<String>(email),
         Variable<String>(fullName),
@@ -7246,6 +7332,15 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
+  Future<int> deletUserAllExceptMain() {
+    return customUpdate(
+      'DELETE FROM user WHERE is_main = FALSE',
+      variables: [],
+      updates: {user},
+      updateKind: UpdateKind.delete,
+    );
+  }
+
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -7261,8 +7356,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     channelMember,
     voiceChannel,
     voiceChat,
-    textMessage,
     textChannel,
+    textMessage,
     freind,
     message,
   ];
@@ -9381,6 +9476,222 @@ typedef $VoiceChatProcessedTableManager =
       VoiceChatData,
       PrefetchHooks Function()
     >;
+typedef $TextChannelCreateCompanionBuilder =
+    TextChannelCompanion Function({
+      Value<int> id,
+      Value<int?> groupId,
+      Value<String?> topic,
+      Value<bool> isArchived,
+      Value<double?> archivedAt,
+      Value<int> createdAt,
+    });
+typedef $TextChannelUpdateCompanionBuilder =
+    TextChannelCompanion Function({
+      Value<int> id,
+      Value<int?> groupId,
+      Value<String?> topic,
+      Value<bool> isArchived,
+      Value<double?> archivedAt,
+      Value<int> createdAt,
+    });
+
+class $TextChannelFilterComposer extends Composer<_$AppDatabase, TextChannel> {
+  $TextChannelFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get groupId => $composableBuilder(
+    column: $table.groupId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get topic => $composableBuilder(
+    column: $table.topic,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $TextChannelOrderingComposer
+    extends Composer<_$AppDatabase, TextChannel> {
+  $TextChannelOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get groupId => $composableBuilder(
+    column: $table.groupId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get topic => $composableBuilder(
+    column: $table.topic,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $TextChannelAnnotationComposer
+    extends Composer<_$AppDatabase, TextChannel> {
+  $TextChannelAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get groupId =>
+      $composableBuilder(column: $table.groupId, builder: (column) => column);
+
+  GeneratedColumn<String> get topic =>
+      $composableBuilder(column: $table.topic, builder: (column) => column);
+
+  GeneratedColumn<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $TextChannelTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          TextChannel,
+          TextChannelData,
+          $TextChannelFilterComposer,
+          $TextChannelOrderingComposer,
+          $TextChannelAnnotationComposer,
+          $TextChannelCreateCompanionBuilder,
+          $TextChannelUpdateCompanionBuilder,
+          (
+            TextChannelData,
+            BaseReferences<_$AppDatabase, TextChannel, TextChannelData>,
+          ),
+          TextChannelData,
+          PrefetchHooks Function()
+        > {
+  $TextChannelTableManager(_$AppDatabase db, TextChannel table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $TextChannelFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $TextChannelOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $TextChannelAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int?> groupId = const Value.absent(),
+                Value<String?> topic = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
+                Value<double?> archivedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+              }) => TextChannelCompanion(
+                id: id,
+                groupId: groupId,
+                topic: topic,
+                isArchived: isArchived,
+                archivedAt: archivedAt,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int?> groupId = const Value.absent(),
+                Value<String?> topic = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
+                Value<double?> archivedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+              }) => TextChannelCompanion.insert(
+                id: id,
+                groupId: groupId,
+                topic: topic,
+                isArchived: isArchived,
+                archivedAt: archivedAt,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $TextChannelProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      TextChannel,
+      TextChannelData,
+      $TextChannelFilterComposer,
+      $TextChannelOrderingComposer,
+      $TextChannelAnnotationComposer,
+      $TextChannelCreateCompanionBuilder,
+      $TextChannelUpdateCompanionBuilder,
+      (
+        TextChannelData,
+        BaseReferences<_$AppDatabase, TextChannel, TextChannelData>,
+      ),
+      TextChannelData,
+      PrefetchHooks Function()
+    >;
 typedef $TextMessageCreateCompanionBuilder =
     TextMessageCompanion Function({
       Value<int> id,
@@ -9635,225 +9946,8 @@ typedef $TextMessageProcessedTableManager =
       TextMessageData,
       PrefetchHooks Function()
     >;
-typedef $TextChannelCreateCompanionBuilder =
-    TextChannelCompanion Function({
-      Value<int> id,
-      Value<int?> groupId,
-      Value<String?> topic,
-      Value<bool> isArchived,
-      Value<double?> archivedAt,
-      Value<int> createdAt,
-    });
-typedef $TextChannelUpdateCompanionBuilder =
-    TextChannelCompanion Function({
-      Value<int> id,
-      Value<int?> groupId,
-      Value<String?> topic,
-      Value<bool> isArchived,
-      Value<double?> archivedAt,
-      Value<int> createdAt,
-    });
-
-class $TextChannelFilterComposer extends Composer<_$AppDatabase, TextChannel> {
-  $TextChannelFilterComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<int> get groupId => $composableBuilder(
-    column: $table.groupId,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get topic => $composableBuilder(
-    column: $table.topic,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<bool> get isArchived => $composableBuilder(
-    column: $table.isArchived,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<double> get archivedAt => $composableBuilder(
-    column: $table.archivedAt,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<int> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnFilters(column),
-  );
-}
-
-class $TextChannelOrderingComposer
-    extends Composer<_$AppDatabase, TextChannel> {
-  $TextChannelOrderingComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<int> get groupId => $composableBuilder(
-    column: $table.groupId,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get topic => $composableBuilder(
-    column: $table.topic,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<bool> get isArchived => $composableBuilder(
-    column: $table.isArchived,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<double> get archivedAt => $composableBuilder(
-    column: $table.archivedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<int> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-}
-
-class $TextChannelAnnotationComposer
-    extends Composer<_$AppDatabase, TextChannel> {
-  $TextChannelAnnotationComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
-
-  GeneratedColumn<int> get groupId =>
-      $composableBuilder(column: $table.groupId, builder: (column) => column);
-
-  GeneratedColumn<String> get topic =>
-      $composableBuilder(column: $table.topic, builder: (column) => column);
-
-  GeneratedColumn<bool> get isArchived => $composableBuilder(
-    column: $table.isArchived,
-    builder: (column) => column,
-  );
-
-  GeneratedColumn<double> get archivedAt => $composableBuilder(
-    column: $table.archivedAt,
-    builder: (column) => column,
-  );
-
-  GeneratedColumn<int> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => column);
-}
-
-class $TextChannelTableManager
-    extends
-        RootTableManager<
-          _$AppDatabase,
-          TextChannel,
-          TextChannelData,
-          $TextChannelFilterComposer,
-          $TextChannelOrderingComposer,
-          $TextChannelAnnotationComposer,
-          $TextChannelCreateCompanionBuilder,
-          $TextChannelUpdateCompanionBuilder,
-          (
-            TextChannelData,
-            BaseReferences<_$AppDatabase, TextChannel, TextChannelData>,
-          ),
-          TextChannelData,
-          PrefetchHooks Function()
-        > {
-  $TextChannelTableManager(_$AppDatabase db, TextChannel table)
-    : super(
-        TableManagerState(
-          db: db,
-          table: table,
-          createFilteringComposer: () =>
-              $TextChannelFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $TextChannelOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $TextChannelAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                Value<int?> groupId = const Value.absent(),
-                Value<String?> topic = const Value.absent(),
-                Value<bool> isArchived = const Value.absent(),
-                Value<double?> archivedAt = const Value.absent(),
-                Value<int> createdAt = const Value.absent(),
-              }) => TextChannelCompanion(
-                id: id,
-                groupId: groupId,
-                topic: topic,
-                isArchived: isArchived,
-                archivedAt: archivedAt,
-                createdAt: createdAt,
-              ),
-          createCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                Value<int?> groupId = const Value.absent(),
-                Value<String?> topic = const Value.absent(),
-                Value<bool> isArchived = const Value.absent(),
-                Value<double?> archivedAt = const Value.absent(),
-                Value<int> createdAt = const Value.absent(),
-              }) => TextChannelCompanion.insert(
-                id: id,
-                groupId: groupId,
-                topic: topic,
-                isArchived: isArchived,
-                archivedAt: archivedAt,
-                createdAt: createdAt,
-              ),
-          withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
-              .toList(),
-          prefetchHooksCallback: null,
-        ),
-      );
-}
-
-typedef $TextChannelProcessedTableManager =
-    ProcessedTableManager<
-      _$AppDatabase,
-      TextChannel,
-      TextChannelData,
-      $TextChannelFilterComposer,
-      $TextChannelOrderingComposer,
-      $TextChannelAnnotationComposer,
-      $TextChannelCreateCompanionBuilder,
-      $TextChannelUpdateCompanionBuilder,
-      (
-        TextChannelData,
-        BaseReferences<_$AppDatabase, TextChannel, TextChannelData>,
-      ),
-      TextChannelData,
-      PrefetchHooks Function()
-    >;
 typedef $FreindCreateCompanionBuilder =
     FreindCompanion Function({
-      Value<int> id,
       Value<int?> userId,
       required int friendId,
       Value<bool> isAccepted,
@@ -9864,10 +9958,10 @@ typedef $FreindCreateCompanionBuilder =
       required String status,
       Value<int> createdAt,
       Value<int> updatedAt,
+      Value<int> rowid,
     });
 typedef $FreindUpdateCompanionBuilder =
     FreindCompanion Function({
-      Value<int> id,
       Value<int?> userId,
       Value<int> friendId,
       Value<bool> isAccepted,
@@ -9878,6 +9972,7 @@ typedef $FreindUpdateCompanionBuilder =
       Value<String> status,
       Value<int> createdAt,
       Value<int> updatedAt,
+      Value<int> rowid,
     });
 
 class $FreindFilterComposer extends Composer<_$AppDatabase, Freind> {
@@ -9888,11 +9983,6 @@ class $FreindFilterComposer extends Composer<_$AppDatabase, Freind> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
-
   ColumnFilters<int> get userId => $composableBuilder(
     column: $table.userId,
     builder: (column) => ColumnFilters(column),
@@ -9952,11 +10042,6 @@ class $FreindOrderingComposer extends Composer<_$AppDatabase, Freind> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
-
   ColumnOrderings<int> get userId => $composableBuilder(
     column: $table.userId,
     builder: (column) => ColumnOrderings(column),
@@ -10016,9 +10101,6 @@ class $FreindAnnotationComposer extends Composer<_$AppDatabase, Freind> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
-
   GeneratedColumn<int> get userId =>
       $composableBuilder(column: $table.userId, builder: (column) => column);
 
@@ -10084,7 +10166,6 @@ class $FreindTableManager
               $FreindAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
-                Value<int> id = const Value.absent(),
                 Value<int?> userId = const Value.absent(),
                 Value<int> friendId = const Value.absent(),
                 Value<bool> isAccepted = const Value.absent(),
@@ -10095,8 +10176,8 @@ class $FreindTableManager
                 Value<String> status = const Value.absent(),
                 Value<int> createdAt = const Value.absent(),
                 Value<int> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
               }) => FreindCompanion(
-                id: id,
                 userId: userId,
                 friendId: friendId,
                 isAccepted: isAccepted,
@@ -10107,10 +10188,10 @@ class $FreindTableManager
                 status: status,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
+                rowid: rowid,
               ),
           createCompanionCallback:
               ({
-                Value<int> id = const Value.absent(),
                 Value<int?> userId = const Value.absent(),
                 required int friendId,
                 Value<bool> isAccepted = const Value.absent(),
@@ -10121,8 +10202,8 @@ class $FreindTableManager
                 required String status,
                 Value<int> createdAt = const Value.absent(),
                 Value<int> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
               }) => FreindCompanion.insert(
-                id: id,
                 userId: userId,
                 friendId: friendId,
                 isAccepted: isAccepted,
@@ -10133,6 +10214,7 @@ class $FreindTableManager
                 status: status,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
+                rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
@@ -10158,23 +10240,27 @@ typedef $FreindProcessedTableManager =
     >;
 typedef $MessageCreateCompanionBuilder =
     MessageCompanion Function({
-      Value<int> id,
-      required int userId,
+      Value<String?> id,
+      required int reciverId,
       required int senderId,
       Value<int?> replyToMessageId,
       required String content,
       Value<bool> isRead,
+      Value<bool> isDelivered,
       Value<int> createdAt,
+      Value<int> rowid,
     });
 typedef $MessageUpdateCompanionBuilder =
     MessageCompanion Function({
-      Value<int> id,
-      Value<int> userId,
+      Value<String?> id,
+      Value<int> reciverId,
       Value<int> senderId,
       Value<int?> replyToMessageId,
       Value<String> content,
       Value<bool> isRead,
+      Value<bool> isDelivered,
       Value<int> createdAt,
+      Value<int> rowid,
     });
 
 class $MessageFilterComposer extends Composer<_$AppDatabase, Message> {
@@ -10185,13 +10271,13 @@ class $MessageFilterComposer extends Composer<_$AppDatabase, Message> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
+  ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<int> get userId => $composableBuilder(
-    column: $table.userId,
+  ColumnFilters<int> get reciverId => $composableBuilder(
+    column: $table.reciverId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -10215,6 +10301,11 @@ class $MessageFilterComposer extends Composer<_$AppDatabase, Message> {
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<bool> get isDelivered => $composableBuilder(
+    column: $table.isDelivered,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
@@ -10229,13 +10320,13 @@ class $MessageOrderingComposer extends Composer<_$AppDatabase, Message> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
+  ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<int> get userId => $composableBuilder(
-    column: $table.userId,
+  ColumnOrderings<int> get reciverId => $composableBuilder(
+    column: $table.reciverId,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -10259,6 +10350,11 @@ class $MessageOrderingComposer extends Composer<_$AppDatabase, Message> {
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get isDelivered => $composableBuilder(
+    column: $table.isDelivered,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -10273,11 +10369,11 @@ class $MessageAnnotationComposer extends Composer<_$AppDatabase, Message> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
+  GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<int> get userId =>
-      $composableBuilder(column: $table.userId, builder: (column) => column);
+  GeneratedColumn<int> get reciverId =>
+      $composableBuilder(column: $table.reciverId, builder: (column) => column);
 
   GeneratedColumn<int> get senderId =>
       $composableBuilder(column: $table.senderId, builder: (column) => column);
@@ -10292,6 +10388,11 @@ class $MessageAnnotationComposer extends Composer<_$AppDatabase, Message> {
 
   GeneratedColumn<bool> get isRead =>
       $composableBuilder(column: $table.isRead, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDelivered => $composableBuilder(
+    column: $table.isDelivered,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -10325,39 +10426,47 @@ class $MessageTableManager
               $MessageAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
-                Value<int> id = const Value.absent(),
-                Value<int> userId = const Value.absent(),
+                Value<String?> id = const Value.absent(),
+                Value<int> reciverId = const Value.absent(),
                 Value<int> senderId = const Value.absent(),
                 Value<int?> replyToMessageId = const Value.absent(),
                 Value<String> content = const Value.absent(),
                 Value<bool> isRead = const Value.absent(),
+                Value<bool> isDelivered = const Value.absent(),
                 Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
               }) => MessageCompanion(
                 id: id,
-                userId: userId,
+                reciverId: reciverId,
                 senderId: senderId,
                 replyToMessageId: replyToMessageId,
                 content: content,
                 isRead: isRead,
+                isDelivered: isDelivered,
                 createdAt: createdAt,
+                rowid: rowid,
               ),
           createCompanionCallback:
               ({
-                Value<int> id = const Value.absent(),
-                required int userId,
+                Value<String?> id = const Value.absent(),
+                required int reciverId,
                 required int senderId,
                 Value<int?> replyToMessageId = const Value.absent(),
                 required String content,
                 Value<bool> isRead = const Value.absent(),
+                Value<bool> isDelivered = const Value.absent(),
                 Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
               }) => MessageCompanion.insert(
                 id: id,
-                userId: userId,
+                reciverId: reciverId,
                 senderId: senderId,
                 replyToMessageId: replyToMessageId,
                 content: content,
                 isRead: isRead,
+                isDelivered: isDelivered,
                 createdAt: createdAt,
+                rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
@@ -10400,16 +10509,15 @@ class $AppDatabaseManager {
       $VoiceChannelTableManager(_db, _db.voiceChannel);
   $VoiceChatTableManager get voiceChat =>
       $VoiceChatTableManager(_db, _db.voiceChat);
-  $TextMessageTableManager get textMessage =>
-      $TextMessageTableManager(_db, _db.textMessage);
   $TextChannelTableManager get textChannel =>
       $TextChannelTableManager(_db, _db.textChannel);
+  $TextMessageTableManager get textMessage =>
+      $TextMessageTableManager(_db, _db.textMessage);
   $FreindTableManager get freind => $FreindTableManager(_db, _db.freind);
   $MessageTableManager get message => $MessageTableManager(_db, _db.message);
 }
 
 class GetFreindsByIdResult {
-  final int id;
   final int? userId;
   final int friendId;
   final bool isAccepted;
@@ -10420,7 +10528,7 @@ class GetFreindsByIdResult {
   final String status;
   final int createdAt;
   final int updatedAt;
-  final int? id1;
+  final int? id;
   final String? username;
   final String? email;
   final String? fullName;
@@ -10434,7 +10542,6 @@ class GetFreindsByIdResult {
   final String? backgroundColor;
   final String? backgroundPic;
   GetFreindsByIdResult({
-    required this.id,
     this.userId,
     required this.friendId,
     required this.isAccepted,
@@ -10445,7 +10552,7 @@ class GetFreindsByIdResult {
     required this.status,
     required this.createdAt,
     required this.updatedAt,
-    this.id1,
+    this.id,
     this.username,
     this.email,
     this.fullName,
@@ -10477,6 +10584,7 @@ class GetMessageUnreadTotalResult {
   final String? backgroundPic;
   final bool isRead;
   final int total;
+  final int? lastMessageTime;
   GetMessageUnreadTotalResult({
     this.id,
     this.username,
@@ -10493,5 +10601,6 @@ class GetMessageUnreadTotalResult {
     this.backgroundPic,
     required this.isRead,
     required this.total,
+    this.lastMessageTime,
   });
 }

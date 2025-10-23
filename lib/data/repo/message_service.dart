@@ -8,18 +8,22 @@ class MessageService {
   MessageService._internal();
 
   Future<int> createMessage(
-    int userId,
+    String id,
+    int reciverId,
     int senderId,
     int? replyToMessageId,
     String content,
     bool isRead,
+    bool isDelivered,
   ) async {
     return await db.createMessage(
-      userId,
+      id,
+      reciverId,
       senderId,
       replyToMessageId,
       content,
-      isRead == 1,
+      isRead ,
+      isDelivered 
     );
   }
 
@@ -35,15 +39,30 @@ class MessageService {
     return db.getMessageUnreadTotal();
   }
 
-  Future<void> markAllMessagesAsRead(int userId) async {
-    await db.updateMessageReadById(userId);
+  Selectable<MessageData> getMainUserMessagesUndelivered() {
+    return db.getMessageMainUndeliverd();
   }
 
-  Future<bool> updateMessageReadStatus(int id, bool isRead) async {
-    return await db.updateMessageReadStatus(isRead, id) > 0;
+  Future<void> updateMessageDeliveryStatus(String id, bool isDelivered) async {
+    await db.updateMesageDeliveryById(isDelivered, id);
+  }
+  Future<void> markAllMessagesAsRead(int id) async {
+    final count = await db.getMessageIsReadByIdCount(id).getSingle();
+    if (count == 0) {
+      return;
+    }
+    await db.updateMessageReadById(true, id);
   }
 
-  Future<int> deleteMessage(int id) async {
+  Future<void> markAllMessagesAsUnRead(int id) async {
+    await db.updateMessageReadById(false, id);
+  }
+
+  Future<void> updateMessageReadStatus(int id, bool isRead) async {
+    await db.updateMessageReadById(isRead, id);
+  }
+
+  Future<int> deleteMessage(String id) async {
     return await db.deleteMessageById(id);
   }
 }

@@ -8,7 +8,6 @@ class FriendService {
   FriendService._internal();
 
   Future<int?> createFriend(
-    int? userId,
     int friendId,
     bool isAccepted,
     bool isBlocked,
@@ -17,6 +16,7 @@ class FriendService {
     bool isPending,
     String status,
   ) async {
+    final userId =  await db.getMainUser().getSingle().then((value) => value.id);
     return await db.createFriend(
       userId,
       friendId,
@@ -33,8 +33,12 @@ class FriendService {
     return db.getFreinds();
   }
 
-  Selectable<GetFreindsByIdResult> getFriendById(int id) {
-    return db.getFreindsById(id);
+  // Selectable<GetFreindsByIdResult> getFriendById(int id) {
+  //   // return db.getFreindsById(id);
+  // }
+
+  Selectable<FreindData?> getFreindsOnly() {
+    return db.getFreindsOnly();
   }
 
   Future<int?> updateFriend(

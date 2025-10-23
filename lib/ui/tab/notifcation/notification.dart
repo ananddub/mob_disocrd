@@ -5,6 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 
 class NotificationScreen extends ConsumerWidget {
+  const NotificationScreen({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(

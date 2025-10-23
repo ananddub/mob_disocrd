@@ -10,10 +10,10 @@ import 'package:mob_disocrd/ui/server/create_server_screen.dart';
 import 'package:mob_disocrd/ui/server/finalize_server_screen.dart';
 import 'package:mob_disocrd/ui/tab/chat/chat.dart';
 import 'package:mob_disocrd/ui/tab/tabbar.dart';
-import 'package:path/path.dart';
 
+// ignore: non_constant_identifier_names
 final go_router = GoRouter(
-  initialLocation: AppRoute.tabbar,
+  initialLocation: AppRoute.splash,
   routes: [
     GoRoute(
       path: AppRoute.splash,

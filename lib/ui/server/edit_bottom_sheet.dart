@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/data/database/database.dart';
-import 'package:flutter_advanced_avatar/flutter_advanced_avatar.dart';
 
 class EditServerBottomSheet extends ConsumerWidget {
   final ChannelData channel;

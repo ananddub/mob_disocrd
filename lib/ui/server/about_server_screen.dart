@@ -4,7 +4,7 @@ import 'package:mob_disocrd/core/app_route.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 
 class AboutServerScreen extends StatelessWidget {
-  const AboutServerScreen({Key? key}) : super(key: key);
+  const AboutServerScreen({super.key});
   void onClickForeMe(BuildContext context) {
     context.push(AppRoute.serverSetup);
   }

@@ -6,8 +6,8 @@ class RoleService {
   factory RoleService() => _instance;
   RoleService._internal();
 
-  Future<int> createRole(String name, String? description) async {
-    return await db.createRole(name, description);
+  Future<int> createRole(int id ,String name, String? description) async {
+    return await db.createRole(id,name, description);
   }
 
   Stream<List<RoleData>> getAllRoles() {

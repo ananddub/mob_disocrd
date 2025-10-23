@@ -8,8 +8,9 @@ import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/core/app_route.dart';
 import 'package:intl/intl.dart';
 import 'package:mob_disocrd/data/database/database.dart';
-import 'package:mob_disocrd/data/service/service.dart';
+import 'package:mob_disocrd/data/repo/service.dart';
 import 'package:mob_disocrd/ui/tab/user/avtar.dart';
+import 'package:rxdart/subjects.dart';
 
 Color hexToColor(String? code) {
   if (code == null || code.isEmpty) {
@@ -20,21 +21,25 @@ Color hexToColor(String? code) {
 
 class MessageListItem extends ConsumerWidget {
   final MessageData message;
-  const MessageListItem({required this.message});
+  final user = BehaviorSubject<UserData?>.seeded(null);
+  MessageListItem({super.key, required this.message});
   void moveChat(BuildContext context, final user) {
-    context.push('${AppRoute.chat}', extra: user);
+    context.push(AppRoute.chat, extra: user);
+  }
+
+  void listner(int userId) {
+    Services.user.getUserById(userId).watchSingleOrNull().listen((event) {
+      user.add(event);
+    });
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user_id = message.senderId == 1 ? message.userId : message.senderId;
-
+    final userId = message.senderId == 1 ? message.reciverId : message.senderId;
+    listner(userId);
     return StreamBuilder(
-      stream: Services.user.getUserById(user_id).watchSingleOrNull(),
+      stream: user.stream,
       builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return Center(child: CircularProgressIndicator());
-        }
         if (snapshot.hasError) {
           return Center(child: Text('Error: ${snapshot.error}'));
         }
@@ -99,6 +104,10 @@ class MessageListItem extends ConsumerWidget {
       image: user.profilePic != null && user.profilePic!.isNotEmpty
           ? NetworkImage(user.profilePic!)
           : null,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: [BoxShadow(color: Colors.black54, blurRadius: 16.0)],
+      ),
       child: Container(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
@@ -110,10 +119,6 @@ class MessageListItem extends ConsumerWidget {
           backgroundColor: Colors.transparent,
           child: Image.asset(AppIcons.img_log_dark),
         ),
-      ),
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        boxShadow: [BoxShadow(color: Colors.black54, blurRadius: 16.0)],
       ),
     );
   }

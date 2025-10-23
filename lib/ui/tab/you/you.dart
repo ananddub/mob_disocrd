@@ -2,14 +2,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/ui/tab/user/avtar.dart';
 
 class YouScreen extends ConsumerWidget {
+  const YouScreen({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final height = kToolbarHeight;
 
     return Scaffold(
       body: Column(
