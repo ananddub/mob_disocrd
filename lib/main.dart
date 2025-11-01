@@ -11,10 +11,10 @@ final silentDb = AppDatabase();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  db.deleteChannelAll();
-  db.deleteFreindAll();
-  db.deleteMessageAll();
-  db.deletUserAllExceptMain();
+  // db.deleteChannelAll();
+  // db.deleteFreindAll();
+  // db.deleteMessageAll();
+  // db.deletUserAllExceptMain();
   runApp(ProviderScope(child: const MyApp()));
 }
 

@@ -18,7 +18,6 @@ class ChannelMemberService {
     final mydb = isSilent ? silentDb : db;
     return await mydb.createChannelMember(channelId, userId, role, joinedAt);
   }
-
   Stream<List<ChannelMemberData>> getAllChannelMembers() {
     return db.getChannelMembersAll().watch();
   }

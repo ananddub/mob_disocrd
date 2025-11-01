@@ -57,6 +57,8 @@ dependencies:
     chatview: ^2.5.0
     phoenix_wings: ^1.0.2
     device_info_plus: ^12.2.0
+    grpc: ^4.3.1
+    protobuf: ^5.0.0
 
 dev_dependencies:
     flutter_test:
@@ -76,7 +78,7 @@ dev_dependencies:
     freezed: ^3.2.3
     drift_dev: ^2.28.3
     build_web_compilers: ^4.0.7
-
+    protoc_plugin: any
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
