@@ -1,23 +1,27 @@
 import 'user.drift';
 
 CREATE TABLE freind (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER REFERENCES user ON DELETE CASCADE,
-    friend_id INTEGER NOT NULL UNIQUE REFERENCES user ON DELETE CASCADE,
+    friend_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    status VARCHAR(20) DEFAULT 'pending' NOT NULL CHECK (status IN ('pending', 'accepted', 'rejected', 'blocked')),
+    alias_name VARCHAR(100),
     is_accepted BOOLEAN DEFAULT FALSE NOT NULL,
     is_blocked BOOLEAN DEFAULT FALSE NOT NULL,
     is_favorite BOOLEAN DEFAULT FALSE NOT NULL,
     is_rejected BOOLEAN DEFAULT FALSE NOT NULL,
     is_pending BOOLEAN DEFAULT TRUE NOT NULL,
-    status VARCHAR(50) NOT NULL,
+    is_deleted BOOLEAN DEFAULT FALSE,
     created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
     updated_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
-    UNIQUE (user_id, friend_id)
+    UNIQUE (user_id, friend_id),
+    CHECK (user_id != friend_id)
 );
 
 
 createFriend:
-  INSERT OR REPLACE INTO freind (user_id, friend_id, is_accepted, is_blocked, is_favorite, is_rejected, is_pending, status )
-  VALUES (:user_id, :friend_id, :is_accepted, :is_blocked, :is_favorite, :is_rejected, :is_pending, :status );
+  INSERT OR REPLACE INTO freind (user_id, friend_id, status, alias_name, is_accepted, is_blocked, is_favorite, is_rejected, is_pending, is_deleted)
+  VALUES (:user_id, :friend_id, :status, :alias_name, :is_accepted, :is_blocked, :is_favorite, :is_rejected, :is_pending, :is_deleted);
 
 getFriendsAll:
     SELECT * FROM freind;
