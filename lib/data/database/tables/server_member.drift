@@ -1,0 +1,24 @@
+import 'server.drift';
+import 'user.drift';
+
+CREATE TABLE server_member (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    server_id INTEGER NOT NULL REFERENCES server ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    nickname VARCHAR(100),
+    joined_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    is_muted BOOLEAN DEFAULT FALSE,
+    is_deafened BOOLEAN DEFAULT FALSE,
+    updated_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    UNIQUE (server_id, user_id)
+);
+
+createServerMember: INSERT OR REPLACE INTO server_member (server_id, user_id, nickname, is_muted, is_deafened)
+    VALUES (:server_id, :user_id, :nickname, :is_muted, :is_deafened);
+getAllServerMembers: SELECT * FROM server_member;
+getServerMembersByServerId: SELECT * FROM server_member WHERE server_id = :server_id;
+getServerMemberById: SELECT * FROM server_member WHERE id = :id;
+getServerMemberByUserAndServer: SELECT * FROM server_member WHERE server_id = :server_id AND user_id = :user_id;
+updateServerMember: UPDATE server_member SET nickname = :nickname, is_muted = :is_muted, is_deafened = :is_deafened, updated_at = strftime('%s', 'now') WHERE id = :id;
+deleteServerMember: DELETE FROM server_member WHERE id = :id;
+deleteServerMemberByUserAndServer: DELETE FROM server_member WHERE server_id = :server_id AND user_id = :user_id;

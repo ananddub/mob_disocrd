@@ -23,6 +23,21 @@ part 'database.g.dart';
     'tables/text_group.drift',
     'tables/sync.drift',
     'tables/counter.drift',
+    'tables/server.drift',
+    'tables/server_member.drift',
+    'tables/member_role.drift',
+    'tables/channel_permission.drift',
+    'tables/message_attachment.drift',
+    'tables/message_reaction.drift',
+    'tables/message_mention.drift',
+    'tables/dm_channel.drift',
+    'tables/dm_participant.drift',
+    'tables/invite.drift',
+    'tables/ban.drift',
+    'tables/emoji.drift',
+    'tables/voice_state.drift',
+    'tables/user_presence.drift',
+    'tables/audit_log.drift',
   },
 )
 class AppDatabase extends _$AppDatabase {
@@ -40,7 +55,7 @@ QueryExecutor _openConnection() {
       Platform.isWindows) {
     final db = LazyDatabase(() async {
       final dbFolder = await getApplicationDocumentsDirectory();
-      final path = '${dbFolder.path}/fdasdf.sqlite';
+      final path = '${dbFolder.path}/test.sqlite';
       return NativeDatabase(File(path));
     });
     return db;

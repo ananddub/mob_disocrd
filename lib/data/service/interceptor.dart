@@ -23,4 +23,7 @@ class AuthInterceptor implements ClientInterceptor {
     }
     return options;
   }
+
 }
+
+AuthInterceptor authInterceptor = AuthInterceptor();

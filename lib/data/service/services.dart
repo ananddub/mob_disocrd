@@ -1,4 +1,6 @@
 import 'package:grpc/grpc.dart';
+import 'package:mob_disocrd/data/repo/tables.dart';
+import 'package:mob_disocrd/data/service/interceptor.dart';
 import 'auth_service.dart';
 import 'channel_service.dart';
 import 'dm_service.dart';
@@ -45,7 +47,6 @@ class Services {
     _sync = SyncService(_channel!);
   }
 
-  static void setToken(String token) => _authInterceptor?.setToken(token);
 
   static AuthService get auth => _auth!;
   static ChannelService get channel => _channel_service!;
@@ -58,6 +59,13 @@ class Services {
   static TextChannelService get textChannel => _textChannel!;
   static VoiceChannelService get voiceChannel => _voiceChannel!;
   static SyncService get sync => _sync!;
-
+  static bool _flag = true;
+  static listenAuth(){
+    if(!_flag) return;
+    _flag = false;
+    Tables.user.getMainUser().watchSingle().distinct().listen((event){
+      authInterceptor.setToken(event!.accessToken!);
+    });
+  }
   static Future<void> shutdown() => _channel?.shutdown() ?? Future.value();
 }

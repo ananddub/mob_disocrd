@@ -1,0 +1,22 @@
+import 'user.drift';
+
+CREATE TABLE user_presence (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL UNIQUE REFERENCES user ON DELETE CASCADE,
+    status VARCHAR(20) DEFAULT 'offline' CHECK (status IN ('online', 'idle', 'dnd', 'offline', 'invisible')),
+    custom_status VARCHAR(255),
+    custom_status_emoji VARCHAR(100),
+    custom_status_expires_at INTEGER,
+    activity VARCHAR(255),
+    last_seen INTEGER DEFAULT (strftime('%s', 'now')),
+    updated_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL
+);
+
+createUserPresence: INSERT OR REPLACE INTO user_presence (user_id, status, custom_status, custom_status_emoji, custom_status_expires_at, activity)
+    VALUES (:user_id, :status, :custom_status, :custom_status_emoji, :custom_status_expires_at, :activity);
+getAllUserPresences: SELECT * FROM user_presence;
+getUserPresenceByUserId: SELECT * FROM user_presence WHERE user_id = :user_id;
+getUserPresencesByStatus: SELECT * FROM user_presence WHERE status = :status;
+updateUserPresence: UPDATE user_presence SET status = :status, custom_status = :custom_status, custom_status_emoji = :custom_status_emoji, custom_status_expires_at = :custom_status_expires_at, activity = :activity, last_seen = strftime('%s', 'now'), updated_at = strftime('%s', 'now') WHERE user_id = :user_id;
+updateUserPresenceStatus: UPDATE user_presence SET status = :status, last_seen = strftime('%s', 'now'), updated_at = strftime('%s', 'now') WHERE user_id = :user_id;
+deleteUserPresence: DELETE FROM user_presence WHERE user_id = :user_id;

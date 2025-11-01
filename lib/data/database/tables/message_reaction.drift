@@ -1,0 +1,20 @@
+import 'message.drift';
+import 'user.drift';
+
+CREATE TABLE message_reaction (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    message_id VARCHAR(100) NOT NULL REFERENCES message ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    emoji VARCHAR(100) NOT NULL,
+    emoji_id VARCHAR(50),
+    created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    UNIQUE (message_id, user_id, emoji)
+);
+
+createMessageReaction: INSERT OR REPLACE INTO message_reaction (message_id, user_id, emoji, emoji_id)
+    VALUES (:message_id, :user_id, :emoji, :emoji_id);
+getAllMessageReactions: SELECT * FROM message_reaction;
+getMessageReactionsByMessageId: SELECT * FROM message_reaction WHERE message_id = :message_id;
+getMessageReactionsByUserId: SELECT * FROM message_reaction WHERE user_id = :user_id;
+deleteMessageReaction: DELETE FROM message_reaction WHERE id = :id;
+deleteMessageReactionByUserAndEmoji: DELETE FROM message_reaction WHERE message_id = :message_id AND user_id = :user_id AND emoji = :emoji;

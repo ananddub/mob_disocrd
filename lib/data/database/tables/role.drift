@@ -1,15 +1,27 @@
 CREATE TABLE role (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name VARCHAR(50) NOT NULL UNIQUE,
+    server_id INTEGER,
+    name VARCHAR(100) NOT NULL,
+    color VARCHAR(7) DEFAULT '#99AAB5',
+    hoist BOOLEAN DEFAULT FALSE,
+    position INTEGER DEFAULT 0,
+    permissions INTEGER DEFAULT 0,
+    mentionable BOOLEAN DEFAULT FALSE,
+    icon VARCHAR(255),
     description TEXT,
+    is_default BOOLEAN DEFAULT FALSE,
+    is_deleted BOOLEAN DEFAULT FALSE,
     created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
-    updated_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL
+    updated_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    UNIQUE (server_id, name)
 );
 
-createRole: INSERT OR REPLACE INTO role (id,name, description) VALUES (:id,:name, :description);
-getAllRoles: SELECT * FROM role;
+createRole: INSERT OR REPLACE INTO role (id, server_id, name, color, hoist, position, permissions, mentionable, icon, description, is_default) 
+    VALUES (:id, :server_id, :name, :color, :hoist, :position, :permissions, :mentionable, :icon, :description, :is_default);
+getAllRoles: SELECT * FROM role WHERE is_deleted = FALSE ORDER BY position;
 getRoleById: SELECT * FROM role WHERE id = :id;
-updateRole: UPDATE role SET name = :name, description = :description, updated_at = strftime('%s', 'now') WHERE id = :id;
+getRolesByServerId: SELECT * FROM role WHERE server_id = :server_id AND is_deleted = FALSE ORDER BY position;
+updateRole: UPDATE role SET name = :name, color = :color, hoist = :hoist, position = :position, permissions = :permissions, mentionable = :mentionable, icon = :icon, description = :description, updated_at = strftime('%s', 'now') WHERE id = :id;
 deleteRole: DELETE FROM role WHERE id = :id;
 
 getAllRoles: SELECT * FROM role;

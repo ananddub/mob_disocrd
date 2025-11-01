@@ -1,25 +1,25 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mob_disocrd/data/database/database.dart';
-import 'package:mob_disocrd/data/repo/service.dart';
+import 'package:mob_disocrd/data/repo/tables.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/sidebar.dart';
 
 final serverProvider = StreamProvider<List<ChannelData?>>((ref) {
-  return Services.channel.getAllChannels().watch();
+  return Tables.channel.getAllChannels().watch();
 });
 
 Stream<List<TextGroupData?>> getGroup(WidgetRef ref) {
   final actchannel = ref.read(activeChannel);
-  return Services.textGroup.getTextGroupById(actchannel!.id).watch();
+  return Tables.textGroup.getTextGroupById(actchannel!.id).watch();
 }
 
 Stream<List<TextChannelData?>> getTextChannel(id) {
-  return Services.textChannel.getTextChannelById(id).watch();
+  return Tables.textChannel.getTextChannelById(id).watch();
 }
 
 final messageProvider = StreamProvider<List<MessageData>?>((ref) {
-  return Services.message.getAllMessages().watch();
+  return Tables.message.getAllMessages().watch();
 });
 
 final userProvder = FutureProvider.family((ref, int id) {
-  return Services.user.getUserById(id).getSingleOrNull();
+  return Tables.user.getUserById(id).getSingleOrNull();
 });

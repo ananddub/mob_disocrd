@@ -1,0 +1,23 @@
+import 'server.drift';
+import 'user.drift';
+
+CREATE TABLE ban (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    server_id INTEGER NOT NULL REFERENCES server ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    moderator_id INTEGER NOT NULL REFERENCES user ON DELETE SET NULL,
+    reason TEXT,
+    expires_at INTEGER,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    UNIQUE (server_id, user_id)
+);
+
+createBan: INSERT OR REPLACE INTO ban (server_id, user_id, moderator_id, reason, expires_at)
+    VALUES (:server_id, :user_id, :moderator_id, :reason, :expires_at);
+getAllBans: SELECT * FROM ban WHERE is_deleted = FALSE;
+getBansByServerId: SELECT * FROM ban WHERE server_id = :server_id AND is_deleted = FALSE;
+getBansByUserId: SELECT * FROM ban WHERE user_id = :user_id AND is_deleted = FALSE;
+getBanByServerAndUser: SELECT * FROM ban WHERE server_id = :server_id AND user_id = :user_id AND is_deleted = FALSE;
+deleteBan: DELETE FROM ban WHERE id = :id;
+softDeleteBan: UPDATE ban SET is_deleted = TRUE WHERE id = :id;

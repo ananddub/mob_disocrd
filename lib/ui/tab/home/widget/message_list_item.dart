@@ -8,7 +8,7 @@ import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/core/app_route.dart';
 import 'package:intl/intl.dart';
 import 'package:mob_disocrd/data/database/database.dart';
-import 'package:mob_disocrd/data/repo/service.dart';
+import 'package:mob_disocrd/data/repo/tables.dart';
 import 'package:mob_disocrd/ui/tab/user/avtar.dart';
 import 'package:rxdart/subjects.dart';
 
@@ -28,7 +28,7 @@ class MessageListItem extends ConsumerWidget {
   }
 
   void listner(int userId) {
-    Services.user.getUserById(userId).watchSingleOrNull().listen((event) {
+    Tables.user.getUserById(userId).watchSingleOrNull().listen((event) {
       user.add(event);
     });
   }

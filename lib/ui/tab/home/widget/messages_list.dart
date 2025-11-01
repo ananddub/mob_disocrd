@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mob_disocrd/data/database/database.dart';
-import 'package:mob_disocrd/data/repo/service.dart';
+import 'package:mob_disocrd/data/repo/tables.dart';
 import 'package:rxdart/subjects.dart';
 import 'message_list_item.dart';
 
@@ -10,7 +10,7 @@ class MessagesList extends ConsumerWidget {
 
   MessagesList({super.key});
   void listner() {
-    Services.message.getAllMessages().watch().listen((event) {
+    Tables.message.getAllMessages().watch().listen((event) {
       chat.add(event);
     });
   }

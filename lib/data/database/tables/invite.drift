@@ -1,0 +1,35 @@
+import 'server.drift';
+import 'channel.drift';
+import 'user.drift';
+CREATE TABLE invite (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    code VARCHAR(20) NOT NULL UNIQUE,
+    server_id INTEGER NOT NULL REFERENCES server ON DELETE CASCADE,
+    channel_id INTEGER REFERENCES channel ON DELETE CASCADE,
+    inviter_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    max_uses INTEGER DEFAULT 0,
+    uses INTEGER DEFAULT 0,
+    max_age INTEGER DEFAULT 0,
+    "temporary" INTEGER DEFAULT 0,
+    is_deleted INTEGER DEFAULT 0,
+    created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    expires_at INTEGER DEFAULT NULL
+);
+
+createInvite:
+  INSERT OR REPLACE INTO invite (code, server_id, channel_id, inviter_id, max_uses, 
+  uses, max_age, "temporary", expires_at)
+  VALUES (:code, :server_id, :channel_id, :inviter_id, :max_uses, :uses, 
+  :max_age, :temporary, :expires_at);
+
+
+
+getAllInvites: SELECT * FROM invite WHERE is_deleted = 0;
+getInviteByCode: SELECT * FROM invite WHERE code = :code AND is_deleted = 0;
+getInvitesByServerId: SELECT * FROM invite WHERE server_id = :server_id AND is_deleted = 0;
+getInvitesByInviterId: SELECT * FROM invite WHERE inviter_id = :inviter_id AND is_deleted = 0;
+updateInviteUses: UPDATE invite SET uses = :uses WHERE id = :id;
+deleteInvite: DELETE FROM invite WHERE id = :id;
+softDeleteInvite: UPDATE invite SET is_deleted = 1 WHERE id = :id;
+
+

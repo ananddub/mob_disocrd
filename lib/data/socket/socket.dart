@@ -1,9 +1,7 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:mob_disocrd/data/database/database.dart';
-import 'package:mob_disocrd/data/repo/service.dart';
-import 'package:mob_disocrd/data/socket/model/user.dart';
+import 'package:mob_disocrd/data/repo/tables.dart';
 import 'package:phoenix_wings/phoenix_wings.dart';
 
 class Phoenix {
@@ -32,8 +30,8 @@ class Phoenix {
     await _initialized;
   }
  static Future<Map<String, dynamic>> getUserData() async {
-  final userService = Services.user;
-  final friendService = Services.friend;
+  final userService = Tables.user;
+  final friendService = Tables.friend;
     final user = await userService.getMainUser().getSingle();
     final friends = await friendService.getFreindsOnly().get();
     final nonNullableFriends = friends

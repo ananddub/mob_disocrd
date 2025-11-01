@@ -1,0 +1,27 @@
+import 'user.drift';
+
+CREATE TABLE server (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(100) NOT NULL,
+    icon VARCHAR(255),
+    banner VARCHAR(255),
+    description TEXT,
+    owner_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    region VARCHAR(50) DEFAULT 'auto',
+    member_count INTEGER DEFAULT 1,
+    is_verified BOOLEAN DEFAULT FALSE,
+    vanity_url VARCHAR(50) UNIQUE,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    updated_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL
+);
+
+createServer: INSERT OR REPLACE INTO server (id, name, icon, banner, description, owner_id, region, member_count, is_verified, vanity_url)
+    VALUES (:id, :name, :icon, :banner, :description, :owner_id, :region, :member_count, :is_verified, :vanity_url);
+getAllServers: SELECT * FROM server WHERE is_deleted = FALSE;
+getServerById: SELECT * FROM server WHERE id = :id;
+getServerByOwnerId: SELECT * FROM server WHERE owner_id = :owner_id AND is_deleted = FALSE;
+updateServer: UPDATE server SET name = :name, icon = :icon, banner = :banner, description = :description, region = :region, vanity_url = :vanity_url, updated_at = strftime('%s', 'now') WHERE id = :id;
+updateServerMemberCount: UPDATE server SET member_count = :member_count, updated_at = strftime('%s', 'now') WHERE id = :id;
+deleteServer: DELETE FROM server WHERE id = :id;
+softDeleteServer: UPDATE server SET is_deleted = TRUE, updated_at = strftime('%s', 'now') WHERE id = :id;

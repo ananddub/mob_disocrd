@@ -1,0 +1,20 @@
+import 'dm_channel.drift';
+import 'user.drift';
+
+CREATE TABLE dm_participant (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    dm_channel_id INTEGER NOT NULL REFERENCES dm_channel ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    last_read_message_id VARCHAR(100),
+    joined_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    updated_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    UNIQUE (dm_channel_id, user_id)
+);
+
+createDmParticipant: INSERT OR REPLACE INTO dm_participant (dm_channel_id, user_id, last_read_message_id)
+    VALUES (:dm_channel_id, :user_id, :last_read_message_id);
+getAllDmParticipants: SELECT * FROM dm_participant;
+getDmParticipantsByChannelId: SELECT * FROM dm_participant WHERE dm_channel_id = :dm_channel_id;
+getDmParticipantsByUserId: SELECT * FROM dm_participant WHERE user_id = :user_id;
+updateDmParticipant: UPDATE dm_participant SET last_read_message_id = :last_read_message_id, updated_at = strftime('%s', 'now') WHERE id = :id;
+deleteDmParticipant: DELETE FROM dm_participant WHERE id = :id;

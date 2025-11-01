@@ -9,7 +9,7 @@ import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/core/app_route.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/data/database/database.dart';
-import 'package:mob_disocrd/data/repo/service.dart';
+import 'package:mob_disocrd/data/repo/tables.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/message_list_item.dart';
 import 'package:mob_disocrd/ui/tab/user/avtar.dart';
 import 'package:rxdart/rxdart.dart';
@@ -27,11 +27,11 @@ class Sidebar extends ConsumerWidget {
   );
 
   void listner() {
-    Services.message.getUnReadTotal().watch().listen((event) {
+    Tables.message.getUnReadTotal().watch().listen((event) {
       unreadTotal.add(event);
     });
 
-    Services.channel.getAllChannels().watch().listen((event) {
+    Tables.channel.getAllChannels().watch().listen((event) {
       channelData.add(event);
     });
   }
@@ -164,7 +164,7 @@ class Sidebar extends ConsumerWidget {
                 onReorder: (oldIndex, newIndex) {
                   final movedItem = data.removeAt(oldIndex);
                   data.insert(newIndex, movedItem);
-                  Services.channel.updateChannelPosition(data);
+                  Tables.channel.updateChannelPosition(data);
                 },
                 proxyDecorator:
                     (Widget child, int index, Animation<double> animation) {

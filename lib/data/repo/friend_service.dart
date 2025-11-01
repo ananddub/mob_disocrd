@@ -9,23 +9,27 @@ class FriendService {
 
   Future<int?> createFriend(
     int friendId,
+    String status,
+    String? aliasName,
     bool isAccepted,
     bool isBlocked,
     bool isFavorite,
     bool isRejected,
     bool isPending,
-    String status,
+    bool isDeleted,
   ) async {
     final userId =  await db.getMainUser().getSingle().then((value) => value.id);
     return await db.createFriend(
       userId,
       friendId,
+      status,
+      aliasName,
       isAccepted,
       isBlocked,
       isFavorite,
       isRejected,
       isPending,
-      status,
+      isDeleted,
     );
   }
 

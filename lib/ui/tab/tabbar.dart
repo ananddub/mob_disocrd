@@ -2,7 +2,7 @@ import 'package:amicons/amicons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mob_disocrd/data/repo/service.dart';
+import 'package:mob_disocrd/data/repo/tables.dart';
 import 'package:mob_disocrd/data/socket/chat.dart';
 import 'package:mob_disocrd/data/socket/socket.dart';
 import 'package:mob_disocrd/data/socket/user.dart';
@@ -33,7 +33,7 @@ class _TabBarLayoutState extends ConsumerState<TabBarLayout> {
     });
   }
   void userId()async {
-    final userId = await Services.user.getMainUser().getSingleOrNull();
+    final userId = await Tables.user.getMainUser().getSingleOrNull();
     try{
 
     

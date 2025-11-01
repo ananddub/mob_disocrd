@@ -13,5 +13,6 @@ createVoiceChannel: INSERT OR REPLACE INTO voice_channel (channel_id, isActive, 
 updateVoiceChannel: UPDATE voice_channel SET isActive = :isActive, started_at = :started_at, ended_at = :ended_at WHERE id = :id;
 deleteVoiceChannel: DELETE FROM voice_channel WHERE id = :id;
 
+
 getAllVoiceChannels: SELECT * FROM voice_channel;
 getVoiceChannelById: SELECT * FROM voice_channel WHERE id = :id;

@@ -7,9 +7,39 @@ class ChannelService {
   factory ChannelService() => _instance;
   ChannelService._internal();
 
-  Future<void> createChannel(String uniqueId, String name, String? pic) async {
+  Future<void> createChannel({
+    int? serverId,
+    int? categoryId,
+    required String uniqueId,
+    required String name,
+    required String type,
+    String? pic,
+    int position = 0,
+    String? topic,
+    String? description,
+    bool isNsfw = false,
+    int slowmodeDelay = 0,
+    int userLimit = 0,
+    int bitrate = 64000,
+    bool isPrivate = false,
+  }) async {
     await db.transaction(() async {
-      await db.createChannel(uniqueId, name, pic);
+      await db.createChannel(
+        serverId,
+        categoryId,
+        uniqueId,
+        name,
+        type,
+        pic,
+        position,
+        topic,
+        description,
+        isNsfw,
+        slowmodeDelay,
+        userLimit,
+        bitrate,
+        isPrivate,
+      );
       final data = await db.getAllChannels().get();
       for (var i = 0; i < data.length; i++) {
         final channel = data[i];
@@ -33,17 +63,25 @@ class ChannelService {
   Future<bool> updateChannel(
     String uniqueId,
     String name,
+    String type,
     String? pic,
     int position,
+    String? topic,
     String? description,
     int? groupId,
+    bool isNsfw,
+    int slowmodeDelay,
   ) async {
     return await db.updateChannel(
           name,
+          type,
           pic,
           position,
+          topic,
           description,
           groupId,
+          isNsfw,
+          slowmodeDelay,
           uniqueId,
         ) >
         0;

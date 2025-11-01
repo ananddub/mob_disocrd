@@ -1,0 +1,23 @@
+import 'server.drift';
+import 'user.drift';
+
+CREATE TABLE audit_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    server_id INTEGER NOT NULL REFERENCES server ON DELETE CASCADE,
+    user_id INTEGER REFERENCES user ON DELETE SET NULL,
+    actions VARCHAR(50) NOT NULL,
+    target_id INTEGER,
+    target_type VARCHAR(50),
+    changess TEXT,
+    reason TEXT,
+    created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL
+);
+
+createAuditLog: INSERT OR REPLACE INTO audit_log (server_id, user_id, actions, target_id, target_type, changess, reason) VALUES (:server_id, :user_id, :actions, :target_id, :target_type, :changess, :reason);
+getAllAuditLogs: SELECT * FROM audit_log;
+getAuditLogsByServerId: SELECT * FROM audit_log WHERE server_id = :server_id ORDER BY created_at DESC;
+getAuditLogsByUserId: SELECT * FROM audit_log WHERE user_id = :user_id ORDER BY created_at DESC;
+getAuditLogsByServerAndAction: SELECT * FROM audit_log WHERE server_id = :server_id AND actions = :actions ORDER BY created_at DESC;
+deleteAuditLog: DELETE FROM audit_log WHERE id = :id;
+
+getAuditLogsByAction: SELECT * FROM audit_log WHERE actions = :actions ORDER BY created_at DESC;

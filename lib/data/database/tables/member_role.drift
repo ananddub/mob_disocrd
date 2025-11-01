@@ -1,0 +1,19 @@
+import 'server_member.drift';
+import 'role.drift';
+
+CREATE TABLE member_role (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    member_id INTEGER NOT NULL REFERENCES server_member ON DELETE CASCADE,
+    role_id INTEGER NOT NULL REFERENCES role ON DELETE CASCADE,
+    assigned_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    updated_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    UNIQUE (member_id, role_id)
+);
+
+createMemberRole: INSERT OR REPLACE INTO member_role (member_id, role_id)
+    VALUES (:member_id, :role_id);
+getAllMemberRoles: SELECT * FROM member_role;
+getMemberRolesByMemberId: SELECT * FROM member_role WHERE member_id = :member_id;
+getMemberRolesByRoleId: SELECT * FROM member_role WHERE role_id = :role_id;
+deleteMemberRole: DELETE FROM member_role WHERE id = :id;
+deleteMemberRoleByMemberAndRole: DELETE FROM member_role WHERE member_id = :member_id AND role_id = :role_id;

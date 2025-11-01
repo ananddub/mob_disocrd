@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/app_fonts.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
-import 'package:mob_disocrd/data/repo/service.dart';
+import 'package:mob_disocrd/data/repo/tables.dart';
 import 'package:mob_disocrd/data/socket/chat.dart';
 
 class MessagesActions extends StatelessWidget {
   const MessagesActions({super.key});
   void SendFreindRequest()async{
-      final userId = await Services.user.getMainUser().getSingleOrNull()
+      final userId = await Tables.user.getMainUser().getSingleOrNull()
       .then((value) => value?.id);
 
       debugPrint("sending your  id  $userId");

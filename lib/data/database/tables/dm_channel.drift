@@ -1,0 +1,22 @@
+import 'user.drift';
+
+CREATE TABLE dm_channel (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(100),
+    icon VARCHAR(255),
+    owner_id INTEGER REFERENCES user ON DELETE SET NULL,
+    is_group BOOLEAN DEFAULT FALSE,
+    last_message_id VARCHAR(100),
+    last_message_at INTEGER,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL
+);
+
+createDmChannel: INSERT OR REPLACE INTO dm_channel (name, icon, owner_id, is_group, last_message_id, last_message_at)
+    VALUES (:name, :icon, :owner_id, :is_group, :last_message_id, :last_message_at);
+getAllDmChannels: SELECT * FROM dm_channel WHERE is_deleted = FALSE ORDER BY last_message_at DESC;
+getDmChannelById: SELECT * FROM dm_channel WHERE id = :id;
+getDmChannelsByOwnerId: SELECT * FROM dm_channel WHERE owner_id = :owner_id AND is_deleted = FALSE ORDER BY last_message_at DESC;
+updateDmChannel: UPDATE dm_channel SET name = :name, icon = :icon, last_message_id = :last_message_id, last_message_at = :last_message_at WHERE id = :id;
+deleteDmChannel: DELETE FROM dm_channel WHERE id = :id;
+softDeleteDmChannel: UPDATE dm_channel SET is_deleted = TRUE WHERE id = :id;

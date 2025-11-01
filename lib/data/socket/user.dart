@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:mob_disocrd/data/database/database.dart';
-import 'package:mob_disocrd/data/repo/service.dart';
+import 'package:mob_disocrd/data/repo/tables.dart';
 import 'package:mob_disocrd/data/socket/model/user.dart';
 import 'package:mob_disocrd/data/socket/socket.dart';
 import 'package:phoenix_wings/phoenix_wings.dart';
@@ -17,8 +17,8 @@ class UserEvent{
 }
 class UserSocket {
   static  PhoenixChannel? channel;
-  static final userService = Services.user;
-  static final friendService = Services.friend;
+  static final userService = Tables.user;
+  static final friendService = Tables.friend;
   
   static bool _initialized = false;
   
@@ -72,15 +72,15 @@ class UserSocket {
       id: user['id'],
     );
 
-    await friendService.createFriend(
-      user['user_id'],
-      false,
-      false,
-      false,
-      false,
-      true,
-      payload['status'],
-    );
+    // await friendService.createFriend(
+    //   user['user_id'],
+    //   false,
+    //   false,
+    //   false,
+    //   false,
+    //   true,
+    //   payload['status'],
+    // );
   }
 
   static Future<void> accept(payload) async {
@@ -99,15 +99,15 @@ class UserSocket {
       id: user['id'],
        
     );
-    await friendService.createFriend(
-      user['id'],
-      true,
-      false,
-      false,
-      false,
-      false,
-      user['status'],
-    );
+    // await friendService.createFriend(
+    //   user['id'],
+    //   true,
+    //   false,
+    //   false,
+    //   false,
+    //   false,
+    //   user['status'],
+    // );
   }
 
   static sendFreindRequest(int friendId) {
@@ -133,15 +133,15 @@ class UserSocket {
        
 
     );
-    await friendService.createFriend(
-      user['id'],
-      false,
-      true,
-      false,
-      false,
-      false,
-      user['status'],
-    );
+    // await friendService.createFriend(
+    //   user['id'],
+    //   false,
+    //   true,
+    //   false,
+    //   false,
+    //   false,
+    //   user['status'],
+    // );
   }
 
   static Future<void> reject(payload) async {

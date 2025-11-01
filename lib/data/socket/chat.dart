@@ -1,7 +1,7 @@
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/widgets.dart';
 import 'package:mob_disocrd/data/database/database.dart';
-import 'package:mob_disocrd/data/repo/service.dart';
+import 'package:mob_disocrd/data/repo/tables.dart';
 import 'package:mob_disocrd/data/socket/model/user.dart';
 import 'package:mob_disocrd/data/socket/socket.dart';
 import 'package:phoenix_wings/phoenix_wings.dart';
@@ -24,9 +24,9 @@ class MsgEvent {
 
 class MsgSocket {
   static  PhoenixChannel? channel;
-  static final userService = Services.user;
-  static final friendService = Services.friend;
-  static final messageService = Services.message;
+  static final userService = Tables.user;
+  static final friendService = Tables.friend;
+  static final messageService = Tables.message;
   
   static bool _initialized = false;
   
@@ -89,25 +89,25 @@ class MsgSocket {
         id: parsedUserId,
       );
 
-      await friendService.createFriend(
-        userId,
-        false,
-        false,
-        false,
-        false,
-        false,
-        user['status']?.toString() ?? '',
-      );
+      // await friendService.createFriend(
+      //   userId,
+      //   false,
+      //   false,
+      //   false,
+      //   false,
+      //   false,
+      //   user['status']?.toString() ?? '',
+      // );
 
-      await messageService.createMessage(
-        message['id']?.toString() ?? Uuid().v4(),
-        receiverId,
-        parsedUserId,
-        message['reply_to_message_id'],
-        message['content']?.toString() ?? '',
-        false,
-        true,
-      );
+      // await messageService.createMessage(
+      //   message['id']?.toString() ?? Uuid().v4(),
+      //   receiverId,
+      //   parsedUserId,
+      //   message['reply_to_message_id'],
+      //   message['content']?.toString() ?? '',
+      //   false,
+      //   true,
+      // );
 
       debugPrint('New message processed: user=$parsedUserId receiver=$receiverId');
     } catch (e, st) {

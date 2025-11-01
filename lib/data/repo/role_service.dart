@@ -6,8 +6,32 @@ class RoleService {
   factory RoleService() => _instance;
   RoleService._internal();
 
-  Future<int> createRole(int id ,String name, String? description) async {
-    return await db.createRole(id,name, description);
+  Future<int> createRole({
+    required int id,
+    int? serverId,
+    required String name,
+    String? color,
+    bool? hoist,
+    int? position,
+    int? permissions,
+    bool? mentionable,
+    String? icon,
+    String? description,
+    bool? isDefault,
+  }) async {
+    return await db.createRole(
+      id,
+      serverId,
+      name,
+      color,
+      hoist,
+      position,
+      permissions,
+      mentionable,
+      icon,
+      description,
+      isDefault,
+    );
   }
 
   Stream<List<RoleData>> getAllRoles() {
@@ -18,8 +42,28 @@ class RoleService {
     return db.getRoleById(id).watchSingleOrNull();
   }
 
-  Future<bool> updateRole(int id, String name, String? description) async {
-    return await db.updateRole(name, description, id) > 0;
+  Future<bool> updateRole({
+    required int id,
+    required String name,
+    String? color,
+    bool? hoist,
+    int? position,
+    int? permissions,
+    bool? mentionable,
+    String? icon,
+    String? description,
+  }) async {
+    return await db.updateRole(
+      name,
+      color,
+      hoist,
+      position,
+      permissions,
+      mentionable,
+      icon,
+      description,
+      id,
+    ) > 0;
   }
 
   Future<int> deleteRole(int id) async {

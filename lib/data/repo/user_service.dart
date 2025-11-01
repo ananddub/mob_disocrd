@@ -15,10 +15,15 @@ class UserService {
     required String? profilePic,
     required bool isMain,
     required String status,
+    String? customStatus,
     required String? bio,
     required String? colorCode,
     required String? backgroundColor,
     required String? backgroundPic,
+    bool isBot = false,
+    bool isVerified = false,
+    bool is2faEnabled = false,
+    bool isDeleted = false,
     required int id,
        bool isSilent = false,
     }
@@ -29,7 +34,6 @@ class UserService {
       print("User with id $id is already the main user.");
       return 0;
     }
-    final existingUser = await mydb.getUserById(id).getSingleOrNull();
     return await mydb.createUser(
       id,
       username,
@@ -38,10 +42,15 @@ class UserService {
       profilePic,
       isMain,
       status,
+      customStatus,
       bio,
       colorCode,
       backgroundColor,
       backgroundPic,
+      isBot,
+      isVerified,
+      is2faEnabled,
+      isDeleted,
     );
   }
 
@@ -63,6 +72,7 @@ class UserService {
     String? fullName,
     String? profilePic,
     String status,
+    String? customStatus,
     String? bio,
     String? colorCode,
     String? backgroundColor,
@@ -77,6 +87,7 @@ class UserService {
           fullName,
           profilePic,
           status,
+          customStatus,
           bio,
           colorCode,
           backgroundColor,

@@ -1,0 +1,27 @@
+import 'server.drift';
+import 'user.drift';
+
+CREATE TABLE emoji (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    server_id INTEGER NOT NULL REFERENCES server ON DELETE CASCADE,
+    name VARCHAR(100) NOT NULL,
+    image_url VARCHAR(500) NOT NULL,
+    creator_id INTEGER REFERENCES user ON DELETE SET NULL,
+    require_colons BOOLEAN DEFAULT TRUE,
+    managed BOOLEAN DEFAULT FALSE,
+    animated BOOLEAN DEFAULT FALSE,
+    available BOOLEAN DEFAULT TRUE,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    UNIQUE (server_id, name)
+);
+
+createEmoji: INSERT OR REPLACE INTO emoji (server_id, name, image_url, creator_id, require_colons, managed, animated, available)
+    VALUES (:server_id, :name, :image_url, :creator_id, :require_colons, :managed, :animated, :available);
+getAllEmojis: SELECT * FROM emoji WHERE is_deleted = FALSE AND available = TRUE;
+getEmojisByServerId: SELECT * FROM emoji WHERE server_id = :server_id AND is_deleted = FALSE AND available = TRUE;
+getEmojiById: SELECT * FROM emoji WHERE id = :id;
+getEmojiByName: SELECT * FROM emoji WHERE name = :name AND server_id = :server_id;
+updateEmoji: UPDATE emoji SET name = :name, image_url = :image_url, require_colons = :require_colons, available = :available WHERE id = :id;
+deleteEmoji: DELETE FROM emoji WHERE id = :id;
+softDeleteEmoji: UPDATE emoji SET is_deleted = TRUE WHERE id = :id;

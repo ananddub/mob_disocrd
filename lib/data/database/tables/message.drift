@@ -1,20 +1,27 @@
 import 'user.drift';
 
 CREATE TABLE message (
-    id VARCHAR(100) UNIQUE PRIMARY KEY ,
-    reciver_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
+    id VARCHAR(100) UNIQUE PRIMARY KEY,
+    channel_id INTEGER REFERENCES channel ON DELETE CASCADE,
+    reciver_id INTEGER REFERENCES user ON DELETE CASCADE,
     sender_id INTEGER NOT NULL REFERENCES user ON DELETE CASCADE,
     reply_to_message_id INTEGER REFERENCES message ON DELETE SET NULL,
     content TEXT NOT NULL,
+    message_type VARCHAR(20) DEFAULT 'default' CHECK (message_type IN ('default', 'reply', 'system', 'user_join', 'user_leave', 'call', 'pinned')),
     isRead BOOLEAN DEFAULT FALSE NOT NULL,
     isDelivered BOOLEAN DEFAULT FALSE NOT NULL,
+    is_edited BOOLEAN DEFAULT FALSE,
+    is_pinned BOOLEAN DEFAULT FALSE,
+    mention_everyone BOOLEAN DEFAULT FALSE,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    edited_at INTEGER,
     created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL
 );
 
 
 createMessage:
-  INSERT OR REPLACE INTO message (id,reciver_id, sender_id, reply_to_message_id, content, isRead, isDelivered)
-  VALUES (:id,:reciver_id, :sender_id, :reply_to_message_id, :content, :isRead, :isDelivered);
+  INSERT OR REPLACE INTO message (id, channel_id, reciver_id, sender_id, reply_to_message_id, content, message_type, isRead, isDelivered, is_edited, is_pinned, mention_everyone)
+  VALUES (:id, :channel_id, :reciver_id, :sender_id, :reply_to_message_id, :content, :message_type, :isRead, :isDelivered, :is_edited, :is_pinned, :mention_everyone);
 
 getMessagesAll: WITH max_messages AS (
             SELECT

@@ -9,7 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/data/database/database.dart';
-import 'package:mob_disocrd/data/repo/service.dart';
+import 'package:mob_disocrd/data/repo/tables.dart';
 import 'package:mob_disocrd/main.dart';
 import 'package:mob_disocrd/ui/tab/chat/widget/bottom_sheet.dart';
 import 'package:mob_disocrd/ui/tab/chat/widget/chat_item.dart';
@@ -50,7 +50,7 @@ class ChatScreen extends ConsumerWidget {
   void sendMessage() async {
     final msgText = text.text.trim();
     if (msgText.isNotEmpty) {
-      await Services.message.createMessage(
+      await Tables.message.createMessage(
         const Uuid().v4(),
         senderUser.value!.id,
         activeUser.value!.id,
@@ -65,17 +65,17 @@ class ChatScreen extends ConsumerWidget {
 
   void listner() {
     _subscriptions.add(
-      Services.user.getMainUser().watchSingleOrNull().listen((event) {
+      Tables.user.getMainUser().watchSingleOrNull().listen((event) {
         activeUser.add(event);
       }),
     );
     _subscriptions.add(
-      Services.user.getUserById(user.id).watchSingleOrNull().listen((event) {
+      Tables.user.getUserById(user.id).watchSingleOrNull().listen((event) {
         senderUser.add(event);
       }),
     );
     _subscriptions.add(
-      Services.message
+      Tables.message
           .getMessageByUserId(user.id)
           .watch()
           .debounceTime(Duration(milliseconds: 300))

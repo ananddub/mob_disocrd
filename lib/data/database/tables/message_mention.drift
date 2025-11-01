@@ -1,0 +1,20 @@
+import 'message.drift';
+import 'user.drift';
+import 'role.drift';
+
+CREATE TABLE message_mention (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    message_id VARCHAR(100) NOT NULL REFERENCES message ON DELETE CASCADE,
+    user_id INTEGER REFERENCES user ON DELETE CASCADE,
+    role_id INTEGER REFERENCES role ON DELETE CASCADE,
+    created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    CHECK ((user_id IS NOT NULL AND role_id IS NULL) OR (user_id IS NULL AND role_id IS NOT NULL))
+);
+
+createMessageMention: INSERT OR REPLACE INTO message_mention (message_id, user_id, role_id)
+    VALUES (:message_id, :user_id, :role_id);
+getAllMessageMentions: SELECT * FROM message_mention;
+getMessageMentionsByMessageId: SELECT * FROM message_mention WHERE message_id = :message_id;
+getMessageMentionsByUserId: SELECT * FROM message_mention WHERE user_id = :user_id;
+getMessageMentionsByRoleId: SELECT * FROM message_mention WHERE role_id = :role_id;
+deleteMessageMention: DELETE FROM message_mention WHERE id = :id;

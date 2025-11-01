@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mob_disocrd/core/app_route.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
-import 'package:mob_disocrd/data/repo/service.dart';
+import 'package:mob_disocrd/data/repo/tables.dart';
 import 'package:mob_disocrd/data/socket/socket.dart';
 import 'package:rxdart/rxdart.dart';
 import 'dart:math';
@@ -30,7 +30,7 @@ class LoginScreen extends ConsumerWidget {
     isLoading.add(true);
     final random = Random();
     final id =  random.nextInt(10) + 1;
-    await Services.user.createUser(
+    await Tables.user.createUser(
       username: "cba${androidInfo.manufacturer.length.toString()}",
       email: emailController.text,
       fullName: "test user",

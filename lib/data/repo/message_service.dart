@@ -9,21 +9,31 @@ class MessageService {
 
   Future<int> createMessage(
     String id,
-    int reciverId,
+    int? channelId,
+    int? reciverId,
     int senderId,
     int? replyToMessageId,
     String content,
+    String messageType,
     bool isRead,
     bool isDelivered,
+    bool isEdited,
+    bool isPinned,
+    bool mentionEveryone,
   ) async {
     return await db.createMessage(
       id,
+      channelId,
       reciverId,
       senderId,
       replyToMessageId,
       content,
-      isRead ,
-      isDelivered 
+      messageType,
+      isRead,
+      isDelivered,
+      isEdited,
+      isPinned,
+      mentionEveryone,
     );
   }
 

@@ -4,13 +4,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/core/app_route.dart';
-import 'package:mob_disocrd/data/repo/service.dart';
+import 'package:mob_disocrd/data/repo/tables.dart';
 import 'package:mob_disocrd/data/socket/socket.dart';
 
 class SplashScreen extends ConsumerWidget {
   const SplashScreen({super.key});
   void checkUser(BuildContext context) async{
-    final userId = await Services.user.getMainUser().getSingleOrNull().then((value) => value?.id);
+    final userId = await Tables.user.getMainUser().getSingleOrNull().then((value) => value?.id);
     if (userId != null) {
     // Future.delayed(const Duration(seconds: 3), () {
       if (context.mounted) go_tabbar(context);

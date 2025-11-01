@@ -1,0 +1,25 @@
+import 'channel.drift';
+import 'role.drift';
+import 'user.drift';
+
+CREATE TABLE channel_permission (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    channel_id INTEGER NOT NULL REFERENCES channel ON DELETE CASCADE,
+    role_id INTEGER REFERENCES role ON DELETE CASCADE,
+    user_id INTEGER REFERENCES user ON DELETE CASCADE,
+    allow_permissions INTEGER DEFAULT 0,
+    deny_permissions INTEGER DEFAULT 0,
+    created_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    updated_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL,
+    UNIQUE (channel_id, role_id, user_id),
+    CHECK ((role_id IS NOT NULL AND user_id IS NULL) OR (role_id IS NULL AND user_id IS NOT NULL))
+);
+
+createChannelPermission: INSERT OR REPLACE INTO channel_permission (channel_id, role_id, user_id, allow_permissions, deny_permissions)
+    VALUES (:channel_id, :role_id, :user_id, :allow_permissions, :deny_permissions);
+getAllChannelPermissions: SELECT * FROM channel_permission;
+getChannelPermissionsByChannelId: SELECT * FROM channel_permission WHERE channel_id = :channel_id;
+getChannelPermissionsByRoleId: SELECT * FROM channel_permission WHERE role_id = :role_id;
+getChannelPermissionsByUserId: SELECT * FROM channel_permission WHERE user_id = :user_id;
+updateChannelPermission: UPDATE channel_permission SET allow_permissions = :allow_permissions, deny_permissions = :deny_permissions, updated_at = strftime('%s', 'now') WHERE id = :id;
+deleteChannelPermission: DELETE FROM channel_permission WHERE id = :id;
