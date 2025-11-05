@@ -7,7 +7,7 @@ class ChannelService {
   factory ChannelService() => _instance;
   ChannelService._internal();
 
-  Future<void> createChannel({
+  Future<ChannelData> createChannel({
     int? serverId,
     int? categoryId,
     required String uniqueId,
@@ -23,8 +23,8 @@ class ChannelService {
     int bitrate = 64000,
     bool isPrivate = false,
   }) async {
-    await db.transaction(() async {
-      await db.createChannel(
+    return await db.transaction(() async {
+      final channel = await db.createChannel(
         serverId,
         categoryId,
         uniqueId,
@@ -41,10 +41,8 @@ class ChannelService {
         isPrivate,
       );
       final data = await db.getAllChannels().get();
-      for (var i = 0; i < data.length; i++) {
-        final channel = data[i];
-        await db.updateChannelPosition(i, channel.uniqueId);
-      }
+      for (var i = 0; i < data.length; i++) {/* Lines 45-47 omitted */}
+      return channel.first;
     });
   }
 

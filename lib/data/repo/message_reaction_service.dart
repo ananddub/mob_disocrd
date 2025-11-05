@@ -7,25 +7,23 @@ class MessageReactionService {
   factory MessageReactionService() => _instance;
   MessageReactionService._internal();
 
-  Future<int> createMessageReaction({
+  Future<MessageReactionData> createMessageReaction({
     required String messageId,
     required int userId,
     required String emoji,
     String? emojiId,
   }) async {
-    return await db.createMessageReaction(
-      messageId,
-      userId,
-      emoji,
-      emojiId,
-    );
+    final result = await db.createMessageReaction(messageId, userId, emoji, emojiId);
+    return result.first;
   }
 
   Selectable<MessageReactionData> getAllMessageReactions() {
     return db.getAllMessageReactions();
   }
 
-  Selectable<MessageReactionData> getMessageReactionsByMessageId(String messageId) {
+  Selectable<MessageReactionData> getMessageReactionsByMessageId(
+    String messageId,
+  ) {
     return db.getMessageReactionsByMessageId(messageId);
   }
 

@@ -20,8 +20,9 @@ CREATE TABLE message (
 
 
 createMessage:
-  INSERT OR REPLACE INTO message (id, channel_id, reciver_id, sender_id, reply_to_message_id, content, message_type, isRead, isDelivered, is_edited, is_pinned, mention_everyone)
-  VALUES (:id, :channel_id, :reciver_id, :sender_id, :reply_to_message_id, :content, :message_type, :isRead, :isDelivered, :is_edited, :is_pinned, :mention_everyone);
+    INSERT OR REPLACE INTO message (id, channel_id, reciver_id, sender_id, reply_to_message_id, content, message_type, isRead, isDelivered, is_edited, is_pinned, mention_everyone)
+    VALUES (:id, :channel_id, :reciver_id, :sender_id, :reply_to_message_id, :content, :message_type, :isRead, :isDelivered, :is_edited, :is_pinned, :mention_everyone)
+    RETURNING *;
 
 getMessagesAll: WITH max_messages AS (
             SELECT

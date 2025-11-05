@@ -6,7 +6,7 @@ class RoleService {
   factory RoleService() => _instance;
   RoleService._internal();
 
-  Future<int> createRole({
+  Future<RoleData> createRole({
     required int id,
     int? serverId,
     required String name,
@@ -19,7 +19,7 @@ class RoleService {
     String? description,
     bool? isDefault,
   }) async {
-    return await db.createRole(
+    final result = await db.createRole(
       id,
       serverId,
       name,
@@ -32,6 +32,7 @@ class RoleService {
       description,
       isDefault,
     );
+    return result.first;
   }
 
   Stream<List<RoleData>> getAllRoles() {
@@ -54,16 +55,17 @@ class RoleService {
     String? description,
   }) async {
     return await db.updateRole(
-      name,
-      color,
-      hoist,
-      position,
-      permissions,
-      mentionable,
-      icon,
-      description,
-      id,
-    ) > 0;
+          name,
+          color,
+          hoist,
+          position,
+          permissions,
+          mentionable,
+          icon,
+          description,
+          id,
+        ) >
+        0;
   }
 
   Future<int> deleteRole(int id) async {

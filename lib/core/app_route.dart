@@ -26,4 +26,6 @@ class AppRoute {
   static const String createServer = '/createServer';
   static const String createMyOwn = '/createMyOwn';
   static const String serverSetup = '/serverSetup';
+  static const String addFriends = '/addFriends';
+  static const String searchFreind = '/searchFreind';
 }

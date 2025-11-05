@@ -21,7 +21,7 @@ CREATE TABLE voice_state (
 );
 
 createVoiceState: INSERT OR REPLACE INTO voice_state (user_id, channel_id, server_id, session_id, is_muted, is_deafened, self_mute, self_deaf, self_video, self_stream, suppress)
-    VALUES (:user_id, :channel_id, :server_id, :session_id, :is_muted, :is_deafened, :self_mute, :self_deaf, :self_video, :self_stream, :suppress);
+    VALUES (:user_id, :channel_id, :server_id, :session_id, :is_muted, :is_deafened, :self_mute, :self_deaf, :self_video, :self_stream, :suppress) RETURNING *;
 getAllVoiceStates: SELECT * FROM voice_state;
 getVoiceStatesByUserId: SELECT * FROM voice_state WHERE user_id = :user_id;
 getVoiceStatesByChannelId: SELECT * FROM voice_state WHERE channel_id = :channel_id;

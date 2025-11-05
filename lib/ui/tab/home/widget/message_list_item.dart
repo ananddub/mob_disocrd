@@ -35,8 +35,8 @@ class MessageListItem extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final userId = message.senderId == 1 ? message.reciverId : message.senderId;
-    listner(userId);
+    // final userId = message.senderId == 1 ? message.reciverId : message.senderId;
+    // listner(userId);
     return StreamBuilder(
       stream: user.stream,
       builder: (context, snapshot) {

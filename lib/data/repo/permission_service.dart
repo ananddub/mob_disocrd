@@ -6,8 +6,9 @@ class PermissionService {
   factory PermissionService() => _instance;
   PermissionService._internal();
 
-  Future<int> createPermission(String name, String? description) async {
-    return await db.createPermission(name, description);
+  Future<PermissionData> createPermission(String name, String? description) async {
+    final result = await db.createPermission(name, description);
+    return result.first;
   }
 
   Stream<List<PermissionData>> getAllPermissions() {

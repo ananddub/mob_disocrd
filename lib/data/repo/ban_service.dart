@@ -7,20 +7,15 @@ class BanService {
   factory BanService() => _instance;
   BanService._internal();
 
-  Future<int> createBan({
+  Future<BanData> createBan({
     required int serverId,
     required int userId,
     required int moderatorId,
     String? reason,
     int? expiresAt,
   }) async {
-    return await db.createBan(
-      serverId,
-      userId,
-      moderatorId,
-      reason,
-      expiresAt,
-    );
+    final result = await db.createBan(serverId, userId, moderatorId, reason, expiresAt);
+    return result.first;
   }
 
   Selectable<BanData> getAllBans() {

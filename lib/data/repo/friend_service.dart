@@ -7,19 +7,21 @@ class FriendService {
   factory FriendService() => _instance;
   FriendService._internal();
 
-  Future<int?> createFriend(
-    int friendId,
-    String status,
-    String? aliasName,
-    bool isAccepted,
-    bool isBlocked,
-    bool isFavorite,
-    bool isRejected,
-    bool isPending,
-    bool isDeleted,
+  Future<FreindData> createFriend(
+    {
+    required  friendId,
+    required String status,
+    required String? aliasName,
+    required bool isAccepted,
+    required bool isBlocked,
+    required bool isFavorite,
+    required bool isRejected,
+    required bool isPending,
+    required bool isDeleted,
+    }
   ) async {
-    final userId =  await db.getMainUser().getSingle().then((value) => value.id);
-    return await db.createFriend(
+    final userId = await db.getMainUser().getSingle().then((value) => value.id);
+    final value = await db.createFriend(
       userId,
       friendId,
       status,
@@ -31,6 +33,7 @@ class FriendService {
       isPending,
       isDeleted,
     );
+    return value.first;
   }
 
   Selectable<UserData> getAllFriends() {

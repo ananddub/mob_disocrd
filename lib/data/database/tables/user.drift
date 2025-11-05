@@ -24,8 +24,16 @@ CREATE TABLE user (
 getAllUsers: SELECT * FROM user;
 getUserById: SELECT * FROM user WHERE id = :id;
 getMainUser: SELECT * FROM user WHERE is_main = true;
-createUser: INSERT OR REPLACE INTO user (id, username, email, full_name, profile_pic, is_main, status, custom_status, bio, color_code, background_color, background_pic, is_bot, is_verified, is_2fa_enabled, is_deleted)
-    VALUES (:id, :username, :email, :full_name, :profile_pic, :is_main, :status, :custom_status, :bio, :color_code, :background_color, :background_pic, :is_bot, :is_verified, :is_2fa_enabled, :is_deleted);
+createUser: INSERT OR REPLACE INTO user (id, username, email, full_name, profile_pic, is_main, status, custom_status, bio, color_code, background_color, background_pic, is_bot, is_verified, is_2fa_enabled, is_deleted,access_token,refresh_token)
+    VALUES (:id, :username, :email, :full_name, :profile_pic, :is_main, :status, :custom_status, :bio, :color_code, :background_color, :background_pic, :is_bot, :is_verified, :is_2fa_enabled, :is_deleted,:access_token,:refresh_token);
+
+updateAccessToken:
+    UPDATE user SET access_token = :access_token, updated_at = strftime('%s', 'now') WHERE id = :id;
+updateRefreshToken:
+    UPDATE user SET refresh_token = :refresh_token, updated_at = strftime('%s', 'now') WHERE id = :id;
+updateAccessAndRefreshToken:
+    UPDATE user SET access_token = :access_token, refresh_token = :refresh_token, updated_at = strftime('%s', 'now') WHERE id = :id;
+
 updateUser: UPDATE user SET username = :username, email = :email, full_name = :full_name, profile_pic = :profile_pic,
     status = :status, custom_status = :custom_status, bio = :bio, color_code = :color_code, background_color = :background_color, background_pic = :background_pic,
     updated_at = strftime('%s', 'now') WHERE id = :id;

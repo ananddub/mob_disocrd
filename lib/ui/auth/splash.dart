@@ -5,20 +5,18 @@ import 'package:go_router/go_router.dart';
 import 'package:mob_disocrd/core/app_icons.dart';
 import 'package:mob_disocrd/core/app_route.dart';
 import 'package:mob_disocrd/data/repo/tables.dart';
-import 'package:mob_disocrd/data/socket/socket.dart';
 
 class SplashScreen extends ConsumerWidget {
   const SplashScreen({super.key});
-  void checkUser(BuildContext context) async{
-    final userId = await Tables.user.getMainUser().getSingleOrNull().then((value) => value?.id);
+
+  void checkUser(BuildContext context) async {
+    final userId = await Tables.user.getMainUser().getSingleOrNull().then(
+      (value) => value?.id,
+    );
     if (userId != null) {
-    // Future.delayed(const Duration(seconds: 3), () {
       if (context.mounted) go_tabbar(context);
-    // });
     } else {
-      // Future.delayed(const Duration(seconds: 3), () {
       if (context.mounted) go_login(context);
-    // });
     }
   }
 
@@ -26,14 +24,17 @@ class SplashScreen extends ConsumerWidget {
     context.push(AppRoute.welcome);
   }
 
-  void go_tabbar(BuildContext context) async{
-  await Phoenix.ensureInitialized();
+  void go_tabbar(BuildContext context) async {
+    // await Phoenix.ensureInitialized();
     context.push(AppRoute.tabbar);
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    checkUser(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      checkUser(context);
+    });
+
     return Scaffold(
       body: Center(
         child: Center(

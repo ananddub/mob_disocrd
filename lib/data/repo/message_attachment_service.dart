@@ -7,7 +7,7 @@ class MessageAttachmentService {
   factory MessageAttachmentService() => _instance;
   MessageAttachmentService._internal();
 
-  Future<int> createMessageAttachment({
+  Future<MessageAttachmentData> createMessageAttachment({
     required String messageId,
     required String fileUrl,
     required String fileName,
@@ -16,7 +16,7 @@ class MessageAttachmentService {
     int? width,
     int? height,
   }) async {
-    return await db.createMessageAttachment(
+    final result = await db.createMessageAttachment(
       messageId,
       fileUrl,
       fileName,
@@ -25,13 +25,16 @@ class MessageAttachmentService {
       width,
       height,
     );
+    return result.first;
   }
 
   Selectable<MessageAttachmentData> getAllMessageAttachments() {
     return db.getAllMessageAttachments();
   }
 
-  Selectable<MessageAttachmentData> getMessageAttachmentsByMessageId(String messageId) {
+  Selectable<MessageAttachmentData> getMessageAttachmentsByMessageId(
+    String messageId,
+  ) {
     return db.getMessageAttachmentsByMessageId(messageId);
   }
 

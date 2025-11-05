@@ -6,14 +6,18 @@ class PermissionService {
   late PermissionServiceClient _client;
 
   PermissionService(ClientChannel channel) {
-    _client = PermissionServiceClient(channel,interceptors: [authInterceptor]);
+    _client = PermissionServiceClient(channel, interceptors: [authInterceptor]);
   }
 
-  Future<CreatePermissionResponse> createPermission(CreatePermissionRequest request) async {
+  Future<CreatePermissionResponse> createPermission(
+    CreatePermissionRequest request,
+  ) async {
     return await _client.createPermission(request);
   }
 
-  Future<GetPermissionsResponse> getPermissions(GetPermissionsRequest request) async {
+  Future<GetPermissionsResponse> getPermissions(
+    GetPermissionsRequest request,
+  ) async {
     return await _client.getPermissions(request);
   }
 

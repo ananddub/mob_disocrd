@@ -1,12 +1,9 @@
-
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mob_disocrd/core/app_route.dart';
-import 'package:mob_disocrd/data/repo/tables.dart';
-import 'package:uuid/uuid.dart';
 
 class FinalizeServerScreen extends ConsumerWidget {
   const FinalizeServerScreen({super.key});
@@ -24,7 +21,6 @@ class FinalizeServerScreen extends ConsumerWidget {
       }
       isLoading.value = true;
       try {
-       
         context.go(AppRoute.tabbar);
       } catch (e) {
         print(e);

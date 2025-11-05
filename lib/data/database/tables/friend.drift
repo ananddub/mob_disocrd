@@ -21,7 +21,8 @@ CREATE TABLE freind (
 
 createFriend:
   INSERT OR REPLACE INTO freind (user_id, friend_id, status, alias_name, is_accepted, is_blocked, is_favorite, is_rejected, is_pending, is_deleted)
-  VALUES (:user_id, :friend_id, :status, :alias_name, :is_accepted, :is_blocked, :is_favorite, :is_rejected, :is_pending, :is_deleted);
+  VALUES (:user_id, :friend_id, :status, :alias_name, :is_accepted, :is_blocked, :is_favorite, :is_rejected, :is_pending, :is_deleted)
+    RETURNING *;
 
 getFriendsAll:
     SELECT * FROM freind;

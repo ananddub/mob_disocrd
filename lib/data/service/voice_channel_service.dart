@@ -6,22 +6,33 @@ class VoiceChannelService {
   late VoiceChannelServiceClient _client;
 
   VoiceChannelService(ClientChannel channel) {
-    _client = VoiceChannelServiceClient(channel,interceptors: [authInterceptor]);
+    _client = VoiceChannelServiceClient(
+      channel,
+      interceptors: [authInterceptor],
+    );
   }
 
-  Future<CreateVoiceChannelResponse> createVoiceChannel(CreateVoiceChannelRequest request) async {
+  Future<CreateVoiceChannelResponse> createVoiceChannel(
+    CreateVoiceChannelRequest request,
+  ) async {
     return await _client.createVoiceChannel(request);
   }
 
-  Future<JoinVoiceChannelResponse> joinVoiceChannel(JoinVoiceChannelRequest request) async {
+  Future<JoinVoiceChannelResponse> joinVoiceChannel(
+    JoinVoiceChannelRequest request,
+  ) async {
     return await _client.joinVoiceChannel(request);
   }
 
-  Future<LeaveVoiceChannelResponse> leaveVoiceChannel(LeaveVoiceChannelRequest request) async {
+  Future<LeaveVoiceChannelResponse> leaveVoiceChannel(
+    LeaveVoiceChannelRequest request,
+  ) async {
     return await _client.leaveVoiceChannel(request);
   }
 
-  Future<SendVoiceChatResponse> sendVoiceChat(SendVoiceChatRequest request) async {
+  Future<SendVoiceChatResponse> sendVoiceChat(
+    SendVoiceChatRequest request,
+  ) async {
     return await _client.sendVoiceChat(request);
   }
 }

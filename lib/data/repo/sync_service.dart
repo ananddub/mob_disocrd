@@ -6,13 +6,14 @@ class SyncService {
   factory SyncService() => _instance;
   SyncService._internal();
 
-  Future<int> createSync(
+  Future<SyncData> createSync(
     String name,
     double lastSync,
     bool isSyned,
     String status,
   ) async {
-    return await db.createSync(name, lastSync, isSyned, status);
+    final result = await db.createSync(name, lastSync, isSyned, status);
+    return result.first;
   }
 
   Stream<List<SyncData>> getAllSyncs() {

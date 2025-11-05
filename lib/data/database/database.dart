@@ -55,7 +55,7 @@ QueryExecutor _openConnection() {
       Platform.isWindows) {
     final db = LazyDatabase(() async {
       final dbFolder = await getApplicationDocumentsDirectory();
-      final path = '${dbFolder.path}/test.sqlite';
+      final path = '${dbFolder.path}/main.sqlite';
       return NativeDatabase(File(path));
     });
     return db;

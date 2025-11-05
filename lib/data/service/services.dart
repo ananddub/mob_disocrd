@@ -1,6 +1,7 @@
 import 'package:grpc/grpc.dart';
 import 'package:mob_disocrd/data/repo/tables.dart';
 import 'package:mob_disocrd/data/service/interceptor.dart';
+import 'package:rxdart/transformers.dart';
 import 'auth_service.dart';
 import 'channel_service.dart';
 import 'dm_service.dart';
@@ -12,8 +13,6 @@ import 'permission_service.dart';
 import 'text_channel_service.dart';
 import 'voice_channel_service.dart';
 import 'sync_service.dart';
-
-
 
 class Services {
   static ClientChannel? _channel;
@@ -31,9 +30,11 @@ class Services {
 
   static void init(String host, int port) {
     if (_channel != null) return;
-    _channel = ClientChannel(host, port: port, options: ChannelOptions(
-      credentials: ChannelCredentials.insecure(),
-    ));
+    _channel = ClientChannel(
+      host,
+      port: port,
+      options: ChannelOptions(credentials: ChannelCredentials.insecure()),
+    );
     _auth = AuthService(_channel!);
     _channel_service = ChannelService(_channel!);
     _dm = DMService(_channel!);
@@ -47,7 +48,6 @@ class Services {
     _sync = SyncService(_channel!);
   }
 
-
   static AuthService get auth => _auth!;
   static ChannelService get channel => _channel_service!;
   static DMService get dm => _dm!;
@@ -60,12 +60,18 @@ class Services {
   static VoiceChannelService get voiceChannel => _voiceChannel!;
   static SyncService get sync => _sync!;
   static bool _flag = true;
-  static listenAuth(){
-    if(!_flag) return;
+  static listenAuth() {
+    if (!_flag) return;
     _flag = false;
-    Tables.user.getMainUser().watchSingle().distinct().listen((event){
-      authInterceptor.setToken(event!.accessToken!);
-    });
+    Tables.user
+        .getMainUser()
+        .watchSingleOrNull()
+        .distinct()
+        .whereNotNull()
+        .listen((event) {
+          authInterceptor.setToken(event.accessToken!);
+        });
   }
+
   static Future<void> shutdown() => _channel?.shutdown() ?? Future.value();
 }

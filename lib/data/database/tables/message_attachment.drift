@@ -14,7 +14,7 @@ CREATE TABLE message_attachment (
 );
 
 createMessageAttachment: INSERT OR REPLACE INTO message_attachment (message_id, file_url, file_name, file_type, file_size, width, height)
-    VALUES (:message_id, :file_url, :file_name, :file_type, :file_size, :width, :height);
+    VALUES (:message_id, :file_url, :file_name, :file_type, :file_size, :width, :height) RETURNING *;
 getAllMessageAttachments: SELECT * FROM message_attachment WHERE is_deleted = FALSE;
 getMessageAttachmentsByMessageId: SELECT * FROM message_attachment WHERE message_id = :message_id AND is_deleted = FALSE;
 getMessageAttachmentById: SELECT * FROM message_attachment WHERE id = :id;

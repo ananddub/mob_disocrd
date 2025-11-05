@@ -6,7 +6,7 @@ class VoiceChatService {
   factory VoiceChatService() => _instance;
   VoiceChatService._internal();
 
-  Future<int> createVoiceChat(
+  Future<VoiceChatData> createVoiceChat(
     int voiceChannelId,
     int userId,
     String chat,
@@ -14,7 +14,7 @@ class VoiceChatService {
     int joinedAt,
     double? leftAt,
   ) async {
-    return await db.createVoiceChat(
+    final result = await db.createVoiceChat(
       voiceChannelId,
       userId,
       chat,
@@ -22,6 +22,7 @@ class VoiceChatService {
       joinedAt,
       leftAt,
     );
+    return result.first;
   }
 
   Stream<List<VoiceChatData>> getAllVoiceChats() {

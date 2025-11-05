@@ -18,7 +18,6 @@ class MessagesHeader extends StatelessWidget {
             fontWeight: FontWeight.w800,
           ),
         ),
-        Icon(Icons.keyboard_arrow_right, color: Colors.white, size: 16.sp),
       ],
     );
   }

@@ -6,7 +6,7 @@ class TextMessageService {
   factory TextMessageService() => _instance;
   TextMessageService._internal();
 
-  Future<int> createTextMessage(
+  Future<TextMessageData> createTextMessage(
     int textChannelId,
     int senderId,
     int? replyToMessageId,
@@ -14,7 +14,7 @@ class TextMessageService {
     int sentAt,
     bool isEdited,
   ) async {
-    return await db.createTextMessage(
+    final result = await db.createTextMessage(
       textChannelId,
       senderId,
       replyToMessageId,
@@ -22,6 +22,7 @@ class TextMessageService {
       sentAt,
       isEdited,
     );
+    return result.first;
   }
 
   Stream<List<TextMessageData>> getAllTextMessages() {

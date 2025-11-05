@@ -16272,7 +16272,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final TextChannel textChannel = TextChannel(this);
   late final TextMessage textMessage = TextMessage(this);
   late final Freind freind = Freind(this);
-  Future<int> createAuditLog(
+  Future<List<AuditLogData>> createAuditLog(
     int serverId,
     int? userId,
     String actions,
@@ -16281,8 +16281,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     String? changess,
     String? reason,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO audit_log (server_id, user_id, actions, target_id, target_type, changess, reason) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO audit_log (server_id, user_id, actions, target_id, target_type, changess, reason) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) RETURNING *',
       variables: [
         Variable<int>(serverId),
         Variable<int>(userId),
@@ -16293,7 +16293,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<String>(reason),
       ],
       updates: {auditLog},
-    );
+    ).then((rows) => Future.wait(rows.map(auditLog.mapFromRow)));
   }
 
   Selectable<AuditLogData> getAllAuditLogs() {
@@ -16348,7 +16348,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     ).asyncMap(auditLog.mapFromRow);
   }
 
-  Future<int> createUserPresence(
+  Future<List<UserPresenceData>> createUserPresence(
     int userId,
     String? status,
     String? customStatus,
@@ -16356,8 +16356,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     int? customStatusExpiresAt,
     String? activity,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO user_presence (user_id, status, custom_status, custom_status_emoji, custom_status_expires_at, activity) VALUES (?1, ?2, ?3, ?4, ?5, ?6)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO user_presence (user_id, status, custom_status, custom_status_emoji, custom_status_expires_at, activity) VALUES (?1, ?2, ?3, ?4, ?5, ?6) RETURNING *',
       variables: [
         Variable<int>(userId),
         Variable<String>(status),
@@ -16367,7 +16367,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<String>(activity),
       ],
       updates: {userPresence},
-    );
+    ).then((rows) => Future.wait(rows.map(userPresence.mapFromRow)));
   }
 
   Selectable<UserPresenceData> getAllUserPresences() {
@@ -16435,7 +16435,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createVoiceState(
+  Future<List<VoiceStateData>> createVoiceState(
     int userId,
     int channelId,
     int? serverId,
@@ -16448,8 +16448,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     bool? selfStream,
     bool? suppress,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO voice_state (user_id, channel_id, server_id, session_id, is_muted, is_deafened, self_mute, self_deaf, self_video, self_stream, suppress) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO voice_state (user_id, channel_id, server_id, session_id, is_muted, is_deafened, self_mute, self_deaf, self_video, self_stream, suppress) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11) RETURNING *',
       variables: [
         Variable<int>(userId),
         Variable<int>(channelId),
@@ -16464,7 +16464,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<bool>(suppress),
       ],
       updates: {voiceState},
-    );
+    ).then((rows) => Future.wait(rows.map(voiceState.mapFromRow)));
   }
 
   Selectable<VoiceStateData> getAllVoiceStates() {
@@ -16544,7 +16544,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createEmoji(
+  Future<List<EmojiData>> createEmoji(
     int serverId,
     String name,
     String imageUrl,
@@ -16554,8 +16554,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     bool? animated,
     bool? available,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO emoji (server_id, name, image_url, creator_id, require_colons, managed, animated, available) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO emoji (server_id, name, image_url, creator_id, require_colons, managed, animated, available) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8) RETURNING *',
       variables: [
         Variable<int>(serverId),
         Variable<String>(name),
@@ -16567,7 +16567,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<bool>(available),
       ],
       updates: {emoji},
-    );
+    ).then((rows) => Future.wait(rows.map(emoji.mapFromRow)));
   }
 
   Selectable<EmojiData> getAllEmojis() {
@@ -16641,15 +16641,15 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createBan(
+  Future<List<BanData>> createBan(
     int serverId,
     int userId,
     int moderatorId,
     String? reason,
     int? expiresAt,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO ban (server_id, user_id, moderator_id, reason, expires_at) VALUES (?1, ?2, ?3, ?4, ?5)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO ban (server_id, user_id, moderator_id, reason, expires_at) VALUES (?1, ?2, ?3, ?4, ?5) RETURNING *',
       variables: [
         Variable<int>(serverId),
         Variable<int>(userId),
@@ -16658,7 +16658,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<int>(expiresAt),
       ],
       updates: {ban},
-    );
+    ).then((rows) => Future.wait(rows.map(ban.mapFromRow)));
   }
 
   Selectable<BanData> getAllBans() {
@@ -16711,7 +16711,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createInvite(
+  Future<List<InviteData>> createInvite(
     String code,
     int serverId,
     int? channelId,
@@ -16722,8 +16722,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     int? temporary,
     int? expiresAt,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO invite (code, server_id, channel_id, inviter_id, max_uses, uses, max_age, "temporary", expires_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO invite (code, server_id, channel_id, inviter_id, max_uses, uses, max_age, "temporary", expires_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9) RETURNING *',
       variables: [
         Variable<String>(code),
         Variable<int>(serverId),
@@ -16736,7 +16736,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<int>(expiresAt),
       ],
       updates: {invite},
-    );
+    ).then((rows) => Future.wait(rows.map(invite.mapFromRow)));
   }
 
   Selectable<InviteData> getAllInvites() {
@@ -16798,20 +16798,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createDmParticipant(
+  Future<List<DmParticipantData>> createDmParticipant(
     int dmChannelId,
     int userId,
     String? lastReadMessageId,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO dm_participant (dm_channel_id, user_id, last_read_message_id) VALUES (?1, ?2, ?3)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO dm_participant (dm_channel_id, user_id, last_read_message_id) VALUES (?1, ?2, ?3) RETURNING *',
       variables: [
         Variable<int>(dmChannelId),
         Variable<int>(userId),
         Variable<String>(lastReadMessageId),
       ],
       updates: {dmParticipant},
-    );
+    ).then((rows) => Future.wait(rows.map(dmParticipant.mapFromRow)));
   }
 
   Selectable<DmParticipantData> getAllDmParticipants() {
@@ -16856,7 +16856,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createDmChannel(
+  Future<List<DmChannelData>> createDmChannel(
     String? name,
     String? icon,
     int? ownerId,
@@ -16864,8 +16864,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     String? lastMessageId,
     int? lastMessageAt,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO dm_channel (name, icon, owner_id, is_group, last_message_id, last_message_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO dm_channel (name, icon, owner_id, is_group, last_message_id, last_message_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6) RETURNING *',
       variables: [
         Variable<String>(name),
         Variable<String>(icon),
@@ -16875,7 +16875,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<int>(lastMessageAt),
       ],
       updates: {dmChannel},
-    );
+    ).then((rows) => Future.wait(rows.map(dmChannel.mapFromRow)));
   }
 
   Selectable<DmChannelData> getAllDmChannels() {
@@ -16941,16 +16941,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createMessageMention(String messageId, int? userId, int? roleId) {
-    return customInsert(
-      'INSERT OR REPLACE INTO message_mention (message_id, user_id, role_id) VALUES (?1, ?2, ?3)',
+  Future<List<MessageMentionData>> createMessageMention(
+    String messageId,
+    int? userId,
+    int? roleId,
+  ) {
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO message_mention (message_id, user_id, role_id) VALUES (?1, ?2, ?3) RETURNING *',
       variables: [
         Variable<String>(messageId),
         Variable<int>(userId),
         Variable<int>(roleId),
       ],
       updates: {messageMention},
-    );
+    ).then((rows) => Future.wait(rows.map(messageMention.mapFromRow)));
   }
 
   Selectable<MessageMentionData> getAllMessageMentions() {
@@ -16996,14 +17000,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createMessageReaction(
+  Future<List<MessageReactionData>> createMessageReaction(
     String messageId,
     int userId,
     String emoji,
     String? emojiId,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO message_reaction (message_id, user_id, emoji, emoji_id) VALUES (?1, ?2, ?3, ?4)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO message_reaction (message_id, user_id, emoji, emoji_id) VALUES (?1, ?2, ?3, ?4) RETURNING *',
       variables: [
         Variable<String>(messageId),
         Variable<int>(userId),
@@ -17011,7 +17015,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<String>(emojiId),
       ],
       updates: {messageReaction},
-    );
+    ).then((rows) => Future.wait(rows.map(messageReaction.mapFromRow)));
   }
 
   Selectable<MessageReactionData> getAllMessageReactions() {
@@ -17066,7 +17070,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createMessageAttachment(
+  Future<List<MessageAttachmentData>> createMessageAttachment(
     String messageId,
     String fileUrl,
     String fileName,
@@ -17075,8 +17079,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     int? width,
     int? height,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO message_attachment (message_id, file_url, file_name, file_type, file_size, width, height) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO message_attachment (message_id, file_url, file_name, file_type, file_size, width, height) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) RETURNING *',
       variables: [
         Variable<String>(messageId),
         Variable<String>(fileUrl),
@@ -17087,7 +17091,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<int>(height),
       ],
       updates: {messageAttachment},
-    );
+    ).then((rows) => Future.wait(rows.map(messageAttachment.mapFromRow)));
   }
 
   Selectable<MessageAttachmentData> getAllMessageAttachments() {
@@ -17134,15 +17138,15 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createChannelPermission(
+  Future<List<ChannelPermissionData>> createChannelPermission(
     int channelId,
     int? roleId,
     int? userId,
     int? allowPermissions,
     int? denyPermissions,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO channel_permission (channel_id, role_id, user_id, allow_permissions, deny_permissions) VALUES (?1, ?2, ?3, ?4, ?5)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO channel_permission (channel_id, role_id, user_id, allow_permissions, deny_permissions) VALUES (?1, ?2, ?3, ?4, ?5) RETURNING *',
       variables: [
         Variable<int>(channelId),
         Variable<int>(roleId),
@@ -17151,7 +17155,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<int>(denyPermissions),
       ],
       updates: {channelPermission},
-    );
+    ).then((rows) => Future.wait(rows.map(channelPermission.mapFromRow)));
   }
 
   Selectable<ChannelPermissionData> getAllChannelPermissions() {
@@ -17214,12 +17218,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createMemberRole(int memberId, int roleId) {
-    return customInsert(
-      'INSERT OR REPLACE INTO member_role (member_id, role_id) VALUES (?1, ?2)',
+  Future<List<MemberRoleData>> createMemberRole(int memberId, int roleId) {
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO member_role (member_id, role_id) VALUES (?1, ?2) RETURNING *',
       variables: [Variable<int>(memberId), Variable<int>(roleId)],
       updates: {memberRole},
-    );
+    ).then((rows) => Future.wait(rows.map(memberRole.mapFromRow)));
   }
 
   Selectable<MemberRoleData> getAllMemberRoles() {
@@ -17264,15 +17268,15 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createServerMember(
+  Future<List<ServerMemberData>> createServerMember(
     int serverId,
     int userId,
     String? nickname,
     bool? isMuted,
     bool? isDeafened,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO server_member (server_id, user_id, nickname, is_muted, is_deafened) VALUES (?1, ?2, ?3, ?4, ?5)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO server_member (server_id, user_id, nickname, is_muted, is_deafened) VALUES (?1, ?2, ?3, ?4, ?5) RETURNING *',
       variables: [
         Variable<int>(serverId),
         Variable<int>(userId),
@@ -17281,7 +17285,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<bool>(isDeafened),
       ],
       updates: {serverMember},
-    );
+    ).then((rows) => Future.wait(rows.map(serverMember.mapFromRow)));
   }
 
   Selectable<ServerMemberData> getAllServerMembers() {
@@ -17356,7 +17360,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createServer(
+  Future<List<ServerData>> createServer(
     int id,
     String name,
     String? icon,
@@ -17368,8 +17372,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     bool? isVerified,
     String? vanityUrl,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO server (id, name, icon, banner, description, owner_id, region, member_count, is_verified, vanity_url) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO server (id, name, icon, banner, description, owner_id, region, member_count, is_verified, vanity_url) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10) RETURNING *',
       variables: [
         Variable<int>(id),
         Variable<String>(name),
@@ -17383,7 +17387,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<String>(vanityUrl),
       ],
       updates: {server},
-    );
+    ).then((rows) => Future.wait(rows.map(server.mapFromRow)));
   }
 
   Selectable<ServerData> getAllServers() {
@@ -17497,12 +17501,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createCounter(int? value) {
-    return customInsert(
-      'INSERT OR REPLACE INTO counter (value) VALUES (?1)',
+  Future<List<CounterData>> createCounter(int? value) {
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO counter (value) VALUES (?1) RETURNING *',
       variables: [Variable<int>(value)],
       updates: {counter},
-    );
+    ).then((rows) => Future.wait(rows.map(counter.mapFromRow)));
   }
 
   Future<int> updateCounter(int? value, int? id) {
@@ -17523,14 +17527,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createSync(
+  Future<List<SyncData>> createSync(
     String name,
     double lastSync,
     bool isSyned,
     String status,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO sync (name, last_sync, isSyned, status) VALUES (?1, ?2, ?3, ?4)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO sync (name, last_sync, isSyned, status) VALUES (?1, ?2, ?3, ?4) RETURNING *',
       variables: [
         Variable<String>(name),
         Variable<double>(lastSync),
@@ -17538,7 +17542,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<String>(status),
       ],
       updates: {sync},
-    );
+    ).then((rows) => Future.wait(rows.map(sync.mapFromRow)));
   }
 
   Selectable<SyncData> getAllSyncs() {
@@ -17638,12 +17642,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createTextGroup(String channelId, String topic) {
-    return customInsert(
-      'INSERT OR REPLACE INTO text_group (channel_id, topic) VALUES (?1, ?2)',
+  Future<List<TextGroupData>> createTextGroup(String channelId, String topic) {
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO text_group (channel_id, topic) VALUES (?1, ?2) RETURNING *',
       variables: [Variable<String>(channelId), Variable<String>(topic)],
       updates: {textGroup},
-    );
+    ).then((rows) => Future.wait(rows.map(textGroup.mapFromRow)));
   }
 
   Future<int> updateTextGroup(String channelId, String topic, int id) {
@@ -17659,7 +17663,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createRole(
+  Future<List<RoleData>> createRole(
     int id,
     int? serverId,
     String name,
@@ -17672,8 +17676,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     String? description,
     bool? isDefault,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO role (id, server_id, name, color, hoist, position, permissions, mentionable, icon, description, is_default) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO role (id, server_id, name, color, hoist, position, permissions, mentionable, icon, description, is_default) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11) RETURNING *',
       variables: [
         Variable<int>(id),
         Variable<int>(serverId),
@@ -17688,7 +17692,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<bool>(isDefault),
       ],
       updates: {role},
-    );
+    ).then((rows) => Future.wait(rows.map(role.mapFromRow)));
   }
 
   Selectable<RoleData> getAllRoles() {
@@ -17753,12 +17757,15 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createPermission(String name, String? description) {
-    return customInsert(
-      'INSERT OR REPLACE INTO permission (name, description) VALUES (?1, ?2)',
+  Future<List<PermissionData>> createPermission(
+    String name,
+    String? description,
+  ) {
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO permission (name, description) VALUES (?1, ?2) RETURNING *',
       variables: [Variable<String>(name), Variable<String>(description)],
       updates: {permission},
-    );
+    ).then((rows) => Future.wait(rows.map(permission.mapFromRow)));
   }
 
   Selectable<PermissionData> getAllPermissions() {
@@ -17799,14 +17806,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createChannelMember(
+  Future<List<ChannelMemberData>> createChannelMember(
     int channelId,
     int userId,
     String role,
     int joinedAt,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO channel_member (channel_id, user_id, role, joined_at) VALUES (?1, ?2, ?3, ?4)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO channel_member (channel_id, user_id, role, joined_at) VALUES (?1, ?2, ?3, ?4) RETURNING *',
       variables: [
         Variable<int>(channelId),
         Variable<int>(userId),
@@ -17814,7 +17821,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<int>(joinedAt),
       ],
       updates: {channelMember},
-    );
+    ).then((rows) => Future.wait(rows.map(channelMember.mapFromRow)));
   }
 
   Selectable<ChannelMemberData> getChannelMembersAll() {
@@ -17860,7 +17867,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createVoiceChat(
+  Future<List<VoiceChatData>> createVoiceChat(
     int voiceChannelId,
     int userId,
     String chat,
@@ -17868,8 +17875,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     int joinedAt,
     double? leftAt,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO voice_chat (voice_channel_id, user_id, chat, replay_to_message_id, joined_at, left_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO voice_chat (voice_channel_id, user_id, chat, replay_to_message_id, joined_at, left_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6) RETURNING *',
       variables: [
         Variable<int>(voiceChannelId),
         Variable<int>(userId),
@@ -17879,7 +17886,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<double>(leftAt),
       ],
       updates: {voiceChat},
-    );
+    ).then((rows) => Future.wait(rows.map(voiceChat.mapFromRow)));
   }
 
   Selectable<VoiceChatData> getAllVoiceChats() {
@@ -17920,7 +17927,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createTextMessage(
+  Future<List<TextMessageData>> createTextMessage(
     int textChannelId,
     int senderId,
     int? replyToMessageId,
@@ -17928,8 +17935,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     int sentAt,
     bool isEdited,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO text_message (text_channel_id, sender_id, reply_to_message_id, content, sent_at, isEdited) VALUES (?1, ?2, ?3, ?4, ?5, ?6)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO text_message (text_channel_id, sender_id, reply_to_message_id, content, sent_at, isEdited) VALUES (?1, ?2, ?3, ?4, ?5, ?6) RETURNING *',
       variables: [
         Variable<int>(textChannelId),
         Variable<int>(senderId),
@@ -17939,7 +17946,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<bool>(isEdited),
       ],
       updates: {textMessage},
-    );
+    ).then((rows) => Future.wait(rows.map(textMessage.mapFromRow)));
   }
 
   Future<int> updateTextMessage(String content, bool isEdited, int id) {
@@ -17980,14 +17987,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     ).asyncMap(textMessage.mapFromRow);
   }
 
-  Future<int> createVoiceChannel(
+  Future<List<VoiceChannelData>> createVoiceChannel(
     int channelId,
     bool isActive,
     double? startedAt,
     double? endedAt,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO voice_channel (channel_id, isActive, started_at, ended_at) VALUES (?1, ?2, ?3, ?4)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO voice_channel (channel_id, isActive, started_at, ended_at) VALUES (?1, ?2, ?3, ?4) RETURNING *',
       variables: [
         Variable<int>(channelId),
         Variable<bool>(isActive),
@@ -17995,7 +18002,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<double>(endedAt),
       ],
       updates: {voiceChannel},
-    );
+    ).then((rows) => Future.wait(rows.map(voiceChannel.mapFromRow)));
   }
 
   Future<int> updateVoiceChannel(
@@ -18042,14 +18049,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     ).asyncMap(voiceChannel.mapFromRow);
   }
 
-  Future<int> insertTextChannel(
+  Future<List<TextChannelData>> insertTextChannel(
     int? groupId,
     String? topic,
     bool isArchived,
     double? archivedAt,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO text_channel (group_id, topic, isArchived, archived_at) VALUES (?1, ?2, ?3, ?4)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO text_channel (group_id, topic, isArchived, archived_at) VALUES (?1, ?2, ?3, ?4) RETURNING *',
       variables: [
         Variable<int>(groupId),
         Variable<String>(topic),
@@ -18057,7 +18064,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<double>(archivedAt),
       ],
       updates: {textChannel},
-    );
+    ).then((rows) => Future.wait(rows.map(textChannel.mapFromRow)));
   }
 
   Selectable<TextChannelData> getTextChannelsAll() {
@@ -18141,16 +18148,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createTextChannel(int? groupId, String? topic, bool isArchived) {
-    return customInsert(
-      'INSERT OR REPLACE INTO text_channel (group_id, topic, isArchived) VALUES (?1, ?2, ?3)',
+  Future<List<TextChannelData>> createTextChannel(
+    int? groupId,
+    String? topic,
+    bool isArchived,
+  ) {
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO text_channel (group_id, topic, isArchived) VALUES (?1, ?2, ?3) RETURNING *',
       variables: [
         Variable<int>(groupId),
         Variable<String>(topic),
         Variable<bool>(isArchived),
       ],
       updates: {textChannel},
-    );
+    ).then((rows) => Future.wait(rows.map(textChannel.mapFromRow)));
   }
 
   Future<int> updateTextChannel(int? groupId, String? topic, int id) {
@@ -18166,7 +18177,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createChannel(
+  Future<List<ChannelData>> createChannel(
     int? serverId,
     int? categoryId,
     String uniqueId,
@@ -18182,8 +18193,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     int? bitrate,
     bool? isPrivate,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO channel (server_id, category_id, unique_id, name, type, pic, position, topic, description, is_nsfw, slowmode_delay, user_limit, bitrate, is_private) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO channel (server_id, category_id, unique_id, name, type, pic, position, topic, description, is_nsfw, slowmode_delay, user_limit, bitrate, is_private) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14) RETURNING *',
       variables: [
         Variable<int>(serverId),
         Variable<int>(categoryId),
@@ -18201,7 +18212,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<bool>(isPrivate),
       ],
       updates: {channel},
-    );
+    ).then((rows) => Future.wait(rows.map(channel.mapFromRow)));
   }
 
   Future<int> updateChannel(
@@ -18316,7 +18327,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     );
   }
 
-  Future<int> createFriend(
+  Future<List<FreindData>> createFriend(
     int? userId,
     int friendId,
     String status,
@@ -18328,8 +18339,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     bool isPending,
     bool? isDeleted,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO freind (user_id, friend_id, status, alias_name, is_accepted, is_blocked, is_favorite, is_rejected, is_pending, is_deleted) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO freind (user_id, friend_id, status, alias_name, is_accepted, is_blocked, is_favorite, is_rejected, is_pending, is_deleted) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10) RETURNING *',
       variables: [
         Variable<int>(userId),
         Variable<int>(friendId),
@@ -18343,7 +18354,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<bool>(isDeleted),
       ],
       updates: {freind},
-    );
+    ).then((rows) => Future.wait(rows.map(freind.mapFromRow)));
   }
 
   Selectable<FreindData> getFriendsAll() {
@@ -18473,7 +18484,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     ).asyncMap(freind.mapFromRow);
   }
 
-  Future<int> createMessage(
+  Future<List<MessageData>> createMessage(
     String? id,
     int? channelId,
     int? reciverId,
@@ -18487,8 +18498,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     bool? isPinned,
     bool? mentionEveryone,
   ) {
-    return customInsert(
-      'INSERT OR REPLACE INTO message (id, channel_id, reciver_id, sender_id, reply_to_message_id, content, message_type, isRead, isDelivered, is_edited, is_pinned, mention_everyone) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)',
+    return customWriteReturning(
+      'INSERT OR REPLACE INTO message (id, channel_id, reciver_id, sender_id, reply_to_message_id, content, message_type, isRead, isDelivered, is_edited, is_pinned, mention_everyone) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12) RETURNING *',
       variables: [
         Variable<String>(id),
         Variable<int>(channelId),
@@ -18504,7 +18515,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<bool>(mentionEveryone),
       ],
       updates: {message},
-    );
+    ).then((rows) => Future.wait(rows.map(message.mapFromRow)));
   }
 
   Selectable<MessageData> getMessagesAll() {
@@ -18658,9 +18669,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     bool? isVerified,
     bool? is2faEnabled,
     bool? isDeleted,
+    String? accessToken,
+    String? refreshToken,
   ) {
     return customInsert(
-      'INSERT OR REPLACE INTO user (id, username, email, full_name, profile_pic, is_main, status, custom_status, bio, color_code, background_color, background_pic, is_bot, is_verified, is_2fa_enabled, is_deleted) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16)',
+      'INSERT OR REPLACE INTO user (id, username, email, full_name, profile_pic, is_main, status, custom_status, bio, color_code, background_color, background_pic, is_bot, is_verified, is_2fa_enabled, is_deleted, access_token, refresh_token) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18)',
       variables: [
         Variable<int>(id),
         Variable<String>(username),
@@ -18678,8 +18691,45 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         Variable<bool>(isVerified),
         Variable<bool>(is2faEnabled),
         Variable<bool>(isDeleted),
+        Variable<String>(accessToken),
+        Variable<String>(refreshToken),
       ],
       updates: {user},
+    );
+  }
+
+  Future<int> updateAccessToken(String? accessToken, int id) {
+    return customUpdate(
+      'UPDATE user SET access_token = ?1, updated_at = strftime(\'%s\', \'now\') WHERE id = ?2',
+      variables: [Variable<String>(accessToken), Variable<int>(id)],
+      updates: {user},
+      updateKind: UpdateKind.update,
+    );
+  }
+
+  Future<int> updateRefreshToken(String? refreshToken, int id) {
+    return customUpdate(
+      'UPDATE user SET refresh_token = ?1, updated_at = strftime(\'%s\', \'now\') WHERE id = ?2',
+      variables: [Variable<String>(refreshToken), Variable<int>(id)],
+      updates: {user},
+      updateKind: UpdateKind.update,
+    );
+  }
+
+  Future<int> updateAccessAndRefreshToken(
+    String? accessToken,
+    String? refreshToken,
+    int id,
+  ) {
+    return customUpdate(
+      'UPDATE user SET access_token = ?1, refresh_token = ?2, updated_at = strftime(\'%s\', \'now\') WHERE id = ?3',
+      variables: [
+        Variable<String>(accessToken),
+        Variable<String>(refreshToken),
+        Variable<int>(id),
+      ],
+      updates: {user},
+      updateKind: UpdateKind.update,
     );
   }
 

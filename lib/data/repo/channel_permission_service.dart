@@ -7,27 +7,30 @@ class ChannelPermissionService {
   factory ChannelPermissionService() => _instance;
   ChannelPermissionService._internal();
 
-  Future<int> createChannelPermission({
+  Future<ChannelPermissionData> createChannelPermission({
     required int channelId,
     int? roleId,
     int? userId,
     int allowPermissions = 0,
     int denyPermissions = 0,
   }) async {
-    return await db.createChannelPermission(
+    final result = await db.createChannelPermission(
       channelId,
       roleId,
       userId,
       allowPermissions,
       denyPermissions,
     );
+    return result.first;
   }
 
   Selectable<ChannelPermissionData> getAllChannelPermissions() {
     return db.getAllChannelPermissions();
   }
 
-  Selectable<ChannelPermissionData> getChannelPermissionsByChannelId(int channelId) {
+  Selectable<ChannelPermissionData> getChannelPermissionsByChannelId(
+    int channelId,
+  ) {
     return db.getChannelPermissionsByChannelId(channelId);
   }
 

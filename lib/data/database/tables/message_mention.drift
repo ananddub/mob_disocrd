@@ -12,7 +12,7 @@ CREATE TABLE message_mention (
 );
 
 createMessageMention: INSERT OR REPLACE INTO message_mention (message_id, user_id, role_id)
-    VALUES (:message_id, :user_id, :role_id);
+    VALUES (:message_id, :user_id, :role_id) RETURNING *;
 getAllMessageMentions: SELECT * FROM message_mention;
 getMessageMentionsByMessageId: SELECT * FROM message_mention WHERE message_id = :message_id;
 getMessageMentionsByUserId: SELECT * FROM message_mention WHERE user_id = :user_id;

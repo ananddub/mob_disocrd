@@ -14,7 +14,7 @@ CREATE TABLE server_member (
 );
 
 createServerMember: INSERT OR REPLACE INTO server_member (server_id, user_id, nickname, is_muted, is_deafened)
-    VALUES (:server_id, :user_id, :nickname, :is_muted, :is_deafened);
+    VALUES (:server_id, :user_id, :nickname, :is_muted, :is_deafened) RETURNING *;
 getAllServerMembers: SELECT * FROM server_member;
 getServerMembersByServerId: SELECT * FROM server_member WHERE server_id = :server_id;
 getServerMemberById: SELECT * FROM server_member WHERE id = :id;

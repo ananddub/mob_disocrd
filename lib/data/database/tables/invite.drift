@@ -17,10 +17,10 @@ CREATE TABLE invite (
 );
 
 createInvite:
-  INSERT OR REPLACE INTO invite (code, server_id, channel_id, inviter_id, max_uses, 
+  INSERT OR REPLACE INTO invite (code, server_id, channel_id, inviter_id, max_uses,
   uses, max_age, "temporary", expires_at)
-  VALUES (:code, :server_id, :channel_id, :inviter_id, :max_uses, :uses, 
-  :max_age, :temporary, :expires_at);
+  VALUES (:code, :server_id, :channel_id, :inviter_id, :max_uses, :uses,
+  :max_age, :temporary, :expires_at) RETURNING *;
 
 
 
@@ -31,5 +31,3 @@ getInvitesByInviterId: SELECT * FROM invite WHERE inviter_id = :inviter_id AND i
 updateInviteUses: UPDATE invite SET uses = :uses WHERE id = :id;
 deleteInvite: DELETE FROM invite WHERE id = :id;
 softDeleteInvite: UPDATE invite SET is_deleted = 1 WHERE id = :id;
-
-

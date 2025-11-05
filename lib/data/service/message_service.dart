@@ -6,7 +6,7 @@ class MessageService {
   late MessageServiceClient _client;
 
   MessageService(ClientChannel channel) {
-    _client = MessageServiceClient(channel,interceptors: [authInterceptor]);
+    _client = MessageServiceClient(channel, interceptors: [authInterceptor]);
   }
 
   Future<SendMessageResponse> sendMessage(SendMessageRequest request) async {
@@ -14,14 +14,17 @@ class MessageService {
   }
 
   Future<GetMessageResponse> getMessage(GetMessageRequest request) async {
-    return await _client.getMessage(request);
+    final value = await _client.getMessage(request);
+    return value;
   }
 
   Future<EditMessageResponse> editMessage(EditMessageRequest request) async {
     return await _client.editMessage(request);
   }
 
-  Future<DeleteMessageResponse> deleteMessage(DeleteMessageRequest request) async {
+  Future<DeleteMessageResponse> deleteMessage(
+    DeleteMessageRequest request,
+  ) async {
     return await _client.deleteMessage(request);
   }
 
@@ -33,7 +36,9 @@ class MessageService {
     return await _client.unpinMessage(request);
   }
 
-  Future<GetPinnedMessagesResponse> getPinnedMessages(GetPinnedMessagesRequest request) async {
+  Future<GetPinnedMessagesResponse> getPinnedMessages(
+    GetPinnedMessagesRequest request,
+  ) async {
     return await _client.getPinnedMessages(request);
   }
 
@@ -41,7 +46,9 @@ class MessageService {
     return await _client.addReaction(request);
   }
 
-  Future<RemoveReactionResponse> removeReaction(RemoveReactionRequest request) async {
+  Future<RemoveReactionResponse> removeReaction(
+    RemoveReactionRequest request,
+  ) async {
     return await _client.removeReaction(request);
   }
 
@@ -53,11 +60,15 @@ class MessageService {
     return await _client.sendTyping(request);
   }
 
-  Future<BulkDeleteMessagesResponse> bulkDeleteMessages(BulkDeleteMessagesRequest request) async {
+  Future<BulkDeleteMessagesResponse> bulkDeleteMessages(
+    BulkDeleteMessagesRequest request,
+  ) async {
     return await _client.bulkDeleteMessages(request);
   }
 
-  Future<SearchMessagesResponse> searchMessages(SearchMessagesRequest request) async {
+  Future<SearchMessagesResponse> searchMessages(
+    SearchMessagesRequest request,
+  ) async {
     return await _client.searchMessages(request);
   }
 }

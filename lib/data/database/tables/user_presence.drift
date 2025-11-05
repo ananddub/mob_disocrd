@@ -13,7 +13,7 @@ CREATE TABLE user_presence (
 );
 
 createUserPresence: INSERT OR REPLACE INTO user_presence (user_id, status, custom_status, custom_status_emoji, custom_status_expires_at, activity)
-    VALUES (:user_id, :status, :custom_status, :custom_status_emoji, :custom_status_expires_at, :activity);
+    VALUES (:user_id, :status, :custom_status, :custom_status_emoji, :custom_status_expires_at, :activity) RETURNING *;
 getAllUserPresences: SELECT * FROM user_presence;
 getUserPresenceByUserId: SELECT * FROM user_presence WHERE user_id = :user_id;
 getUserPresencesByStatus: SELECT * FROM user_presence WHERE status = :status;

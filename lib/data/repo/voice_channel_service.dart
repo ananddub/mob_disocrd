@@ -6,13 +6,14 @@ class VoiceChannelService {
   factory VoiceChannelService() => _instance;
   VoiceChannelService._internal();
 
-  Future<int> createVoiceChannel(
+  Future<VoiceChannelData> createVoiceChannel(
     int channelId,
     bool isActive,
     double? startedAt,
     double? endedAt,
   ) async {
-    return await db.createVoiceChannel(channelId, isActive, startedAt, endedAt);
+    final result = await db.createVoiceChannel(channelId, isActive, startedAt, endedAt);
+    return result.first;
   }
 
   Stream<List<VoiceChannelData>> getAllVoiceChannels() {

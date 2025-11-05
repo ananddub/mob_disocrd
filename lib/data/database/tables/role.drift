@@ -16,8 +16,8 @@ CREATE TABLE role (
     UNIQUE (server_id, name)
 );
 
-createRole: INSERT OR REPLACE INTO role (id, server_id, name, color, hoist, position, permissions, mentionable, icon, description, is_default) 
-    VALUES (:id, :server_id, :name, :color, :hoist, :position, :permissions, :mentionable, :icon, :description, :is_default);
+createRole: INSERT OR REPLACE INTO role (id, server_id, name, color, hoist, position, permissions, mentionable, icon, description, is_default)
+    VALUES (:id, :server_id, :name, :color, :hoist, :position, :permissions, :mentionable, :icon, :description, :is_default) RETURNING *;
 getAllRoles: SELECT * FROM role WHERE is_deleted = FALSE ORDER BY position;
 getRoleById: SELECT * FROM role WHERE id = :id;
 getRolesByServerId: SELECT * FROM role WHERE server_id = :server_id AND is_deleted = FALSE ORDER BY position;

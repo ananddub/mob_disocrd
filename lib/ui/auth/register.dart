@@ -1,96 +1,65 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
+import 'package:mob_disocrd/ui/auth/widigit/AuthTitle.dart';
+import 'package:mob_disocrd/ui/auth/widigit/authAppBar.dart';
+import 'package:mob_disocrd/ui/auth/widigit/authRegBackgroundBox.dart';
+import 'package:mob_disocrd/ui/auth/widigit/authButton.dart';
+import 'package:mob_disocrd/ui/auth/widigit/authTextInput.dart';
+import 'package:mob_disocrd/ui/auth/provider/register.dart';
 
 class RegisterScreen extends ConsumerWidget {
   const RegisterScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final heeight = 60.h;
+    final viewModel = ref.watch(registerViewModelProvider);
+    viewModel.setContext(context);
+
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back),
-          onPressed: () => context.pop(),
-        ),
-        backgroundColor: Colors.transparent,
-      ),
+      appBar: AuthAppBar(),
       backgroundColor: DiscordTheme.backgroundDarker,
       body: Stack(
         children: [
-          Expanded(
-            child: Transform.rotate(
-              angle: -0.5,
-              origin: Offset(-100.w, -100.h),
-              child: Container(
-                width: 60.w,
-                height: 60.h,
-                decoration: BoxDecoration(color: DiscordTheme.backgroundDark),
-              ),
-            ),
-          ),
-          Expanded(
-            child: Transform.translate(
-              offset: Offset(140.w, heeight),
-              child: CircleAvatar(
-                radius: 40.r,
-                backgroundColor: DiscordTheme.backgroundDark,
-              ),
-            ),
-          ),
-
-          Expanded(
-            child: Transform.translate(
-              offset: Offset(300.w, heeight + 150.h),
-              child: CircleAvatar(
-                radius: 40.r,
-                backgroundColor: DiscordTheme.backgroundDark,
-              ),
-            ),
-          ),
+          AuthRegBackgroundBox(),
           Padding(
-            padding: EdgeInsets.all(16.0),
+            padding: EdgeInsets.all(14.0.sp),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Center(
-                  child: Text(
-                    'Welcom back!',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 20.r,
-                      fontWeight: FontWeight.bold,
-                    ),
+                AuthTitle(title: 'Welcome! Create your account'),
+                SizedBox(height: 16.h),
+                ValueListenableBuilder<String?>(
+                  valueListenable: viewModel.emailErrorMessage,
+                  builder: (context, errorText, child) => AuthTextInput(
+                    labelText: "Email or Phone Number",
+                    controller: viewModel.emailController,
+                    hintText: "",
+                    keyboardType: TextInputType.emailAddress,
+                    errorText: errorText,
+                    onChanged: (_) => viewModel.onTyping(),
                   ),
                 ),
                 SizedBox(height: 16.h),
-
-                Text("Email or Phone Number", textAlign: TextAlign.left),
-                SizedBox(height: 5.h),
-                TextField(
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: InputDecoration(border: OutlineInputBorder()),
-                ),
-                SizedBox(height: 16.h),
-
-                Text("Password", textAlign: TextAlign.left),
-
-                SizedBox(height: 5.h),
-                TextField(
-                  obscureText: true,
-                  decoration: InputDecoration(border: OutlineInputBorder()),
+                ValueListenableBuilder<String?>(
+                  valueListenable: viewModel.passwordErrorMessage,
+                  builder: (context, errorText, child) => AuthTextInput(
+                    labelText: "Password",
+                    controller: viewModel.passwordController,
+                    hintText: "",
+                    isPassword: true,
+                    errorText: errorText,
+                    onChanged: (_) => viewModel.onTyping(),
+                  ),
                 ),
                 SizedBox(height: 8.h),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton(
-                    onPressed: () {
-                      // Forgot password logic here
-                    },
-                    child: Text('Forgot Password?'),
+                SizedBox(
+                  width: double.infinity,
+                  child: AuthButton(
+                    login: viewModel.register,
+                    isLoading: viewModel.isLoading,
+                    text: "Register",
                   ),
                 ),
               ],

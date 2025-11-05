@@ -11,7 +11,7 @@ CREATE TABLE member_role (
 );
 
 createMemberRole: INSERT OR REPLACE INTO member_role (member_id, role_id)
-    VALUES (:member_id, :role_id);
+    VALUES (:member_id, :role_id) RETURNING *;
 getAllMemberRoles: SELECT * FROM member_role;
 getMemberRolesByMemberId: SELECT * FROM member_role WHERE member_id = :member_id;
 getMemberRolesByRoleId: SELECT * FROM member_role WHERE role_id = :role_id;

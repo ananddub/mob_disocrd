@@ -6,14 +6,21 @@ class DMService {
   late DirectMessageServiceClient _client;
 
   DMService(ClientChannel channel) {
-    _client = DirectMessageServiceClient(channel,interceptors: [authInterceptor]);
+    _client = DirectMessageServiceClient(
+      channel,
+      interceptors: [authInterceptor],
+    );
   }
 
-  Future<CreateDMChannelResponse> createDMChannel(CreateDMChannelRequest request) async {
+  Future<CreateDMChannelResponse> createDMChannel(
+    CreateDMChannelRequest request,
+  ) async {
     return await _client.createDMChannel(request);
   }
 
-  Future<CreateGroupDMResponse> createGroupDM(CreateGroupDMRequest request) async {
+  Future<CreateGroupDMResponse> createGroupDM(
+    CreateGroupDMRequest request,
+  ) async {
     return await _client.createGroupDM(request);
   }
 
@@ -21,23 +28,33 @@ class DMService {
     return await _client.getDMChannel(request);
   }
 
-  Future<GetUserDMChannelsResponse> getUserDMChannels(GetUserDMChannelsRequest request) async {
+  Future<GetUserDMChannelsResponse> getUserDMChannels(
+    GetUserDMChannelsRequest request,
+  ) async {
     return await _client.getUserDMChannels(request);
   }
 
-  Future<CloseDMChannelResponse> closeDMChannel(CloseDMChannelRequest request) async {
+  Future<CloseDMChannelResponse> closeDMChannel(
+    CloseDMChannelRequest request,
+  ) async {
     return await _client.closeDMChannel(request);
   }
 
-  Future<AddUserToGroupDMResponse> addUserToGroupDM(AddUserToGroupDMRequest request) async {
+  Future<AddUserToGroupDMResponse> addUserToGroupDM(
+    AddUserToGroupDMRequest request,
+  ) async {
     return await _client.addUserToGroupDM(request);
   }
 
-  Future<RemoveUserFromGroupDMResponse> removeUserFromGroupDM(RemoveUserFromGroupDMRequest request) async {
+  Future<RemoveUserFromGroupDMResponse> removeUserFromGroupDM(
+    RemoveUserFromGroupDMRequest request,
+  ) async {
     return await _client.removeUserFromGroupDM(request);
   }
 
-  Future<UpdateGroupDMResponse> updateGroupDM(UpdateGroupDMRequest request) async {
+  Future<UpdateGroupDMResponse> updateGroupDM(
+    UpdateGroupDMRequest request,
+  ) async {
     return await _client.updateGroupDM(request);
   }
 

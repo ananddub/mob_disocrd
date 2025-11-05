@@ -6,18 +6,27 @@ class TextChannelService {
   late TextChannelServiceClient _client;
 
   TextChannelService(ClientChannel channel) {
-    _client = TextChannelServiceClient(channel,interceptors: [authInterceptor]);
+    _client = TextChannelServiceClient(
+      channel,
+      interceptors: [authInterceptor],
+    );
   }
 
-  Future<CreateTextGroupResponse> createTextGroup(CreateTextGroupRequest request) async {
+  Future<CreateTextGroupResponse> createTextGroup(
+    CreateTextGroupRequest request,
+  ) async {
     return await _client.createTextGroup(request);
   }
 
-  Future<CreateTextChannelResponse> createTextChannel(CreateTextChannelRequest request) async {
+  Future<CreateTextChannelResponse> createTextChannel(
+    CreateTextChannelRequest request,
+  ) async {
     return await _client.createTextChannel(request);
   }
 
-  Future<ArchiveTextChannelResponse> archiveTextChannel(ArchiveTextChannelRequest request) async {
+  Future<ArchiveTextChannelResponse> archiveTextChannel(
+    ArchiveTextChannelRequest request,
+  ) async {
     return await _client.archiveTextChannel(request);
   }
 }

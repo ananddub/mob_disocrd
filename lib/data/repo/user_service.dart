@@ -7,8 +7,7 @@ class UserService {
   factory UserService() => _instance;
   UserService._internal();
 
-  Future<int> createUser(
-    {
+  Future<int> createUser({
     required String username,
     required String email,
     required String? fullName,
@@ -24,13 +23,14 @@ class UserService {
     bool isVerified = false,
     bool is2faEnabled = false,
     bool isDeleted = false,
+    String? accessToken,
+    String? refreshToken,
     required int id,
-       bool isSilent = false,
-    }
-  ) async {
-    final mydb = isSilent ? silentDb : db;  
+    bool isSilent = false,
+  }) async {
+    final mydb = isSilent ? silentDb : db;
     final value = await mydb.getMainUser().getSingleOrNull();
-    if (value!=null && value.id == id) {
+    if (value != null && value.id == id) {
       print("User with id $id is already the main user.");
       return 0;
     }
@@ -51,6 +51,8 @@ class UserService {
       isVerified,
       is2faEnabled,
       isDeleted,
+      accessToken,
+      refreshToken,
     );
   }
 
@@ -64,6 +66,34 @@ class UserService {
 
   Selectable<UserData?> getMainUser() {
     return db.getMainUser();
+  }
+
+  Future<void> updateAccessToken(
+    String accessToken,
+    int id, {
+    bool isSilent = false,
+  }) async {
+    final mydb = isSilent ? silentDb : db;
+    await mydb.updateAccessToken(accessToken, id);
+  }
+
+  Future<void> updateRefreshToken(
+    String refreshToken,
+    int id, {
+    bool isSilent = false,
+  }) async {
+    final mydb = isSilent ? silentDb : db;
+    await mydb.updateRefreshToken(refreshToken, id);
+  }
+
+  Future<void> updateAccessAndRefreshToken(
+    String accessToken,
+    String refreshToken,
+    int id, {
+    bool isSilent = false,
+  }) async {
+    final mydb = isSilent ? silentDb : db;
+    await mydb.updateAccessAndRefreshToken(accessToken, refreshToken, id);
   }
 
   Future<bool> updateUser(
@@ -107,7 +137,11 @@ class UserService {
     return await mydb.deleteUserAll(-1);
   }
 
-  Future<void> updateStatus(String status, int id, {bool isSilent = false}) async {
+  Future<void> updateStatus(
+    String status,
+    int id, {
+    bool isSilent = false,
+  }) async {
     final mydb = isSilent ? silentDb : db;
     await mydb.updateUserStatusById(status, id);
   }

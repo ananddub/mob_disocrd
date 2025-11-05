@@ -7,20 +7,21 @@ class ServerMemberService {
   factory ServerMemberService() => _instance;
   ServerMemberService._internal();
 
-  Future<int> createServerMember({
+  Future<ServerMemberData> createServerMember({
     required int serverId,
     required int userId,
     String? nickname,
     bool isMuted = false,
     bool isDeafened = false,
   }) async {
-    return await db.createServerMember(
+    final result = await db.createServerMember(
       serverId,
       userId,
       nickname,
       isMuted,
       isDeafened,
     );
+    return result.first;
   }
 
   Selectable<ServerMemberData> getAllServerMembers() {
@@ -48,12 +49,7 @@ class ServerMemberService {
     bool? isMuted,
     bool? isDeafened,
   }) async {
-    return await db.updateServerMember(
-      nickname,
-      isMuted,
-      isDeafened,
-      id,
-    );
+    return await db.updateServerMember(nickname, isMuted, isDeafened, id);
   }
 
   Future<int> deleteServerMember(int id) async {

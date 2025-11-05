@@ -6,18 +6,24 @@ class FriendService {
   late FriendServiceClient _client;
 
   FriendService(ClientChannel channel) {
-    _client = FriendServiceClient(channel,interceptors: [authInterceptor]);
+    _client = FriendServiceClient(channel, interceptors: [authInterceptor]);
   }
 
-  Future<SendFriendRequestResponse> sendFriendRequest(SendFriendRequestRequest request) async {
+  Future<SendFriendRequestResponse> sendFriendRequest(
+    SendFriendRequestRequest request,
+  ) async {
     return await _client.sendFriendRequest(request);
   }
 
-  Future<AcceptFriendRequestResponse> acceptFriendRequest(AcceptFriendRequestRequest request) async {
+  Future<AcceptFriendRequestResponse> acceptFriendRequest(
+    AcceptFriendRequestRequest request,
+  ) async {
     return await _client.acceptFriendRequest(request);
   }
 
-  Future<RejectFriendRequestResponse> rejectFriendRequest(RejectFriendRequestRequest request) async {
+  Future<RejectFriendRequestResponse> rejectFriendRequest(
+    RejectFriendRequestRequest request,
+  ) async {
     return await _client.rejectFriendRequest(request);
   }
 
@@ -29,7 +35,9 @@ class FriendService {
     return await _client.unblockFriend(request);
   }
 
-  Future<UpdateAliasNameResponse> updateAliasName(UpdateAliasNameRequest request) async {
+  Future<UpdateAliasNameResponse> updateAliasName(
+    UpdateAliasNameRequest request,
+  ) async {
     return await _client.updateAliasName(request);
   }
 }

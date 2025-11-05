@@ -9,7 +9,9 @@ class ChannelService {
     _client = ChannelServiceClient(channel, interceptors: [authInterceptor]);
   }
 
-  Future<CreateChannelResponse> createChannel(CreateChannelRequest request) async {
+  Future<CreateChannelResponse> createChannel(
+    CreateChannelRequest request,
+  ) async {
     return await _client.createChannel(request);
   }
 
@@ -17,27 +19,39 @@ class ChannelService {
     return await _client.getChannel(request);
   }
 
-  Future<UpdateChannelResponse> updateChannel(UpdateChannelRequest request) async {
+  Future<UpdateChannelResponse> updateChannel(
+    UpdateChannelRequest request,
+  ) async {
     return await _client.updateChannel(request);
   }
 
-  Future<DeleteChannelResponse> deleteChannel(DeleteChannelRequest request) async {
+  Future<DeleteChannelResponse> deleteChannel(
+    DeleteChannelRequest request,
+  ) async {
     return await _client.deleteChannel(request);
   }
 
-  Future<GetServerChannelsResponse> getServerChannels(GetServerChannelsRequest request) async {
+  Future<GetServerChannelsResponse> getServerChannels(
+    GetServerChannelsRequest request,
+  ) async {
     return await _client.getServerChannels(request);
   }
 
-  Future<CreateCategoryResponse> createCategory(CreateCategoryRequest request) async {
+  Future<CreateCategoryResponse> createCategory(
+    CreateCategoryRequest request,
+  ) async {
     return await _client.createCategory(request);
   }
 
-  Future<UpdateCategoryResponse> updateCategory(UpdateCategoryRequest request) async {
+  Future<UpdateCategoryResponse> updateCategory(
+    UpdateCategoryRequest request,
+  ) async {
     return await _client.updateCategory(request);
   }
 
-  Future<DeleteCategoryResponse> deleteCategory(DeleteCategoryRequest request) async {
+  Future<DeleteCategoryResponse> deleteCategory(
+    DeleteCategoryRequest request,
+  ) async {
     return await _client.deleteCategory(request);
   }
 
@@ -49,15 +63,21 @@ class ChannelService {
     return await _client.leaveChannel(request);
   }
 
-  Future<UpdateChannelPermissionsResponse> updateChannelPermissions(UpdateChannelPermissionsRequest request) async {
+  Future<UpdateChannelPermissionsResponse> updateChannelPermissions(
+    UpdateChannelPermissionsRequest request,
+  ) async {
     return await _client.updateChannelPermissions(request);
   }
 
-  Future<GetChannelPermissionsResponse> getChannelPermissions(GetChannelPermissionsRequest request) async {
+  Future<GetChannelPermissionsResponse> getChannelPermissions(
+    GetChannelPermissionsRequest request,
+  ) async {
     return await _client.getChannelPermissions(request);
   }
 
-  Future<UpdateChannelPositionResponse> updateChannelPosition(UpdateChannelPositionRequest request) async {
+  Future<UpdateChannelPositionResponse> updateChannelPosition(
+    UpdateChannelPositionRequest request,
+  ) async {
     return await _client.updateChannelPosition(request);
   }
 }

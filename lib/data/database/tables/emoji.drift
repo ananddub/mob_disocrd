@@ -17,7 +17,7 @@ CREATE TABLE emoji (
 );
 
 createEmoji: INSERT OR REPLACE INTO emoji (server_id, name, image_url, creator_id, require_colons, managed, animated, available)
-    VALUES (:server_id, :name, :image_url, :creator_id, :require_colons, :managed, :animated, :available);
+    VALUES (:server_id, :name, :image_url, :creator_id, :require_colons, :managed, :animated, :available) RETURNING *;
 getAllEmojis: SELECT * FROM emoji WHERE is_deleted = FALSE AND available = TRUE;
 getEmojisByServerId: SELECT * FROM emoji WHERE server_id = :server_id AND is_deleted = FALSE AND available = TRUE;
 getEmojiById: SELECT * FROM emoji WHERE id = :id;

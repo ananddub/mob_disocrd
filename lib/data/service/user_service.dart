@@ -6,7 +6,7 @@ class UserService {
   late UserServiceClient _client;
 
   UserService(ClientChannel channel) {
-    _client = UserServiceClient(channel,interceptors: [authInterceptor]);
+    _client = UserServiceClient(channel, interceptors: [authInterceptor]);
   }
 
   Future<GetUserResponse> getUser(GetUserRequest request) async {
@@ -17,7 +17,9 @@ class UserService {
     return await _client.updateUser(request);
   }
 
-  Future<GetUserProfileResponse> getUserProfile(GetUserProfileRequest request) async {
+  Future<GetUserProfileResponse> getUserProfile(
+    GetUserProfileRequest request,
+  ) async {
     return await _client.getUserProfile(request);
   }
 
@@ -29,19 +31,27 @@ class UserService {
     return await _client.updateStatus(request);
   }
 
-  Future<GetUserPresenceResponse> getUserPresence(GetUserPresenceRequest request) async {
+  Future<GetUserPresenceResponse> getUserPresence(
+    GetUserPresenceRequest request,
+  ) async {
     return await _client.getUserPresence(request);
   }
 
-  Future<SetCustomStatusResponse> setCustomStatus(SetCustomStatusRequest request) async {
+  Future<SetCustomStatusResponse> setCustomStatus(
+    SetCustomStatusRequest request,
+  ) async {
     return await _client.setCustomStatus(request);
   }
 
-  Future<UpdateUserSettingsResponse> updateUserSettings(UpdateUserSettingsRequest request) async {
+  Future<UpdateUserSettingsResponse> updateUserSettings(
+    UpdateUserSettingsRequest request,
+  ) async {
     return await _client.updateUserSettings(request);
   }
 
-  Future<GetUserSettingsResponse> getUserSettings(GetUserSettingsRequest request) async {
+  Future<GetUserSettingsResponse> getUserSettings(
+    GetUserSettingsRequest request,
+  ) async {
     return await _client.getUserSettings(request);
   }
 
@@ -53,7 +63,9 @@ class UserService {
     return await _client.unblockUser(request);
   }
 
-  Future<GetBlockedUsersResponse> getBlockedUsers(GetBlockedUsersRequest request) async {
+  Future<GetBlockedUsersResponse> getBlockedUsers(
+    GetBlockedUsersRequest request,
+  ) async {
     return await _client.getBlockedUsers(request);
   }
 }

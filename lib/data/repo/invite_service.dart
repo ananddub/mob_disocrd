@@ -7,7 +7,7 @@ class InviteService {
   factory InviteService() => _instance;
   InviteService._internal();
 
-  Future<int> createInvite({
+  Future<InviteData> createInvite({
     required String code,
     required int serverId,
     int? channelId,
@@ -18,7 +18,7 @@ class InviteService {
     int temporary = 0,
     int? expiresAt,
   }) async {
-    return await db.createInvite(
+    final result = await db.createInvite(
       code,
       serverId,
       channelId,
@@ -29,6 +29,7 @@ class InviteService {
       temporary,
       expiresAt,
     );
+    return result.first;
   }
 
   Selectable<InviteData> getAllInvites() {
@@ -47,10 +48,7 @@ class InviteService {
     return db.getInvitesByInviterId(inviterId);
   }
 
-  Future<int> updateInviteUses({
-    required int id,
-    required int uses,
-  }) async {
+  Future<int> updateInviteUses({required int id, required int uses}) async {
     return await db.updateInviteUses(uses, id);
   }
 

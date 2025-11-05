@@ -9,6 +9,8 @@ import 'package:mob_disocrd/ui/server/about_server_screen.dart';
 import 'package:mob_disocrd/ui/server/create_server_screen.dart';
 import 'package:mob_disocrd/ui/server/finalize_server_screen.dart';
 import 'package:mob_disocrd/ui/tab/chat/chat.dart';
+import 'package:mob_disocrd/ui/tab/home/addfreind/addfreind.dart';
+import 'package:mob_disocrd/ui/tab/home/searchbar/searchbar.dart';
 import 'package:mob_disocrd/ui/tab/tabbar.dart';
 
 // ignore: non_constant_identifier_names
@@ -47,6 +49,14 @@ final go_router = GoRouter(
     GoRoute(
       path: AppRoute.serverSetup,
       builder: (context, state) => const FinalizeServerScreen(),
+    ),
+    GoRoute(
+      path: AppRoute.addFriends,
+      builder: (context, state) => const AddFriendScreen(),
+    ),
+    GoRoute(
+      path: AppRoute.searchFreind,
+      builder: (context, state) => FreindSearchBar(),
     ),
   ],
 );

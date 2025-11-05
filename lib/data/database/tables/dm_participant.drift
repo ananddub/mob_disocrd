@@ -12,7 +12,7 @@ CREATE TABLE dm_participant (
 );
 
 createDmParticipant: INSERT OR REPLACE INTO dm_participant (dm_channel_id, user_id, last_read_message_id)
-    VALUES (:dm_channel_id, :user_id, :last_read_message_id);
+    VALUES (:dm_channel_id, :user_id, :last_read_message_id) RETURNING *;
 getAllDmParticipants: SELECT * FROM dm_participant;
 getDmParticipantsByChannelId: SELECT * FROM dm_participant WHERE dm_channel_id = :dm_channel_id;
 getDmParticipantsByUserId: SELECT * FROM dm_participant WHERE user_id = :user_id;

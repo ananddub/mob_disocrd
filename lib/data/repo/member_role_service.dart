@@ -7,11 +7,12 @@ class MemberRoleService {
   factory MemberRoleService() => _instance;
   MemberRoleService._internal();
 
-  Future<int> createMemberRole({
+  Future<MemberRoleData> createMemberRole({
     required int memberId,
     required int roleId,
   }) async {
-    return await db.createMemberRole(memberId, roleId);
+    final result = await db.createMemberRole(memberId, roleId);
+    return result.first;
   }
 
   Selectable<MemberRoleData> getAllMemberRoles() {

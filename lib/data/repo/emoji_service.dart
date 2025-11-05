@@ -7,7 +7,7 @@ class EmojiService {
   factory EmojiService() => _instance;
   EmojiService._internal();
 
-  Future<int> createEmoji({
+  Future<EmojiData> createEmoji({
     required int serverId,
     required String name,
     required String imageUrl,
@@ -17,7 +17,7 @@ class EmojiService {
     bool animated = false,
     bool available = true,
   }) async {
-    return await db.createEmoji(
+    final result = await db.createEmoji(
       serverId,
       name,
       imageUrl,
@@ -27,6 +27,7 @@ class EmojiService {
       animated,
       available,
     );
+    return result.first;
   }
 
   Selectable<EmojiData> getAllEmojis() {
@@ -55,13 +56,7 @@ class EmojiService {
     required bool requireColons,
     required bool available,
   }) async {
-    return await db.updateEmoji(
-      name,
-      imageUrl,
-      requireColons,
-      available,
-      id,
-    );
+    return await db.updateEmoji(name, imageUrl, requireColons, available, id);
   }
 
   Future<int> deleteEmoji(int id) async {

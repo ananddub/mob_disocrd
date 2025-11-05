@@ -7,7 +7,7 @@ class VoiceStateService {
   factory VoiceStateService() => _instance;
   VoiceStateService._internal();
 
-  Future<int> createVoiceState({
+  Future<VoiceStateData> createVoiceState({
     required int userId,
     required int channelId,
     int? serverId,
@@ -20,7 +20,7 @@ class VoiceStateService {
     bool selfStream = false,
     bool suppress = false,
   }) async {
-    return await db.createVoiceState(
+    final result = await db.createVoiceState(
       userId,
       channelId,
       serverId,
@@ -33,6 +33,7 @@ class VoiceStateService {
       selfStream,
       suppress,
     );
+    return result.first;
   }
 
   Selectable<VoiceStateData> getAllVoiceStates() {

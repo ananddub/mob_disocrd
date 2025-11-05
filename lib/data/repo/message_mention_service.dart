@@ -7,19 +7,22 @@ class MessageMentionService {
   factory MessageMentionService() => _instance;
   MessageMentionService._internal();
 
-  Future<int> createMessageMention({
+  Future<MessageMentionData> createMessageMention({
     required String messageId,
     int? userId,
     int? roleId,
   }) async {
-    return await db.createMessageMention(messageId, userId, roleId);
+    final result = await db.createMessageMention(messageId, userId, roleId);
+    return result.first;
   }
 
   Selectable<MessageMentionData> getAllMessageMentions() {
     return db.getAllMessageMentions();
   }
 
-  Selectable<MessageMentionData> getMessageMentionsByMessageId(String messageId) {
+  Selectable<MessageMentionData> getMessageMentionsByMessageId(
+    String messageId,
+  ) {
     return db.getMessageMentionsByMessageId(messageId);
   }
 

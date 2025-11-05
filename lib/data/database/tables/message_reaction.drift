@@ -12,7 +12,7 @@ CREATE TABLE message_reaction (
 );
 
 createMessageReaction: INSERT OR REPLACE INTO message_reaction (message_id, user_id, emoji, emoji_id)
-    VALUES (:message_id, :user_id, :emoji, :emoji_id);
+    VALUES (:message_id, :user_id, :emoji, :emoji_id) RETURNING *;
 getAllMessageReactions: SELECT * FROM message_reaction;
 getMessageReactionsByMessageId: SELECT * FROM message_reaction WHERE message_id = :message_id;
 getMessageReactionsByUserId: SELECT * FROM message_reaction WHERE user_id = :user_id;

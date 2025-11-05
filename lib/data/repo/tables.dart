@@ -41,14 +41,17 @@ class Tables {
   static final UserService user = UserService();
   static final RoleService role = RoleService();
   static final TextGroupService textGroup = TextGroupService();
-  
+
   // New services
   static final ServerService server = ServerService();
   static final ServerMemberService serverMember = ServerMemberService();
   static final MemberRoleService memberRole = MemberRoleService();
-  static final ChannelPermissionService channelPermission = ChannelPermissionService();
-  static final MessageAttachmentService messageAttachment = MessageAttachmentService();
-  static final MessageReactionService messageReaction = MessageReactionService();
+  static final ChannelPermissionService channelPermission =
+      ChannelPermissionService();
+  static final MessageAttachmentService messageAttachment =
+      MessageAttachmentService();
+  static final MessageReactionService messageReaction =
+      MessageReactionService();
   static final MessageMentionService messageMention = MessageMentionService();
   static final DmChannelService dmChannel = DmChannelService();
   static final DmParticipantService dmParticipant = DmParticipantService();

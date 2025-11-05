@@ -9,7 +9,7 @@ CREATE TABLE text_channel (
 
 insertTextChannel:
   INSERT OR REPLACE INTO text_channel (group_id, topic, isArchived, archived_at)
-  VALUES (:group_id, :topic, :isArchived, :archived_at);
+  VALUES (:group_id, :topic, :isArchived, :archived_at) RETURNING *;
 
 getTextChannelsAll:
     SELECT * FROM text_channel;
@@ -27,5 +27,5 @@ updateTextChannelTopic:
 updateTextChannelById:
     UPDATE text_channel SET group_id = :group_id, topic = :topic, isArchived = :isArchived, archived_at = :archived_at
     WHERE id = :id;
-createTextChannel: INSERT OR REPLACE INTO text_channel (group_id, topic, isArchived) VALUES (:group_id, :topic, :isArchived);
+createTextChannel: INSERT OR REPLACE INTO text_channel (group_id, topic, isArchived) VALUES (:group_id, :topic, :isArchived) RETURNING *;
 updateTextChannel: UPDATE text_channel SET group_id = :group_id, topic = :topic WHERE id = :id;

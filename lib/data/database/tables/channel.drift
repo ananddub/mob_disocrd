@@ -20,8 +20,8 @@ CREATE TABLE channel (
     updated_at INTEGER DEFAULT (strftime('%s', 'now')) NOT NULL
 );
 
-createChannel: INSERT OR REPLACE INTO channel (server_id, category_id, unique_id, name, type, pic, position, topic, description, is_nsfw, slowmode_delay, user_limit, bitrate, is_private) 
-    VALUES (:server_id, :category_id, :unique_id, :name, :type, :pic, :position, :topic, :description, :is_nsfw, :slowmode_delay, :user_limit, :bitrate, :is_private);
+createChannel: INSERT OR REPLACE INTO channel (server_id, category_id, unique_id, name, type, pic, position, topic, description, is_nsfw, slowmode_delay, user_limit, bitrate, is_private)
+    VALUES (:server_id, :category_id, :unique_id, :name, :type, :pic, :position, :topic, :description, :is_nsfw, :slowmode_delay, :user_limit, :bitrate, :is_private) RETURNING *;
 updateChannel: UPDATE channel SET name = :name, type = :type, pic = :pic, position = :position, topic = :topic, description = :description, group_id = :group_id, is_nsfw = :is_nsfw, slowmode_delay = :slowmode_delay, updated_at = strftime('%s', 'now') WHERE unique_id = :unique_id;
 deleteChannelByUniqueid: DELETE FROM channel WHERE unique_id = :unique_id;
 deleteChannelById: DELETE FROM channel WHERE id = :unique_id;

@@ -7,7 +7,7 @@ class AuditLogService {
   factory AuditLogService() => _instance;
   AuditLogService._internal();
 
-  Future<int> createAuditLog({
+  Future<AuditLogData> createAuditLog({
     required int serverId,
     int? userId,
     required String actions,
@@ -16,7 +16,7 @@ class AuditLogService {
     String? changess,
     String? reason,
   }) async {
-    return await db.createAuditLog(
+    final result = await db.createAuditLog(
       serverId,
       userId,
       actions,
@@ -25,6 +25,7 @@ class AuditLogService {
       changess,
       reason,
     );
+    return result.first;
   }
 
   Selectable<AuditLogData> getAllAuditLogs() {

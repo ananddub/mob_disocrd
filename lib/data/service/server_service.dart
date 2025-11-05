@@ -6,7 +6,7 @@ class ServerService {
   late ServerServiceClient _client;
 
   ServerService(ClientChannel channel) {
-    _client = ServerServiceClient(channel,interceptors: [authInterceptor]);
+    _client = ServerServiceClient(channel, interceptors: [authInterceptor]);
   }
 
   Future<CreateServerResponse> createServer(CreateServerRequest request) async {
@@ -25,7 +25,9 @@ class ServerService {
     return await _client.deleteServer(request);
   }
 
-  Future<GetUserServersResponse> getUserServers(GetUserServersRequest request) async {
+  Future<GetUserServersResponse> getUserServers(
+    GetUserServersRequest request,
+  ) async {
     return await _client.getUserServers(request);
   }
 
@@ -65,11 +67,15 @@ class ServerService {
     return await _client.deleteInvite(request);
   }
 
-  Future<GetServerInvitesResponse> getServerInvites(GetServerInvitesRequest request) async {
+  Future<GetServerInvitesResponse> getServerInvites(
+    GetServerInvitesRequest request,
+  ) async {
     return await _client.getServerInvites(request);
   }
 
-  Future<JoinServerWithInviteResponse> joinServerWithInvite(JoinServerWithInviteRequest request) async {
+  Future<JoinServerWithInviteResponse> joinServerWithInvite(
+    JoinServerWithInviteRequest request,
+  ) async {
     return await _client.joinServerWithInvite(request);
   }
 
@@ -81,7 +87,9 @@ class ServerService {
     return await _client.deleteEmoji(request);
   }
 
-  Future<GetServerEmojisResponse> getServerEmojis(GetServerEmojisRequest request) async {
+  Future<GetServerEmojisResponse> getServerEmojis(
+    GetServerEmojisRequest request,
+  ) async {
     return await _client.getServerEmojis(request);
   }
 }

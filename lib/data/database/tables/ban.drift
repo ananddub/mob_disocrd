@@ -14,7 +14,7 @@ CREATE TABLE ban (
 );
 
 createBan: INSERT OR REPLACE INTO ban (server_id, user_id, moderator_id, reason, expires_at)
-    VALUES (:server_id, :user_id, :moderator_id, :reason, :expires_at);
+    VALUES (:server_id, :user_id, :moderator_id, :reason, :expires_at) RETURNING *;
 getAllBans: SELECT * FROM ban WHERE is_deleted = FALSE;
 getBansByServerId: SELECT * FROM ban WHERE server_id = :server_id AND is_deleted = FALSE;
 getBansByUserId: SELECT * FROM ban WHERE user_id = :user_id AND is_deleted = FALSE;

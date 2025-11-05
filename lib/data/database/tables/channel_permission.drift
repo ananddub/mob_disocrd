@@ -16,7 +16,7 @@ CREATE TABLE channel_permission (
 );
 
 createChannelPermission: INSERT OR REPLACE INTO channel_permission (channel_id, role_id, user_id, allow_permissions, deny_permissions)
-    VALUES (:channel_id, :role_id, :user_id, :allow_permissions, :deny_permissions);
+    VALUES (:channel_id, :role_id, :user_id, :allow_permissions, :deny_permissions) RETURNING *;
 getAllChannelPermissions: SELECT * FROM channel_permission;
 getChannelPermissionsByChannelId: SELECT * FROM channel_permission WHERE channel_id = :channel_id;
 getChannelPermissionsByRoleId: SELECT * FROM channel_permission WHERE role_id = :role_id;

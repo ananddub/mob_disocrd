@@ -13,7 +13,7 @@ CREATE TABLE text_message (
 );
 
 createTextMessage: INSERT OR REPLACE INTO text_message (text_channel_id, sender_id, reply_to_message_id, content, sent_at, isEdited)
-    VALUES (:text_channel_id, :sender_id, :reply_to_message_id, :content, :sent_at, :isEdited);
+    VALUES (:text_channel_id, :sender_id, :reply_to_message_id, :content, :sent_at, :isEdited) RETURNING *;
 updateTextMessage: UPDATE text_message SET content = :content, isEdited = :isEdited WHERE id = :id;
 deleteTextMessage: DELETE FROM text_message WHERE id = :id;
 

@@ -13,7 +13,7 @@ CREATE TABLE dm_channel (
 );
 
 createDmChannel: INSERT OR REPLACE INTO dm_channel (name, icon, owner_id, is_group, last_message_id, last_message_at)
-    VALUES (:name, :icon, :owner_id, :is_group, :last_message_id, :last_message_at);
+    VALUES (:name, :icon, :owner_id, :is_group, :last_message_id, :last_message_at) RETURNING *;
 getAllDmChannels: SELECT * FROM dm_channel WHERE is_deleted = FALSE ORDER BY last_message_at DESC;
 getDmChannelById: SELECT * FROM dm_channel WHERE id = :id;
 getDmChannelsByOwnerId: SELECT * FROM dm_channel WHERE owner_id = :owner_id AND is_deleted = FALSE ORDER BY last_message_at DESC;

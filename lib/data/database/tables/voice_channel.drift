@@ -9,7 +9,7 @@ CREATE TABLE voice_channel (
 );
 
 createVoiceChannel: INSERT OR REPLACE INTO voice_channel (channel_id, isActive, started_at, ended_at)
-    VALUES (:channel_id, :isActive, :started_at, :ended_at);
+    VALUES (:channel_id, :isActive, :started_at, :ended_at) RETURNING *;
 updateVoiceChannel: UPDATE voice_channel SET isActive = :isActive, started_at = :started_at, ended_at = :ended_at WHERE id = :id;
 deleteVoiceChannel: DELETE FROM voice_channel WHERE id = :id;
 

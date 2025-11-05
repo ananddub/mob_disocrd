@@ -17,7 +17,6 @@ import 'package:mob_disocrd/ui/tab/chat/widget/user.dart';
 import 'package:mob_disocrd/ui/tab/home/widget/message_list_item.dart';
 import 'package:mob_disocrd/ui/tab/user/avtar.dart';
 import 'package:rxdart/rxdart.dart';
-import 'package:uuid/uuid.dart';
 
 class ChatScreen extends ConsumerWidget {
   final UserData user;
@@ -50,15 +49,15 @@ class ChatScreen extends ConsumerWidget {
   void sendMessage() async {
     final msgText = text.text.trim();
     if (msgText.isNotEmpty) {
-      await Tables.message.createMessage(
-        const Uuid().v4(),
-        senderUser.value!.id,
-        activeUser.value!.id,
-        null,
-        msgText,
-        false,
-        false,
-      );
+      // await Tables.message.createMessage(
+      //   const Uuid().v4(),
+      //   senderUser.value!.id,
+      //   activeUser.value!.id,
+      //   null,
+      //   msgText,
+      //   false,
+      //   false,
+      // );
       text.clear();
     }
   }

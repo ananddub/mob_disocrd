@@ -17,7 +17,7 @@ CREATE TABLE server (
 );
 
 createServer: INSERT OR REPLACE INTO server (id, name, icon, banner, description, owner_id, region, member_count, is_verified, vanity_url)
-    VALUES (:id, :name, :icon, :banner, :description, :owner_id, :region, :member_count, :is_verified, :vanity_url);
+    VALUES (:id, :name, :icon, :banner, :description, :owner_id, :region, :member_count, :is_verified, :vanity_url) RETURNING *;
 getAllServers: SELECT * FROM server WHERE is_deleted = FALSE;
 getServerById: SELECT * FROM server WHERE id = :id;
 getServerByOwnerId: SELECT * FROM server WHERE owner_id = :owner_id AND is_deleted = FALSE;

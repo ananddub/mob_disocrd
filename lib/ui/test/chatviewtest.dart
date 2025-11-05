@@ -24,16 +24,8 @@ class _ChatViewTestState extends State<ChatViewTest> {
         ),
       ],
       scrollController: ScrollController(),
-      currentUser: const ChatUser(
-        id: '1',
-        name: 'Test User',
-      ),
-      otherUsers: const [
-        ChatUser(
-          id: '2',
-          name: 'Other User',
-        ),
-      ],
+      currentUser: const ChatUser(id: '1', name: 'Test User'),
+      otherUsers: const [ChatUser(id: '2', name: 'Other User')],
     );
   }
 

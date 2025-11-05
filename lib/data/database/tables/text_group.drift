@@ -17,5 +17,5 @@ deleteTextGroupByChannelId:
     DELETE FROM text_group WHERE channel_id = :channel_id;
 deleteTextGroupAll:
     DELETE FROM text_group;
-createTextGroup: INSERT OR REPLACE INTO text_group (channel_id, topic) VALUES (:channel_id, :topic);
+createTextGroup: INSERT OR REPLACE INTO text_group (channel_id, topic) VALUES (:channel_id, :topic) RETURNING *;
 updateTextGroup: UPDATE text_group SET channel_id = :channel_id, topic = :topic WHERE id = :id;

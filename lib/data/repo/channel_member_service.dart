@@ -6,18 +6,18 @@ class ChannelMemberService {
   factory ChannelMemberService() => _instance;
   ChannelMemberService._internal();
 
-  Future<int> createChannelMember(
+  Future<ChannelMemberData> createChannelMember(
     int channelId,
     int userId,
     String role,
-    int joinedAt,
-    {
-      bool isSilent = false,
-    }
-  ) async {
+    int joinedAt, {
+    bool isSilent = false,
+  }) async {
     final mydb = isSilent ? silentDb : db;
-    return await mydb.createChannelMember(channelId, userId, role, joinedAt);
+    final result = await mydb.createChannelMember(channelId, userId, role, joinedAt);
+    return result.first;
   }
+
   Stream<List<ChannelMemberData>> getAllChannelMembers() {
     return db.getChannelMembersAll().watch();
   }
@@ -26,7 +26,11 @@ class ChannelMemberService {
     return db.getChannelMembersById(id).watchSingleOrNull();
   }
 
-  Future<bool> updateChannelMemberRole(int id, String role, {bool isSilent = false}) async {
+  Future<bool> updateChannelMemberRole(
+    int id,
+    String role, {
+    bool isSilent = false,
+  }) async {
     final mydb = isSilent ? silentDb : db;
     return await mydb.updateChannelMemberRole(role, id) > 0;
   }

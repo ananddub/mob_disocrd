@@ -7,7 +7,7 @@ class UserPresenceService {
   factory UserPresenceService() => _instance;
   UserPresenceService._internal();
 
-  Future<int> createUserPresence({
+  Future<UserPresenceData> createUserPresence({
     required int userId,
     String status = 'offline',
     String? customStatus,
@@ -15,7 +15,7 @@ class UserPresenceService {
     int? customStatusExpiresAt,
     String? activity,
   }) async {
-    return await db.createUserPresence(
+    final result = await db.createUserPresence(
       userId,
       status,
       customStatus,
@@ -23,6 +23,7 @@ class UserPresenceService {
       customStatusExpiresAt,
       activity,
     );
+    return result.first;
   }
 
   Selectable<UserPresenceData> getAllUserPresences() {

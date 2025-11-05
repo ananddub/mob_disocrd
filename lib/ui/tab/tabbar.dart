@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/data/repo/tables.dart';
-import 'package:mob_disocrd/data/socket/chat.dart';
-import 'package:mob_disocrd/data/socket/socket.dart';
-import 'package:mob_disocrd/data/socket/user.dart';
+// import 'package:mob_disocrd/data/socket/chat/chat.dart';
+// import 'package:mob_disocrd/data/socket/user.dart';
 import 'package:mob_disocrd/ui/tab/home/home.dart';
 import 'package:mob_disocrd/ui/tab/notifcation/notification.dart';
 import 'package:mob_disocrd/ui/tab/user/avtar.dart';
@@ -36,17 +35,17 @@ class _TabBarLayoutState extends ConsumerState<TabBarLayout> {
     final userId = await Tables.user.getMainUser().getSingleOrNull();
     try{
 
-    
-    await UserSocket.init();
-    await MsgSocket.init();
+
+    // await UserSocket.init();
+    // await MsgSocket.init();
     }catch(e){
       debugPrint("socket error $e");
     }
     debugPrint("your id is ${userId?.id}");
   }
 
-  
-  
+
+
   @override
   Widget build(BuildContext context) {
     userId();

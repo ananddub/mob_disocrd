@@ -7,7 +7,7 @@ class DmChannelService {
   factory DmChannelService() => _instance;
   DmChannelService._internal();
 
-  Future<int> createDmChannel({
+  Future<DmChannelData> createDmChannel({
     String? name,
     String? icon,
     int? ownerId,
@@ -15,7 +15,7 @@ class DmChannelService {
     String? lastMessageId,
     int? lastMessageAt,
   }) async {
-    return await db.createDmChannel(
+    final result = await db.createDmChannel(
       name,
       icon,
       ownerId,
@@ -23,6 +23,7 @@ class DmChannelService {
       lastMessageId,
       lastMessageAt,
     );
+    return result.first;
   }
 
   Selectable<DmChannelData> getAllDmChannels() {

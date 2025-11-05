@@ -23,7 +23,7 @@ class DiscordTheme {
   static const Color yellowDark = Color(0xFF7C4B04);
 
   // Discord Neutral Colors
-  static const Color white = Color(0xFFFFFFFF);
+  static const Color white = Color.fromRGBO(219, 220, 223, 1.0);
   static const Color black = Color(0xFF000000);
 
   // Discord Gray Scale
@@ -35,8 +35,8 @@ class DiscordTheme {
 
   // Discord Background Colors
   static const Color backgroundLight = Color(0xFFFFFFFF);
-  static const Color backgroundDark = Color(0xFF212227);
-  static const Color backgroundDarker = Color(0xFF1C1D22);
+  static const Color backgroundDark = Color.fromRGBO(44, 45, 53, 1.0);
+  static const Color backgroundDarker = Color(0xFF131318);
 
   // Discord Surface Colors
   static const Color surfaceLight = Color(0xFFF2F3F5);

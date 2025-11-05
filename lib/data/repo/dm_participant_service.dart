@@ -7,16 +7,13 @@ class DmParticipantService {
   factory DmParticipantService() => _instance;
   DmParticipantService._internal();
 
-  Future<int> createDmParticipant({
+  Future<DmParticipantData> createDmParticipant({
     required int dmChannelId,
     required int userId,
     String? lastReadMessageId,
   }) async {
-    return await db.createDmParticipant(
-      dmChannelId,
-      userId,
-      lastReadMessageId,
-    );
+    final result = await db.createDmParticipant(dmChannelId, userId, lastReadMessageId);
+    return result.first;
   }
 
   Selectable<DmParticipantData> getAllDmParticipants() {

@@ -7,7 +7,7 @@ class ServerService {
   factory ServerService() => _instance;
   ServerService._internal();
 
-  Future<int> createServer({
+  Future<ServerData> createServer({
     required int id,
     required String name,
     String? icon,
@@ -19,7 +19,7 @@ class ServerService {
     bool isVerified = false,
     String? vanityUrl,
   }) async {
-    return await db.createServer(
+    final result = await db.createServer(
       id,
       name,
       icon,
@@ -31,6 +31,7 @@ class ServerService {
       isVerified,
       vanityUrl,
     );
+    return result.first;
   }
 
   Selectable<ServerData> getAllServers() {

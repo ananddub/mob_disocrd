@@ -7,8 +7,9 @@ class TextGroupService {
   factory TextGroupService() => _instance;
   TextGroupService._internal();
 
-  Future<int> createTextGroup(String channelId, String topic) async {
-    return await db.createTextGroup(channelId, topic);
+  Future<TextGroupData> createTextGroup(String channelId, String topic) async {
+    final result = await db.createTextGroup(channelId, topic);
+    return result.first;
   }
 
   Stream<List<TextGroupData>> getAllTextGroups() {
