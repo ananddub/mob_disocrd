@@ -5,21 +5,21 @@ import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/core/go_router.dart';
 import 'package:mob_disocrd/data/database/database.dart';
 import 'package:mob_disocrd/data/service/services.dart';
-
+import 'package:mob_disocrd/test/test_app.dart';
 
 final db = AppDatabase();
 final silentDb = AppDatabase();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final db = AppDatabase();
+  // final db = AppDatabase();
   // db.deleteChannelAll();
   // db.deleteFreindAll();
   // db.deleteMessageAll();
   // db.deletUserAllExceptMain();
-  runApp(ProviderScope(child: const MyApp()));
-  Services.init("192.168.1.7", 8080);
-  Services.listenAuth();
+  runApp(ProviderScope(child: MyApp()));
+  // Services.init("192.168.1.7", 8080);
+  // Services.listenAuth();
 }
 
 class MyApp extends StatelessWidget {

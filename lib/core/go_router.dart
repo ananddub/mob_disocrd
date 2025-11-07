@@ -12,10 +12,13 @@ import 'package:mob_disocrd/ui/tab/chat/chat.dart';
 import 'package:mob_disocrd/ui/tab/home/addfreind/addfreind.dart';
 import 'package:mob_disocrd/ui/tab/home/searchbar/searchbar.dart';
 import 'package:mob_disocrd/ui/tab/tabbar.dart';
+import 'package:mob_disocrd/ui/tab/you/friend/freind.dart';
+import 'package:mob_disocrd/ui/tab/you/friend/request/freind_request.dart';
+import 'package:path/path.dart';
 
 // ignore: non_constant_identifier_names
 final go_router = GoRouter(
-  initialLocation: AppRoute.splash,
+  initialLocation: AppRoute.tabbar,
   routes: [
     GoRoute(
       path: AppRoute.splash,
@@ -57,6 +60,11 @@ final go_router = GoRouter(
     GoRoute(
       path: AppRoute.searchFreind,
       builder: (context, state) => FreindSearchBar(),
+    ),
+    GoRoute(path: AppRoute.friends, builder: (context, state) => FreindsYou()),
+    GoRoute(
+      path: AppRoute.requestFreind,
+      builder: (context, state) => FriendRequestScreen(),
     ),
   ],
 );

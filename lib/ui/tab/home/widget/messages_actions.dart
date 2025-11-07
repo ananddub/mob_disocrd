@@ -14,15 +14,24 @@ class MessagesActions extends StatelessWidget {
     return Row(
       children: [
         IconButton(
-          onPressed: () {context.push(AppRoute.searchFreind);},
+          onPressed: () {
+            context.push(AppRoute.searchFreind);
+          },
           iconSize: 20.h,
+          style: IconButton.styleFrom(
+            backgroundColor: DiscordTheme.backgroundDark,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(100.r),
+            ),
+            shadowColor: Colors.transparent,
+          ),
           color: Colors.white70,
           icon: Icon(Icons.search, color: Colors.white70, size: 16.h),
         ),
         SizedBox(width: 10.w),
         Expanded(
           child: ElevatedButton(
-            onPressed: ()=>context.push(AppRoute.addFriends),
+            onPressed: () => context.push(AppRoute.addFriends),
             style: ElevatedButton.styleFrom(
               backgroundColor: DiscordTheme.backgroundDark,
               shape: RoundedRectangleBorder(
@@ -32,14 +41,21 @@ class MessagesActions extends StatelessWidget {
               shadowColor: Colors.transparent,
             ),
 
-            child: Text(
-              'Add freinds',
-              style: TextStyle(
-                color: Colors.white70,
-                fontFamily: AppFonts.ggsans,
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w400,
-              ),
+            child: Row(
+              spacing: 10.w,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.person_add, color: Colors.white70, size: 16.sp),
+                Text(
+                  'Add freinds',
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontFamily: AppFonts.ggsans,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ],
             ),
           ),
         ),

@@ -60,6 +60,9 @@ dependencies:
     grpc: ^4.3.1
     protobuf: ^5.0.0
     flutter_bloc: ^9.1.1
+    flutter_webrtc: ^1.2.0
+    animated_toggle_switch: ^0.8.5
+    toggle_switch: ^2.3.0
 
 dev_dependencies:
     flutter_test:
