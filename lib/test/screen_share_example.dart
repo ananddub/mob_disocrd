@@ -7,6 +7,8 @@ import 'peer_connection_service.dart';
 import 'socket_service.dart';
 
 class ScreenShareWidget extends StatefulWidget {
+  const ScreenShareWidget({super.key});
+
   @override
   _ScreenShareWidgetState createState() => _ScreenShareWidgetState();
 }

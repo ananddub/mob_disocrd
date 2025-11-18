@@ -1,6 +1,6 @@
 import 'package:grpc/grpc.dart';
 import 'package:mob_disocrd/data/service/interceptor.dart';
-import '../api/gen/protobuf/service/sync/sync.pbgrpc.dart';
+import 'package:mob_disocrd/data/api/gen/protobuf/service/sync/sync.pbgrpc.dart';
 
 class SyncService {
   late SyncServiceClient _client;

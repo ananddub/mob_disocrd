@@ -1,5 +1,4 @@
 import 'package:amicons/amicons.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,7 +6,6 @@ import 'package:mob_disocrd/core/color_theme.dart';
 import 'package:mob_disocrd/ui/tab/home/searchbar/widget/category.dart';
 import 'package:mob_disocrd/ui/tab/home/searchbar/widget/input.dart';
 import 'package:mob_disocrd/ui/tab/home/searchbar/widget/pageview.dart';
-import 'package:rxdart/rxdart.dart';
 
 class FreindSearchBar extends ConsumerWidget {
   @override

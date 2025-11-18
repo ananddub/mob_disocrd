@@ -26,11 +26,12 @@ class UserService {
     String? accessToken,
     String? refreshToken,
     required int id,
+    bool executeMain = false,
     bool isSilent = false,
   }) async {
     final mydb = isSilent ? silentDb : db;
     final value = await mydb.getMainUser().getSingleOrNull();
-    if (value != null && value.id == id) {
+    if (value != null && value.id == id && !executeMain) {
       print("User with id $id is already the main user.");
       return 0;
     }

@@ -29,4 +29,5 @@ class AppRoute {
   static const String addFriends = '/addFriends';
   static const String searchFreind = '/searchFreind';
   static const String requestFreind = '/requestFreind';
+  static const String call = '/call';
 }

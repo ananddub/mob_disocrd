@@ -1,7 +1,6 @@
 import 'package:grpc/grpc.dart';
 import 'package:mob_disocrd/data/api/gen/protobuf/service/auth/auth_service.pbgrpc.dart';
 import 'package:mob_disocrd/data/repo/tables.dart';
-import 'package:mob_disocrd/data/repo/user_service.dart';
 import 'package:mob_disocrd/data/service/interceptor.dart';
 
 class AuthService {

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
-import 'package:mob_disocrd/ui/auth/widigit/AuthTitle.dart';
+import 'package:mob_disocrd/ui/auth/widigit/auth_title.dart';
 import 'package:mob_disocrd/ui/auth/widigit/authButton.dart';
 import 'package:mob_disocrd/ui/auth/widigit/authLogBackgroundBox.dart';
 import 'package:mob_disocrd/ui/auth/widigit/authTextInput.dart';

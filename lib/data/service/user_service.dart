@@ -1,6 +1,9 @@
 import 'package:grpc/grpc.dart';
+import 'package:mob_disocrd/data/api/gen/protobuf/schema/user.pb.dart';
+import 'package:mob_disocrd/data/api/gen/protobuf/service/friend/friend_service.pb.dart';
+import 'package:mob_disocrd/data/repo/tables.dart';
 import 'package:mob_disocrd/data/service/interceptor.dart';
-import '../api/gen/protobuf/service/user/user_service.pbgrpc.dart';
+import 'package:mob_disocrd/data/api/gen/protobuf/service/user/user_service.pbgrpc.dart';
 
 class UserService {
   late UserServiceClient _client;
@@ -63,9 +66,51 @@ class UserService {
     return await _client.unblockUser(request);
   }
 
-  Future<GetBlockedUsersResponse> getBlockedUsers(
-    GetBlockedUsersRequest request,
-  ) async {
-    return await _client.getBlockedUsers(request);
+  // Future<GetBlockedUsersResponse> getBlockedUsers(
+  //   GetBlockedUsersRequest request,
+  // ) async {
+  //   return await _client.getBlockedUsers(request);
+  // }
+
+  Stream<User> streamUserUpdates(StreamUserUpdatesRequest request) {
+    return _client.streamUserUpdates(request).map((user) {
+      Tables.user.createUser(
+        username: user.username,
+        email: user.email,
+        fullName: user.fullName,
+        profilePic: user.profilePic,
+        status: user.status,
+        customStatus: user.customStatus,
+        bio: user.bio,
+        colorCode: user.colorCode,
+        backgroundColor: user.backgroundColor,
+        backgroundPic: user.backgroundPic,
+        executeMain: true,
+        id: user.id,
+        isMain: true,
+      );
+      return user;
+    });
+  }
+
+  Stream<User> streamUserFriendUpdates(StreamUserUpdatesRequest request) {
+    return _client.streamUserFriendUpdates(request).map((user) {
+      Tables.user.createUser(
+        username: user.username,
+        email: user.email,
+        fullName: user.fullName,
+        profilePic: user.profilePic,
+        status: user.status,
+        customStatus: user.customStatus,
+        bio: user.bio,
+        colorCode: user.colorCode,
+        backgroundColor: user.backgroundColor,
+        backgroundPic: user.backgroundPic,
+        executeMain: false,
+        id: user.id,
+        isMain: false,
+      );
+      return user;
+    });
   }
 }

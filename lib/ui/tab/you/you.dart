@@ -1,12 +1,10 @@
 import 'package:amicons/amicons.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mob_disocrd/core/app_route.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
-import 'package:mob_disocrd/ui/tab/user/avtar.dart';
 import 'package:mob_disocrd/ui/tab/you/widget/backgrounPic.dart';
 import 'package:mob_disocrd/ui/tab/you/widget/bottomsheet.dart';
 import 'package:mob_disocrd/ui/tab/you/widget/customstatus.dart';
@@ -44,7 +42,6 @@ class YouScreen extends ConsumerWidget {
                           onTap: () {
                             showModalBottomSheet(
                               context: context,
-
                               builder: (context) =>
                                   YouBottomSheetOnlineStatus(),
                             );

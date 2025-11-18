@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:mob_disocrd/core/app_fonts.dart';
 import 'package:mob_disocrd/core/app_route.dart';
 import 'package:mob_disocrd/core/color_theme.dart';
-import 'package:mob_disocrd/data/repo/tables.dart';
 
 class MessagesActions extends StatelessWidget {
   const MessagesActions({super.key});

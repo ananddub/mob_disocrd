@@ -5,6 +5,7 @@ import 'package:mob_disocrd/ui/auth/login.dart';
 import 'package:mob_disocrd/ui/auth/register.dart';
 import 'package:mob_disocrd/ui/auth/splash.dart';
 import 'package:mob_disocrd/ui/auth/welocome.dart';
+import 'package:mob_disocrd/ui/call/call.dart';
 import 'package:mob_disocrd/ui/server/about_server_screen.dart';
 import 'package:mob_disocrd/ui/server/create_server_screen.dart';
 import 'package:mob_disocrd/ui/server/finalize_server_screen.dart';
@@ -14,11 +15,9 @@ import 'package:mob_disocrd/ui/tab/home/searchbar/searchbar.dart';
 import 'package:mob_disocrd/ui/tab/tabbar.dart';
 import 'package:mob_disocrd/ui/tab/you/friend/freind.dart';
 import 'package:mob_disocrd/ui/tab/you/friend/request/freind_request.dart';
-import 'package:path/path.dart';
 
-// ignore: non_constant_identifier_names
 final go_router = GoRouter(
-  initialLocation: AppRoute.tabbar,
+  initialLocation: AppRoute.splash,
   routes: [
     GoRoute(
       path: AppRoute.splash,
@@ -66,5 +65,6 @@ final go_router = GoRouter(
       path: AppRoute.requestFreind,
       builder: (context, state) => FriendRequestScreen(),
     ),
+    GoRoute(path: AppRoute.call, builder: (context, state) => CallScreen()),
   ],
 );

@@ -15,27 +15,22 @@ class SocketService {
 
     socket!.on('connect', (_) {
       myId = socket!.id;
-      print('Connected to server with ID: $myId');
     });
     
     socket!.on('offer', (data) {
-      print('Received offer');
       onOffer?.call(RTCSessionDescription(data['sdp'], 'offer'));
     });
     
     socket!.on('answer', (data) {
-      print('Received answer');
       onAnswer?.call(RTCSessionDescription(data['sdp'], 'answer'));
     });
     
     socket!.on('ice-candidate', (data) {
-      print('Received ICE candidate');
       onIceCandidate?.call(RTCIceCandidate(data['candidate'], data['sdpMid'], data['sdpMLineIndex']));
     });
   }
 
   void sendOffer(RTCSessionDescription offer) {
-    print('Sending offer');
     socket!.emit('msg', {
       'event': 'offer',
       'data': {'sdp': offer.sdp},
@@ -43,7 +38,6 @@ class SocketService {
   }
 
   void sendAnswer(RTCSessionDescription answer) {
-    print('Sending answer');
     socket!.emit('msg', {
       'event': 'answer',
       'data': {'sdp': answer.sdp},

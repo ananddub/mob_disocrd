@@ -1,7 +1,3 @@
-
-
-import 'dart:ffi';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,7 +19,6 @@ class AddFreindState {
   ];
   Future<void> sendFreindRequest() async {
     final freindText = freindcontroller.text;
-
   }
 
   Future<void> dispose() async {

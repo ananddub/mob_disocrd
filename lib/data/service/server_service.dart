@@ -1,6 +1,6 @@
 import 'package:grpc/grpc.dart';
 import 'package:mob_disocrd/data/service/interceptor.dart';
-import '../api/gen/protobuf/service/server/server_service.pbgrpc.dart';
+import 'package:mob_disocrd/data/api/gen/protobuf/service/server/server_service.pbgrpc.dart';
 
 class ServerService {
   late ServerServiceClient _client;

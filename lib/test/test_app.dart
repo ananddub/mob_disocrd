@@ -6,6 +6,8 @@ void main() {
 }
 
 class TestMyApp extends StatelessWidget {
+  const TestMyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(

@@ -1,6 +1,6 @@
 import 'package:grpc/grpc.dart';
 import 'package:mob_disocrd/data/service/interceptor.dart';
-import '../api/gen/protobuf/service/voice_channel/voice_channel_service.pbgrpc.dart';
+import 'package:mob_disocrd/data/api/gen/protobuf/service/voice_channel/voice_channel_service.pbgrpc.dart';
 
 class VoiceChannelService {
   late VoiceChannelServiceClient _client;
