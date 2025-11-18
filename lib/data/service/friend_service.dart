@@ -27,17 +27,17 @@ class FriendService {
     return await _client.rejectFriendRequest(request);
   }
 
-  Future<BlockResponse> blockFriend(BlockRequest request) async {
-    return await _client.blockFriend(request);
-  }
+  // Future<BlockResponse> blockFriend(BlockRequest request) async {
+  //   return await _client.blockFriend(request);
+  // }
 
-  Future<UnblockResponse> unblockFriend(UnblockRequest request) async {
-    return await _client.unblockFriend(request);
-  }
+  // Future<UnblockResponse> unblockFriend(UnblockRequest request) async {
+  //   return await _client.unblockFriend(request);
+  // }
 
-  Future<UpdateAliasNameResponse> updateAliasName(
-    UpdateAliasNameRequest request,
-  ) async {
-    return await _client.updateAliasName(request);
-  }
+  // Future<UpdateAliasNameResponse> updateAliasName(
+  //   UpdateAliasNameRequest request,
+  // ) async {
+  //   return await _client.updateAliasName(request);
+  // }
 }
